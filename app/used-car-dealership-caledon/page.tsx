@@ -1,5 +1,5 @@
 import { permanentRedirect } from "next/navigation";
 
 export default function UsedCarsCaledonPage() {
-  permanentRedirect("/inventory/used-car-caledon");
+  permanentRedirect("/inventory/used-cars-caledon");
 }
