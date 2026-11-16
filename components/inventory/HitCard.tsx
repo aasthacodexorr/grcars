@@ -162,7 +162,13 @@ const InfoIcon = () => (
   </svg>
 );
 
-export const HitCard = ({ hit }: { hit: HitCardHit }) => {
+export const HitCard = ({
+  hit,
+  showRecentlyViewed = true,
+}: {
+  hit: HitCardHit;
+  showRecentlyViewed?: boolean;
+}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activePriceTab, setActivePriceTab] = useState<"finance" | "cash">("finance");
   const [activeTooltip, setActiveTooltip] = useState<"finance" | "cash" | "payment" | null>(null);
@@ -174,8 +180,8 @@ export const HitCard = ({ hit }: { hit: HitCardHit }) => {
   const { isInWishlist, addToWishlist, removeFromWishlist, isHydrated } = useWishlist();
   const { hasBeenViewed } = useRecentlyViewed();
 
-  const inventoryId = String(hit.inventory_id ?? "");
-  const isRecentlyViewedVehicle = hasBeenViewed(inventoryId);
+  const inventoryId = String(hit.inventory_id ?? hit.id ?? "");
+  const isRecentlyViewedVehicle = showRecentlyViewed && hasBeenViewed(inventoryId);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -209,7 +215,7 @@ export const HitCard = ({ hit }: { hit: HitCardHit }) => {
     imageSrc = firstUrl.startsWith("/") ? `${SITE_CONFIG?.urls?.assetBaseUrl}${firstUrl}` : firstUrl;
   }
 
-  const slug = [hit.inventory_id, hit.year, hit.make, hit.model, hit.trim]
+  const slug = [hit.inventory_id ?? hit.id, hit.year, hit.make, hit.model, hit.trim]
     .filter(Boolean)
     .join("-")
     .toLowerCase()
@@ -245,7 +251,7 @@ export const HitCard = ({ hit }: { hit: HitCardHit }) => {
         <Link href={vehicleUrl} className="flex flex-col flex-1 focus:outline-none">
           {/* Image & Badges */}
           {/* Image & Badges */}
-          <div className="relative px-3">
+          <div className="relative px-3 pt-3">
             {/* Image + Sold ribbon container (isolated clipping) */}
             <div className="relative overflow-hidden rounded-xl">
               <Image
