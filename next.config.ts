@@ -9,6 +9,19 @@ const nextConfig: NextConfig = {
 
   devIndicators: false,
 
+  // Keep *.vercel.app deployments (production alias and previews) out of search
+  // results. Only the real domain should be indexed. Google must still be able to
+  // crawl these URLs to see the noindex header, so robots.txt is left open.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+
   images: {
     remotePatterns: [
       {
