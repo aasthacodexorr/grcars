@@ -25,6 +25,7 @@ import {
   FaqSection,
   GoogleReviewsWidget,
   BudgetCards,
+  WhyGrCars,
 } from "@/components/home";
 
 // Shared/reusable sections
@@ -44,6 +45,7 @@ const HomePage = () => {
       <CategoryPills />
       {/* <NextRide /> */}
       <BudgetCards/>
+      <WhyGrCars/>
       <PopularVehicles/>
       <PreQualify/>
       <Reviews/>
