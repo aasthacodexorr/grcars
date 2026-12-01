@@ -115,7 +115,7 @@ const item = {
 
 /* Card sizes measured from the design: widths 283 : 260 : 269, height ≈ 1.44 × width */
 const CARD_BASE =
-  "relative rounded-[20px] overflow-hidden flex flex-col min-h-[420px] lg:h-[200px] shadow-[0_6px_20px_rgba(15,41,66,0.07)]";
+  "relative h-full rounded-[20px] overflow-hidden flex flex-col min-h-[420px] shadow-[0_6px_20px_rgba(15,41,66,0.07)]";
 const TITLE = "font-extrabold leading-[1.05] tracking-[-0.025em]";
 
 const AdCardShell = ({ className, children }: { className: string; children: ReactNode }) => (
