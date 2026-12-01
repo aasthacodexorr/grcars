@@ -9,7 +9,7 @@
 import Image from "next/image";
 import { useAppConfig } from "@/app/providers";
 import { fallbackValue, defaultAppConfig } from "@/lib/appConfig";
-import logo from "@/assets/brand/Gr-logo.png"
+import logo from "@/assets/brand/gr-cars-header-logo.png"
 
 const GrCarsLogo = () => {
   const appConfig = useAppConfig();

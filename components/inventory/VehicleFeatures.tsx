@@ -106,7 +106,7 @@ export default function VehicleFeatures({
       aria-labelledby="vehicle-features-showcase-heading"
     >
       {/* Header section with centered title and controls */}
-      <div className="relative mb-6">
+      <div className="relative mb-6 lg:mt-4">
         <h2
           id="vehicle-features-showcase-heading"
           className="text-[30px] font-semibold text-black text-center"

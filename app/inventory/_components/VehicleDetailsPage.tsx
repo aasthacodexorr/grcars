@@ -26,11 +26,11 @@ import {
     extractVehicleFeatureNames,
     getMatchedVehicleFeatures,
 } from "@/components/inventory/vehicleFeaturesConfig";
-import WarrantyStatus from "@/components/inventory/WarrantyStatus";
 import VDPRecentlyViewed from "@/components/inventory/VDPRecentlyViewed";
 import { VehicleHeaderAndCTA } from "@/components/inventory/VehicleInfo";
 import VehicleDetailsTabsNav from "@/components/inventory/VehicleDetailsTabsNav";
 import ViewAllFeaturesButton from "@/components/inventory/ViewAllFeaturesButton";
+import { VDPPriceDetails, VDPProtection } from "@/components/inventory/VDPPriceProtection";
 import Link from "next/link";
 import { getEffectivePrice } from "@/utils/pricing";
 import RecentlyViewedTracker from "@/components/inventory/RecentlyViewedTracker";
@@ -250,22 +250,10 @@ export default async function VehicleDetailsPage({
 
                                 {/* Pricing Section */}
                                 {!isSold && (
-                                    <div id="vehicle-pricing-section" className="w-full max-w-[925px] scroll-mt-44 mb-2 lg:mb-8  -mt-6 lg:-mt-0 ">
-                                        <h2 className="text-[30px] font-semibold text-black mb-6 text-center">Price Details</h2>
-
-                                        <div className=" mx-auto bg-white border border-gray-200 rounded-2xl p-6 shadow-sm text-left lg:text-center">
-                                            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-2">
-                                                Vehicle Price
-                                            </h3>
-
-                                            <div className="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">
-                                                ${(vehicle.selling_price || vehicle.price || 0).toLocaleString()}
-                                            </div>
-
-                                            <p className="text-sm text-gray-600">
-                                                Price does not include taxes and licensing fees.
-                                            </p>
-                                        </div>
+                                    <div className="w-full max-w-[925px] scroll-mt-44 mb-0 -mt-6 lg:-mt-6">
+                                        <VDPPriceDetails
+                                            price={vehicle.selling_price || vehicle.price || 0}
+                                        />
                                     </div>
                                 )}
 
@@ -279,57 +267,7 @@ export default async function VehicleDetailsPage({
                                     </div>
                                 )}
 
-                                {/* Protection Section */}
-                                <div id="vehicle-protection-section" className="w-full max-w-[925px] bg-white scroll-mt-44 mb-2 lg:mb-0">
-                                    {/* Section Header */}
-                                    <div className="text-center mb-10 flex flex-col items-center">
-                                        {/* Decorative Top Accent Bar */}
-                                        <h2 className="text-[30px] font-semibold text-black mb-3 text-center">Affordable Protection</h2>
-                                        <p className="text-gray-600 max-w-xl mx-auto text-sm lg:text-base leading-relaxed">
-                                            We offer protection plans, GAP coverage and insurance to help when life happens. Easily add what you need during checkout.
-                                        </p>
-                                    </div>
-
-                                    {/* Cards Container */}
-                                    <div className="space-y-6">
-                                        {/* Essential Care Card */}
-                                        <div className="border border-gray-200 rounded-2xl p-6 lg:p-8 bg-white shadow-sm hover:shadow-md transition-shadow">
-                                            <div className="flex items-center gap-3 mb-2">
-                                                <h3 className="text-xl font-bold text-gray-900">Essential Care</h3>
-                                            </div>
-                                            <p className="text-gray-700 mb-6 text-sm lg:text-base font-normal">
-                                                Extended coverage to protect your vehicle against breakdowns and costly repairs.
-                                            </p>
-                                            <ul className="space-y-3 text-sm lg:text-base text-gray-600">
-                                                <li className="flex items-start gap-3">
-                                                    <span className="text-gray-900 font-bold leading-none mt-1">•</span>
-                                                    <span>Additional coverage past your manufacturer&apos;s warranty, including roadside assistance</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-
-                                        {/* GAP Coverage Card */}
-                                        <div className="border border-gray-200 rounded-2xl p-6 lg:p-8 bg-white shadow-sm hover:shadow-md transition-shadow">
-                                            <h3 className="text-xl font-bold text-gray-900 mb-2">GAP Coverage</h3>
-                                            <p className="text-gray-700 mb-6 text-sm lg:text-base">
-                                                Protects your wallet in the event of total loss or theft.
-                                            </p>
-                                            <ul className="space-y-3 text-sm lg:text-base text-gray-600">
-                                                <li className="flex items-start gap-3">
-                                                    <span className="text-gray-900 font-bold leading-none mt-1">•</span>
-                                                    <span>Helps cover the remaining amount owed on your vehicle after an insurance payout</span>
-                                                </li>
-                                                <li className="flex items-start gap-3">
-                                                    <span className="text-gray-900 font-bold leading-none mt-1">•</span>
-                                                    <span>Available when you finance with GR Cars</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    {/* Manufacturer Warranty Status */}
-                                    <WarrantyStatus vehicle={vehicle} />
-                                </div>
+                                <VDPProtection vehicle={vehicle} />
 
                                 {/* Vehicle Description Section */}
                                 {vehicle.vehicle_description && (
