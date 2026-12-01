@@ -2,8 +2,8 @@
    Home Page
    Root page of the GrCars website.
    Composes all homepage sections in order:
-   Hero → CategoryPills → RecentlyViewedVehicles →
-   BudgetCards → PopularVehicles → PreQualify →
+   Hero → RecentlyViewedVehicles → WhyGrCars →
+   CategoryPills → BudgetCards → PopularVehicles → PreQualify →
    Reviews → FaqSection
 ========================= */
 
@@ -25,6 +25,7 @@ import {
   FaqSection,
   GoogleReviewsWidget,
   BudgetCards,
+  WhyGrCars,
 } from "@/components/home";
 
 // Shared/reusable sections
@@ -40,6 +41,7 @@ const HomePage = () => {
       </div>
 
       {/* Homepage sections */}
+      <WhyGrCars />
       <RecentlyViewedVehicles />
       <CategoryPills />
       {/* <NextRide /> */}
