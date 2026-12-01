@@ -1,143 +1,242 @@
+/* =========================
+   Inventory Ad Cards
+   Three value-proposition cards shown in inventory:
+   1. Why GR CARS        (info only, no button)
+   2. Essential Package  (info only, no button)
+   3. Trade and Sell     (CTA → /trade-in-my-car)
+========================= */
+
 "use client";
-import { useAppConfig } from '@/app/providers';
-import AdCard1 from '@/assets/icons/ad-card-1.jpg'
-import AdCard2 from '@/assets/icons/ad-card-2.jpg'
-import AdCard3 from '@/assets/icons/ad-card-3.png'
-import { getConstants } from '@/constants';
-import { defaultAppConfig } from '@/lib/appConfig';
 
+import Image from "next/image";
+import Link from "next/link";
+import type { ComponentType, ReactNode } from "react";
+import { motion } from "framer-motion";
+import rav4Img from "@/assets/cars/toyota-rav4.png";
+import truckImg from "@/assets/cars/ford-f150.webp";
 
-const CardShell = ({
-  onClick,
-  className = "",
-  children,
-}: {
-  onClick: () => void;
-  className?: string;
-  children: React.ReactNode;
-}) => (
-  <div
-    onClick={onClick}
-    className={`block h-full min-h-[400px] rounded-[20px] cursor-pointer p-[2px] overflow-hidden flex flex-col border border-border-standard ${className}`}
+/* ---------- Icons (inline SVG, inherit currentColor) ---------- */
+const svgProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+  className: "w-full h-full",
+};
+
+// Price tag, tilted so the hole sits top-right
+const TagIcon = () => (
+  <svg {...svgProps}>
+    <g transform="rotate(90 12 12)">
+      <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+      <circle cx="7.5" cy="7.5" r="1.2" />
+    </g>
+  </svg>
+);
+// Wallet with clasp on the right edge
+const WalletIcon = () => (
+  <svg {...svgProps}>
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+    <path d="M21.5 10H18a2 2 0 0 0 0 4h3.5" />
+  </svg>
+);
+const ShieldCheckIcon = () => (
+  <svg {...svgProps}>
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
+// Clipboard checklist: check, check, dash rows
+const ClipboardIcon = () => (
+  <svg {...svgProps}>
+    <rect x="8.5" y="2" width="7" height="3.5" rx="1" />
+    <path d="M15.5 4H18a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 18 22H6a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 6 4h2.5" />
+    <path d="m7.5 10 1 1 1.8-1.8" />
+    <path d="M12.5 10.2h4" />
+    <path d="m7.5 14.2 1 1 1.8-1.8" />
+    <path d="M12.5 14.4h4" />
+    <path d="M7.8 18.4h1.8" />
+    <path d="M12.5 18.4h4" />
+  </svg>
+);
+const CircleCheckIcon = () => (
+  <svg {...svgProps}>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="m8 12.3 2.8 2.8 5.2-5.4" />
+  </svg>
+);
+// Oil can: spout top-left, body, cap on the right
+const OilIcon = () => (
+  <svg {...svgProps}>
+    <path d="M2.5 6.2 4 5.2l6 4.3h4.5l1.6-1.6h1.4v9.6H9.5A2.5 2.5 0 0 1 7 15V11.2z" />
+    <rect x="17.5" y="10" width="3.5" height="5.5" rx="1.2" />
+  </svg>
+);
+// Two four-point sparkles: large bottom-left, small top-right
+const SparkleIcon = () => (
+  <svg {...svgProps}>
+    <path d="M8.5 9.5c.45 2.7 1.8 4.05 4.5 4.5-2.7.45-4.05 1.8-4.5 4.5-.45-2.7-1.8-4.05-4.5-4.5 2.7-.45 4.05-1.8 4.5-4.5z" />
+    <path d="M16.5 2.5c.35 2.1 1.4 3.15 3.5 3.5-2.1.35-3.15 1.4-3.5 3.5-.35-2.1-1.4-3.15-3.5-3.5 2.1-.35 3.15-1.4 3.5-3.5z" />
+  </svg>
+);
+const CheckBadge = () => (
+  <span className="flex-none grid place-items-center w-[34px] h-[34px] rounded-full bg-[#2176d8] text-white shadow-[0_4px_12px_rgba(33,118,216,0.35)]">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  </span>
+);
+
+/* ---------- Data (line breaks mirror the design) ---------- */
+const WHY_ITEMS: { icon: ReactNode; title: string; body: string }[] = [
+  { icon: <TagIcon />, title: "One Price.", body: "The price you see is the price you pay." },
+  { icon: <WalletIcon />, title: "Cash or Finance.", body: "Same great price, your way." },
+  { icon: <ShieldCheckIcon />, title: "No Hidden Dealer Fees.", body: "No admin, doc, or finance fees." },
+];
+
+const PACKAGE_ITEMS: { icon: ReactNode; lines: string[]; note?: string }[] = [
+  { icon: <ShieldCheckIcon />, lines: ["6-Month / 10,000 KM", "Powertrain Warranty"] },
+  { icon: <ClipboardIcon />, lines: ["150+ Point", "Vehicle Inspection"] },
+  { icon: <CircleCheckIcon />, lines: ["Optimum Safety Certification"], note: "(Enhanced Safety Standard)" },
+  { icon: <OilIcon />, lines: ["Fresh Oil & Filter Change"] },
+  { icon: <SparkleIcon />, lines: ["Complete Interior &", "Exterior Detailing"] },
+];
+
+const TRADE_ITEMS = ["Trade In.", "Sell to Us.", "Get an Offer Fast."];
+
+/* ---------- Animation ---------- */
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 110, damping: 16 } },
+};
+
+/* Card sizes measured from the design: widths 283 : 260 : 269, height ≈ 1.44 × width */
+const CARD_BASE =
+  "relative rounded-[20px] overflow-hidden flex flex-col min-h-[500px] lg:h-[200px] shadow-[0_6px_20px_rgba(15,41,66,0.07)]";
+const TITLE = "font-extrabold leading-[1.05] tracking-[-0.025em]";
+
+const AdCardShell = ({ className, children }: { className: string; children: ReactNode }) => (
+  <motion.article
+    variants={item}
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true, margin: "-80px" }}
+    className={`${CARD_BASE} ${className}`}
   >
     {children}
-  </div>
+  </motion.article>
+);
+
+export const WhyGrCarsAdCard = () => {
+  return (
+    <AdCardShell className="bg-[#d0e5fa] px-[30px] pt-[20px] -pb-[40px]">
+      <div className="pointer-events-none  -top-24 -right-16 w-80 rounded-full bg-white/45 blur-3xl" />
+      <h2 className={`relative text-[#0e3f9d] text-[34px] sm:text-[40px] ${TITLE}`}>Why GR CARS</h2>
+      <p className="relative mt-[6px] text-[#0b1b3a] text-[19px] sm:text-[20px] leading-[1.4]">
+        A simpler, more transparent
+        <br />
+        way to buy a car.
+      </p>
+      <div className="flex items-start justify-center -mx-[10px]">
+        <Image
+          src={rav4Img}
+          alt="SUV available at GR Cars"
+          className="w-[112%] max-w-[420px] h-full max-h-44 object-contain translate-x-[6px]"
+        />
+      </div>
+      <ul className=" flex flex-col gap-[20px] -mt-[20px]">
+        {WHY_ITEMS.map((w) => (
+          <li key={w.title} className="flex items-start gap-[15px]">
+            <span className="flex-none w-[40px] h-[40px] text-[#1f56b0]">{w.icon}</span>
+            <div>
+              <p className="text-[#0b1b3a] text-[18px] font-bold leading-[1.2]">{w.title}</p>
+              <p className="text-[#1d2b40] text-[14px] leading-[1.35] mt-[3px]">{w.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </AdCardShell>
+  );
+};
+
+export const EssentialPackageAdCard = () => (
+  <AdCardShell className="bg-gradient-to-b from-[#dde4f0] to-[#e2ebf4] px-[32px] pt-[20px] pb-[36px]">
+    <span className="self-start rounded-full bg-[#0e48ae] text-white text-[13px] font-semibold leading-none px-[14px] py-[7px]">
+      Optional
+    </span>
+    <h2 className={`mt-[12px] text-[#0b1b3a] text-[32px] sm:text-[30px] ${TITLE}`}>
+      Essential Package
+    </h2>
+    <p className="mt-[6px] text-[#0b1b3a] text-[18px] leading-[1.4]">
+      Added protection, reliability
+      <br />
+      and peace of mind.
+    </p>
+    <ul className="mt-[12px] flex-1 flex flex-col justify-between">
+      {PACKAGE_ITEMS.map((p, i) => (
+        <li key={p.lines[0]} className="flex items-stretch gap-[18px]">
+          <span className="flex-none self-center grid place-items-center w-[48px] h-[48px] -ml-[4px] rounded-full bg-[#eef3f9] shadow-[0_1px_6px_rgba(15,41,66,0.06)] text-[#1f56b0]">
+            <span className="w-[28px] h-[28px]">{p.icon}</span>
+          </span>
+          <div
+            className={`flex-1 flex flex-col justify-center py-[10px] ${
+              i < PACKAGE_ITEMS.length - 1 ? "border-b border-[#c5d1e0]" : ""
+            }`}
+          >
+            {p.lines.map((l) => (
+              <p key={l} className="text-[#0b1b3a] text-[16px] font-bold leading-[1.35] tracking-[-0.005em]">
+                {l}
+              </p>
+            ))}
+            {p.note && <p className="text-[#1d2b40] text-[13px] leading-[1.35] mt-[2px]">{p.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </AdCardShell>
+);
+
+export const TradeAndSellAdCard = () => (
+  <AdCardShell className="bg-gradient-to-b from-[#04172e] to-[#051427] px-[28px] pt-[32px] pb-[28px]">
+    <div className="pointer-events-none absolute right-[-60px] top-[120px] w-[320px] h-[260px] rounded-full bg-[#1a5fc4]/30 blur-[70px]" />
+    <h2 className={`relative z-[2] text-white text-[34px] sm:text-[38px] ${TITLE}`}>
+      Trade and Sell
+    </h2>
+    <p className="relative z-[2] mt-[12px] text-[#c4cfdc] text-[18px] leading-[1.4]">
+      Get a real offer for your vehicle
+      <br />
+      in under 2 minutes.
+    </p>
+    <Image
+      src={truckImg}
+      alt="Truck for trade-in"
+      className="pointer-events-none absolute z-[1] left-[100px] top-[95px] w-[480px] max-w-none h-auto object-contain"
+    />
+    <ul className="relative z-[2] mt-auto flex flex-col gap-[15px] pl-[6px]">
+      {TRADE_ITEMS.map((t) => (
+        <li key={t} className="flex items-center gap-[17px]">
+          <CheckBadge />
+          <span className="text-white text-[19px] font-bold leading-none">{t}</span>
+        </li>
+      ))}
+    </ul>
+    <Link
+      href="/trade-in-my-car"
+      className="relative z-[2] mt-[34px] block w-full h-[50px] leading-[50px] rounded-full bg-white hover:bg-[#eaf3ff] text-[#0e42a3] text-[17px] font-bold text-center transition-colors"
+    >
+      Get Your Offer
+    </Link>
+  </AdCardShell>
 );
 
 /* -------------------------------------------------------------------------
-   1) Finance ad — GrCars-style wordmark, green theme, links to Finance page
+   Ordered list used by the inventory grid interleaving logic.
 ------------------------------------------------------------------------- */
-export const FinanceAdCard = () => {
-  const financeUrl = `/finance`;
-
-  return (
-    <CardShell
-      onClick={() => {
-        window.location.href = financeUrl;
-      }}
-      className="bg-white text-[#0B1A30] justify-center items-center gap-4 px-6 py-8 text-center border border-gray-200 rounded-2xl shadow-sm"
-    >
-      {/* Top Graphic/Image */}
-      <img
-        src={AdCard1?.src}
-        alt="Finance Illustration"
-        className="w-44 h-auto mx-auto mb-2"
-      />
-
-      {/* Heading */}
-      <h3 className="text-[22px] font-bold tracking-tight text-[#051329]">
-        Finance with GR Cars
-      </h3>
-
-      {/* Subtext */}
-      <p className="text-[14px] text-gray-500 leading-snug max-w-[240px] mx-auto">
-        Real, personalized financing terms in less than 2 minutes, with no hit
-        to your credit.
-      </p>
-
-      {/* Call to Action Button */}
-      <span className="mt-2 inline-block capitalize rounded-full bg-brand text-white text-[14px] px-6 py-2.5 hover:opacity-90 transition-opacity transition-colors cursor-pointer">
-        Get pre-qualified
-      </span>
-    </CardShell>
-  );
-};
-/* -------------------------------------------------------------------------
-   2) Trade-In ad — links to Trade-In page
-------------------------------------------------------------------------- */
-export const TradeInAdCard = () => {
-  const tradeInUrl = "/trade-in-my-car";
-
-  return (
-    <CardShell
-      onClick={() => {
-        window.location.href = tradeInUrl;
-      }}
-      className="bg-white text-[#0B1A30] justify-center items-center gap-4 px-6 py-8 text-center border border-gray-200 rounded-2xl shadow-sm"
-    >
-      {/* Graphic / Image */}
-      <img
-        src={AdCard2?.src}
-        alt="Trade in your car"
-        className="w-48 h-auto mx-auto mb-2"
-      />
-
-      {/* Heading */}
-      <h3 className="text-[22px] font-bold tracking-tight text-[#051329]">
-        Trade in your car
-      </h3>
-
-      {/* Subtext */}
-      <p className="text-[14px] text-gray-500 leading-snug max-w-[240px] mx-auto">
-        Get a real offer in less than 2 minutes. Sell, trade or track your value.
-      </p>
-
-      {/* Call to Action Button */}
-       <span className="mt-2 inline-block capitalize rounded-full bg-brand text-white text-[14px] px-6 py-2.5 hover:opacity-90 transition-opacity transition-colors cursor-pointer">
-        Get your offer
-      </span>
-    </CardShell>
-  );
-};
-/* -------------------------------------------------------------------------
-   3) Clutch-style ad — bold orange/black marketplace styling
-------------------------------------------------------------------------- */
-export const GreatDealsAdCard = () => {
-  return (
-    <CardShell
-      onClick={() => { }}
-      className="bg-white text-[#0B1A30] justify-center items-center gap-4 px-6 py-8 text-center border border-gray-200 rounded-2xl shadow-sm"
-    >
-      {/* Graphic / Image */}
-      <div className="w-full flex items-center justify-center my-4 bg-white">
-        <img
-          src={AdCard3?.src}
-          alt="GR Cars Certified"
-          className="w-72 h-auto object-contain transform bg-white transition-transform duration-300"
-        />
-      </div>
-
-      {/* Heading with Info Icon */}
-      <h3 className="text-[22px] font-bold tracking-tight text-[#051329] leading-7 flex items-center justify-center gap-1.5 flex-wrap">
-        <span>Every vehicle you see is {defaultAppConfig.dealership.dealership_name} Certified.</span>
-
-      </h3>
-
-      {/* Subtext */}
-      <p className="text-[14px] text-gray-500 leading-snug max-w-[250px] mx-auto">
-       Thoroughly inspected and serviced by our certified technicians.
-      </p>
-
-    </CardShell>
-  );
-};
-
-/* -------------------------------------------------------------------------
-   Ordered list used by the grid interleaving logic in page.tsx.
-   Index 0 -> Finance, 1 -> Trade-In, 2 -> Clutch-style.
-------------------------------------------------------------------------- */
-export const AD_CARDS: React.ComponentType[] = [
-  FinanceAdCard,
-  TradeInAdCard,
-  GreatDealsAdCard,
+export const AD_CARDS: ComponentType[] = [
+  WhyGrCarsAdCard,
+  EssentialPackageAdCard,
+  TradeAndSellAdCard,
 ];
