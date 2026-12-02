@@ -254,7 +254,7 @@ const TradeIn = () => {
       
 
       {/* 1. Hero Section */}
-      <section className="relative bg-black text-white min-h-[500px] flex items-center lg:mt-20 px-10 lg:px-20 pt-24 pb-10 lg:pt-1 overflow-hidden mt-32">
+      <section className="relative bg-black text-white min-h-[500px] flex items-center lg:mt-20 px-10 lg:px-20 pt-24 pb-10 lg:pt-1 overflow-hidden mt-24">
         <div className="absolute inset-0 z-0 opacity-40">
           <Image
             src={sell}

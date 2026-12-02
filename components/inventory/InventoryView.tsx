@@ -2292,7 +2292,7 @@ export const InventoryView = ({
         </div>
 
         {/* ── Two-column layout ── */}
-        <div className="bg-light-gray mt-28 lg:-mt-4 min-h-screen lg:px-14 px-3 py-[20px] overflow-visible">
+        <div className="bg-light-gray mt-24 lg:-mt-4 min-h-screen lg:px-14 px-3 py-[20px] overflow-visible">
 
           {/* Mobile-only Search / AI Search toggle — desktop keeps its own copy inside the sidebar */}
           <div className="flex lg:hidden items-center gap-1.5 max-w-[1550px] mx-auto mb-3 p-[6px]">

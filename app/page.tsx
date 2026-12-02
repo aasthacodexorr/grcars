@@ -34,7 +34,7 @@ import { GetInTouch } from "@/components/common";
 /*  Page Component */
 const HomePage = () => {
   return (
-    <main className="min-h-screen bg-background overflow-hidden pt-[118px] lg:pt-0">
+    <main className="min-h-screen bg-background overflow-hidden pt-[98px] lg:pt-0">
       {/* Hero section has a blue background */}
       <div className="bg-hero-bg ">
         <Hero />
