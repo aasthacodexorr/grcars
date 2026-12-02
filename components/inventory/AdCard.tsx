@@ -228,7 +228,7 @@ export const TradeAndSellAdCard = () => (
       <Image
         src={truckImg}
         alt="Black pickup truck front view"
-        className="h-auto w-full object-contain"
+        className="h-auto w-full object-contain scale-[1.4] sm:scale-[1.005] 2xl:scale-[1.4] translate-x-[6px]"
         priority
       />
     </div>
@@ -238,7 +238,7 @@ export const TradeAndSellAdCard = () => (
       {TRADE_ITEMS.map((item) => (
         <li key={item} className="flex items-center gap-[14px]">
           <CheckBadge />
-          <span className="text-[14px] font-bold leading-none tracking-[-0.01em] text-white">
+          <span className="text-[23px] lg:text-[19px] 2xl:text-[24px] font-bold leading-none tracking-[-0.01em] text-white">
             {item}
           </span>
         </li>
@@ -248,7 +248,7 @@ export const TradeAndSellAdCard = () => (
     {/* CTA Button */}
     <Link
       href="/trade-in-my-car"
-      className="relative z-[2] mt-[16px] flex h-[50px] w-full items-center justify-center rounded-full bg-white text-[17px] font-bold text-[#0e42a3] shadow-sm transition-colors hover:bg-[#eaf3ff]"
+      className="relative z-[2] mt-[16px] flex h-[50px] w-full items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#0e42a3] shadow-sm transition-colors hover:bg-[#eaf3ff]"
     >
       Get Your Offer
     </Link>
