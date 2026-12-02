@@ -82,7 +82,7 @@ export default function ContactUs() {
 
     return (
         <>
-            <div className="min-h-screen bg-white text-gray-800 font-sans lg:mt-32 mt-40">
+            <div className="min-h-screen bg-white text-gray-800 font-sans lg:mt-32 mt-20">
                 {/* Hero / Contact Overview */}
                 <section className="max-w-[1280px] mx-auto px-8 lg:px-2 py-12">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
