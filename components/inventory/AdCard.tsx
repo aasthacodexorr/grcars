@@ -147,7 +147,7 @@ export const WhyGrCarsAdCard = () => {
           className="w-[112%] scale-180 h-full -mb-10 max-h-44 object-contain translate-x-[6px]"
         />
       </div>
-      <ul className=" flex flex-col gap-[15px] mt-4 2xl:mt-10">
+      <ul className=" flex flex-col gap-[15px] mt-4 2xl:mt-6">
         {WHY_ITEMS.map((w) => (
           <li key={w.title} className="flex items-start gap-[10px]">
             <span className="flex-none w-[35px] h-[35px] text-[#1f56b0]">{w.icon}</span>
