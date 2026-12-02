@@ -104,6 +104,26 @@ const Footer = () => {
     {
       sections: [
         {
+          title: "SELL MY CAR BY LOCATION",
+          links: [
+            { label: "SELL MY CAR IN TORONTO", href: "/trade-in-my-car-in-toronto", external: false },
+            { label: "SELL MY CAR IN BRAMPTON", href: "/trade-in-my-car-in-brampton", external: false },
+            { label: "SELL MY CAR IN MISSISSAUGA", href: "/trade-in-my-car-in-mississauga", external: false },
+            { label: "SELL MY CAR IN MILTON", href: "/trade-in-my-car-in-milton", external: false },
+            { label: "SELL MY CAR IN CALEDON", href: "/trade-in-my-car-in-caledon", external: false },
+          ],
+        },
+      ],
+    },
+
+
+
+
+
+
+    {
+      sections: [
+        {
           title: "CONTACT INFO",
           hasUnderline: true,
           links: [
@@ -136,7 +156,7 @@ const Footer = () => {
       <div className="max-w-[2050px] mx-auto bg-[#101827] text-white px-8 pt-8 pb-6 sm:px-12 lg:px-14">
 
         {/* Main Grid: Logo + Nav Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10 mb-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 mb-1">
 
           {/* Logo Column */}
           <div className="lg:col-span-1 " >

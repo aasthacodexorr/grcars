@@ -101,7 +101,10 @@ const Header = () => {
           <nav className="flex-[0.6] flex justify-start items-center gap-0">
             {NAV_ITEMS.map((item, index) => {
               const isActive =
-                pathname === item.to || pathname?.startsWith(item.to + "/");
+                pathname === item.to ||
+                pathname?.startsWith(item.to + "/") ||
+                (item.to === "/trade-in-my-car" &&
+                  Boolean(pathname?.startsWith("/trade-in-my-car")));
 
               const isLast = index === NAV_ITEMS.length - 1;
               const isExternal = item.to.startsWith("http");
@@ -203,7 +206,10 @@ const Header = () => {
           <nav className="flex w-max min-w-full items-center">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                pathname === item.to || pathname?.startsWith(item.to + "/");
+                pathname === item.to ||
+                pathname?.startsWith(item.to + "/") ||
+                (item.to === "/trade-in-my-car" &&
+                  Boolean(pathname?.startsWith("/trade-in-my-car")));
 
               const isExternal = item.to.startsWith("http");
 
