@@ -147,13 +147,13 @@ export const WhyGrCarsAdCard = () => {
           className="w-[112%] scale-180 h-full -mb-10 max-h-44 object-contain translate-x-[6px]"
         />
       </div>
-      <ul className=" flex flex-col gap-[15px] mt-4">
+      <ul className=" flex flex-col gap-[15px] mt-4 2xl:mt-10">
         {WHY_ITEMS.map((w) => (
           <li key={w.title} className="flex items-start gap-[10px]">
             <span className="flex-none w-[35px] h-[35px] text-[#1f56b0]">{w.icon}</span>
             <div>
-              <p className="text-[#0b1b3a] text-[16px] font-bold leading-[1.2]">{w.title}</p>
-              <p className="text-[#1d2b40] text-[11px] leading-[1.35] mt-[3px]">{w.body}</p>
+              <p className="text-[#0b1b3a] text-[16px] 2xl:text-[20px] font-bold leading-[1.2]">{w.title}</p>
+              <p className="text-[#1d2b40] text-[11px] 2xl:text-[16px] leading-[1.35] mt-[3px]">{w.body}</p>
             </div>
           </li>
         ))}
@@ -167,10 +167,10 @@ export const EssentialPackageAdCard = () => (
     <span className="self-start rounded-full bg-[#0e48ae] text-white text-[13px] font-semibold leading-none px-[14px] py-[7px]">
       Optional
     </span>
-    <h2 className={`mt-[5px] text-[#0b1b3a] text-[36px] sm:text-[24px] ${TITLE}`}>
+    <h2 className={`mt-[5px] text-[#0b1b3a] text-[36px] sm:text-[24px] 2xl:text-[30px] ${TITLE}`}>
       Essential Package
     </h2>
-    <p className="mt-[6px] text-[#0b1b3a] text-[20px] lg:text-[15px] leading-[1.4]">
+    <p className="mt-[6px] text-[#0b1b3a] text-[20px] lg:text-[15px] 2xl:text-[18px] leading-[1.4]">
       Added protection, reliability
       <br />
       and peace of mind.
@@ -178,8 +178,8 @@ export const EssentialPackageAdCard = () => (
     <ul className="mt-[12px] flex-1 flex flex-col justify-between">
       {PACKAGE_ITEMS.map((p, i) => (
         <li key={p.lines[0]} className="flex items-start gap-[18px]">
-          <span className="flex-none self-center grid place-items-center  w-[45px] h-[45px] sm:w-[35px] sm:h-[35px] -ml-[4px] rounded-full bg-[#eef3f9] shadow-[0_1px_6px_rgba(15,41,66,0.06)] text-[#1f56b0]">
-            <span className="  w-[32px] h-[32px] sm:w-[24px] sm:h-[24px]">{p.icon}</span>
+          <span className="flex-none self-center grid place-items-center  w-[45px] h-[45px] sm:w-[35px] sm:h-[35px]  2xl:w-[45px] 2xl:h-[45px] -ml-[4px] rounded-full bg-[#eef3f9] shadow-[0_1px_6px_rgba(15,41,66,0.06)] text-[#1f56b0]">
+            <span className="  w-[32px] h-[32px] sm:w-[24px] sm:h-[24px]  2xl:w-[32px] 2xl:h-[32px]">{p.icon}</span>
           </span>
           <div
             className={`flex-1 flex flex-col justify-start py-[10px] ${
@@ -187,11 +187,11 @@ export const EssentialPackageAdCard = () => (
             }`}
           >
             {p.lines.map((l) => (
-              <p key={l} className="text-[#0b1b3a] text-[19px] lg:text-[13px] font-bold tracking-[-0.005em]">
+              <p key={l} className="text-[#0b1b3a] text-[19px] lg:text-[13px] 2xl:text-[16px] font-bold tracking-[-0.005em]">
                 {l}
               </p>
             ))}
-            {p.note && <p className="text-[#1d2b40] text-[12px] lg:text-[9px] leading-[1.35] mt-[2px]">{p.note}</p>}
+            {p.note && <p className="text-[#1d2b40] text-[12px] lg:text-[9px] 2xl:text-[12px] leading-[1.35] mt-[2px]">{p.note}</p>}
           </div>
         </li>
       ))}
@@ -228,7 +228,7 @@ export const TradeAndSellAdCard = () => (
       <Image
         src={truckImg}
         alt="Black pickup truck front view"
-        className="h-auto w-full object-contain"
+        className="h-auto w-full object-contain scale-[1.4] sm:scale-[1.005] 2xl:scale-[1.4] translate-x-[6px]"
         priority
       />
     </div>
@@ -238,7 +238,7 @@ export const TradeAndSellAdCard = () => (
       {TRADE_ITEMS.map((item) => (
         <li key={item} className="flex items-center gap-[14px]">
           <CheckBadge />
-          <span className="text-[14px] font-bold leading-none tracking-[-0.01em] text-white">
+          <span className="text-[23px] lg:text-[19px] 2xl:text-[24px] font-bold leading-none tracking-[-0.01em] text-white">
             {item}
           </span>
         </li>
@@ -248,7 +248,7 @@ export const TradeAndSellAdCard = () => (
     {/* CTA Button */}
     <Link
       href="/trade-in-my-car"
-      className="relative z-[2] mt-[16px] flex h-[50px] w-full items-center justify-center rounded-full bg-white text-[17px] font-bold text-[#0e42a3] shadow-sm transition-colors hover:bg-[#eaf3ff]"
+      className="relative z-[2] mt-[16px] flex h-[50px] w-full items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#0e42a3] shadow-sm transition-colors hover:bg-[#eaf3ff]"
     >
       Get Your Offer
     </Link>
