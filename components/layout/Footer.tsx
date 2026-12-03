@@ -42,6 +42,8 @@ const Footer = () => {
     links: { label: string; href: string; forceReload?: boolean; external?: boolean }[];
     hasUnderline?: boolean;
     hasDirectionButton?: boolean;
+    hasExtraTopSpacing?: boolean;
+    responsiveOrder?: number;
   }
 
   interface FooterColumn {
@@ -54,6 +56,7 @@ const Footer = () => {
       sections: [
         {
           title: "QUICK LINKS",
+          responsiveOrder: 1,
           links: [
             { label: "INVENTORY", href: "/inventory" },
             { label: "SELL / TRADE", href: "/trade-in-my-car" },
@@ -72,6 +75,7 @@ const Footer = () => {
       sections: [
         {
           title: "SHOP NOW",
+          responsiveOrder: 2,
           links: [
             { label: "AUDI", href: "/inventory/audi" },
             { label: "BMW", href: "/inventory/bmw" },
@@ -90,6 +94,7 @@ const Footer = () => {
       sections: [
         {
           title: "BROWSE BY LOCATION",
+          responsiveOrder: 3,
           links: [
             { label: "USED CARS IN TORONTO", href: "/inventory/used-cars-toronto", external: false },
             { label: "USED CARS IN BRAMPTON", href: "/inventory/used-cars-brampton", external: false },
@@ -98,34 +103,11 @@ const Footer = () => {
             { label: "USED CARS IN CALEDON", href: "/inventory/used-cars-caledon", external: false },
           ],
         },
-      ],
-    },
-
-    {
-      sections: [
-        {
-          title: "SELL MY CAR BY LOCATION",
-          links: [
-            { label: "SELL MY CAR IN TORONTO", href: "/trade-in-my-car-in-toronto", external: false },
-            { label: "SELL MY CAR IN BRAMPTON", href: "/trade-in-my-car-in-brampton", external: false },
-            { label: "SELL MY CAR IN MISSISSAUGA", href: "/trade-in-my-car-in-mississauga", external: false },
-            { label: "SELL MY CAR IN MILTON", href: "/trade-in-my-car-in-milton", external: false },
-            { label: "SELL MY CAR IN CALEDON", href: "/trade-in-my-car-in-caledon", external: false },
-          ],
-        },
-      ],
-    },
-
-
-
-
-
-
-    {
-      sections: [
         {
           title: "CONTACT INFO",
           hasUnderline: true,
+          hasExtraTopSpacing: true,
+          responsiveOrder: 5,
           links: [
             { label: "316 ORENDA RD,", href: googleMapsUrl },
             { label: "BRAMPTON ON,", href: googleMapsUrl },
@@ -139,12 +121,22 @@ const Footer = () => {
     {
       sections: [
         {
-          title: "CALL US",
+          title: "SELL MY CAR",
+          responsiveOrder: 4,
           links: [
-            {
-              label: "Sales: 1-(905)-247-8040",
-              href: "tel:+19052478040",
-            },
+            { label: "SELL MY CAR IN TORONTO", href: "/trade-in-my-car-in-toronto", external: false },
+            { label: "SELL MY CAR IN BRAMPTON", href: "/trade-in-my-car-in-brampton", external: false },
+            { label: "SELL MY CAR IN MISSISSAUGA", href: "/trade-in-my-car-in-mississauga", external: false },
+            { label: "SELL MY CAR IN MILTON", href: "/trade-in-my-car-in-milton", external: false },
+            { label: "SELL MY CAR IN CALEDON", href: "/trade-in-my-car-in-caledon", external: false },
+          ],
+        },
+        {
+          title: "CALL US",
+          hasExtraTopSpacing: true,
+          responsiveOrder: 6,
+          links: [
+            { label: "Sales: 1-(905)-247-8040", href: "tel:+19052478040" },
           ],
         },
       ],
@@ -169,15 +161,19 @@ const Footer = () => {
 
           {/* Dynamic Columns */}
           {footerColumns.map((col, colIdx) => (
-            <div key={colIdx} className="space-y-8">
+            <div key={colIdx} className="contents space-y-0 lg:block lg:space-y-8">
               {col.sections.map((sec, secIdx) => (
-                <div key={secIdx}>
+                <div
+                  key={secIdx}
+                  className={sec.hasExtraTopSpacing ? "lg:pt-14" : undefined}
+                  style={{ order: sec.responsiveOrder }}
+                >
                   <div className="mb-3">
-                    <h3 className="text-sm font-bold text-white tracking-wide inline-block">
+                    <h3 className="text-[18px] font-bold text-white tracking-wide inline-block">
                       {sec.title}
                     </h3>
                   </div>
-                  <ul className="space-y-3 text-[12px] font-sans">
+                  <ul className="space-y-3 text-[14px] font-sans">
                     {sec.links.map((link, linkIdx) => {
                       const isExternal = link.external || link.href.startsWith("http");
                       return (
@@ -267,7 +263,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-2 text-white font-medium text-sm">
+          <div className="flex lg:flex-wrap items-center gap-x-2 text-white font-medium text-sm">
             <Link href="/privacy-policy" className="hover:underline hover:text-white">Privacy Policy</Link>
             <span className="text-gray-600">|</span>
             <Link href="/terms-conditions/" className="hover:underline hover:text-white">Terms & Conditions</Link>

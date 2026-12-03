@@ -102,9 +102,7 @@ const Header = () => {
             {NAV_ITEMS.map((item, index) => {
               const isActive =
                 pathname === item.to ||
-                pathname?.startsWith(item.to + "/") ||
-                (item.to === "/trade-in-my-car" &&
-                  Boolean(pathname?.startsWith("/trade-in-my-car")));
+                pathname?.startsWith(item.to + "/");
 
               const isLast = index === NAV_ITEMS.length - 1;
               const isExternal = item.to.startsWith("http");
@@ -207,9 +205,7 @@ const Header = () => {
             {NAV_ITEMS.map((item) => {
               const isActive =
                 pathname === item.to ||
-                pathname?.startsWith(item.to + "/") ||
-                (item.to === "/trade-in-my-car" &&
-                  Boolean(pathname?.startsWith("/trade-in-my-car")));
+                pathname?.startsWith(item.to + "/");
 
               const isExternal = item.to.startsWith("http");
 
