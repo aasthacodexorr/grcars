@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import "./certified.css";
 import CertifiedHero from "./CertifiedHero";
 import CertificationPillars from "./CertificationPillars";
 import SpotlightChecks from "./SpotlightChecks";
