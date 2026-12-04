@@ -229,10 +229,10 @@ export default function CertificationOrbit({ brandLabel = "GR" }: { brandLabel?:
         <div className="flex min-h-[340px] flex-col items-center justify-between gap-8 overflow-hidden rounded-[var(--cert-radius-card)] bg-[var(--cert-card-inset)] px-6 py-10 text-center md:min-h-[420px] md:px-10 md:py-14 lg:min-h-[500px]">
           {/* Centered Heading */}
           <div className="flex max-w-xl flex-col items-center gap-3">
-            <h2 className="font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] md:text-[32px] md:leading-[36px]">
+            <h2 className="font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] md:text-[34px] md:leading-[38px]">
               Only the best are {brandLabel} Certified
             </h2>
-            <p className="font-sans text-base leading-6 font-medium tracking-[-0.2px] text-[var(--cert-muted)] md:text-lg md:leading-7">
+            <p className="font-sans text-[17px] leading-7 font-medium tracking-[0.01em] text-[var(--cert-muted)] md:text-[19px] md:leading-8">
               A 150-point inspection, 6-month warranty, and CARFAX on every car.
             </p>
           </div>
@@ -396,7 +396,7 @@ export default function CertificationOrbit({ brandLabel = "GR" }: { brandLabel?:
                       ref={(el) => {
                         labelTextRefs.current[idx] = el;
                       }}
-                      className="block w-max pl-2 font-sans text-sm font-semibold text-[#0d0d0d]"
+                      className="block w-max pl-2 font-sans text-[15px] font-semibold tracking-[0.01em] text-[#0d0d0d]"
                     >
                       {label}
                     </span>

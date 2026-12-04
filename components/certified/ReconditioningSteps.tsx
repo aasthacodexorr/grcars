@@ -20,7 +20,7 @@ export default function ReconditioningSteps() {
     <RevealSection className="w-full">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 md:px-6 md:py-20 lg:px-10">
         <div className="flex flex-col gap-8 md:gap-12">
-          <h2 className="max-w-full font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[34px] md:leading-[38px] lg:max-w-[50%] lg:text-[38px] lg:leading-[42px]">
+          <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)]  md:text-[36px] md:leading-[40px]  lg:text-[40px] lg:leading-[44px]">
             Checked. Addressed. Ready to enjoy.
           </h2>
 
@@ -38,10 +38,10 @@ export default function ReconditioningSteps() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <h3 className="font-sans text-lg leading-6 font-semibold tracking-[-0.2px] text-[var(--cert-ink)]">
+                  <h3 className="font-sans text-[20px] leading-7 font-semibold tracking-[0.01em] text-[var(--cert-ink)]">
                     {step.title}
                   </h3>
-                  <p className="font-sans text-sm leading-5 text-[var(--cert-muted)] md:text-base md:leading-6">
+                  <p className="font-sans text-[15px] leading-6 tracking-[0.01em] text-[var(--cert-muted)] md:text-[17px] md:leading-7">
                     {step.description}
                   </p>
                 </div>

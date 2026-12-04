@@ -67,7 +67,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
         <div className="flex flex-col gap-6">
           {/* Drawer Header */}
           <div className="flex items-center justify-between">
-            <h3 className="font-sans text-2xl font-bold tracking-tight text-[var(--cert-ink)]">
+            <h3 className="font-sans text-[25px] font-bold tracking-[0.01em] text-[var(--cert-ink)]">
               Contact
             </h3>
             <button
@@ -86,10 +86,10 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                 <Check className="h-5 w-5" />
               </span>
               <div>
-                <h4 className="font-sans text-lg font-bold text-[var(--cert-ink)]">
+                <h4 className="font-sans text-[19px] font-bold tracking-[0.01em] text-[var(--cert-ink)]">
                   We got your question
                 </h4>
-                <p className="mt-1 font-sans text-sm leading-5 text-[var(--cert-body)]">
+                <p className="mt-1 font-sans text-[15px] leading-6 tracking-[0.01em] text-[var(--cert-body)]">
                   A {SITE_CONFIG?.dealership.name || "GR Cars"} specialist will reach out via{" "}
                   <span className="font-semibold">{preferredMethod}</span> shortly.
                 </p>
@@ -100,7 +100,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                   setSubmitted(false);
                   setMessage("");
                 }}
-                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-[#0066cc] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0052a3]"
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-[#0066cc] px-5 text-[15px] font-semibold tracking-[0.01em] text-white transition-colors hover:bg-[#0052a3]"
               >
                 Send another question
               </button>
@@ -111,7 +111,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="cert-inquiry-type"
-                  className="font-sans text-xs font-semibold uppercase tracking-wide text-[var(--cert-muted)]"
+                  className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--cert-muted)]"
                 >
                   Topic
                 </label>
@@ -119,7 +119,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                   id="cert-inquiry-type"
                   value={inquiryType}
                   onChange={(e) => setInquiryType(e.target.value)}
-                  className="h-12 w-full rounded-2xl border border-black/10 bg-[#f5f5f5] px-4 font-sans text-sm font-medium text-[var(--cert-ink)] focus:border-[#0066cc] focus:bg-white focus:outline-none"
+                  className="h-12 w-full rounded-2xl border border-black/10 bg-[#f5f5f5] px-4 font-sans text-[15px] font-medium tracking-[0.01em] text-[var(--cert-ink)] focus:border-[#0066cc] focus:bg-white focus:outline-none"
                 >
                   <option value="General inquiry">General inquiry</option>
                   <option value="150-point inspection">150-point inspection</option>
@@ -132,7 +132,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="cert-phone"
-                  className="font-sans text-xs font-semibold uppercase tracking-wide text-[var(--cert-muted)]"
+                  className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--cert-muted)]"
                 >
                   Phone (optional)
                 </label>
@@ -142,7 +142,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="(905) 555-0123"
-                  className="h-12 w-full rounded-2xl border border-black/10 bg-[#f5f5f5] px-4 font-sans text-sm text-[var(--cert-ink)] placeholder:text-black/35 focus:border-[#0066cc] focus:bg-white focus:outline-none"
+                  className="h-12 w-full rounded-2xl border border-black/10 bg-[#f5f5f5] px-4 font-sans text-[15px] tracking-[0.01em] text-[var(--cert-ink)] placeholder:text-black/35 focus:border-[#0066cc] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -150,7 +150,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="cert-email"
-                  className="font-sans text-xs font-semibold uppercase tracking-wide text-[var(--cert-muted)]"
+                  className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--cert-muted)]"
                 >
                   Email
                 </label>
@@ -160,13 +160,13 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-12 w-full rounded-2xl border border-black/10 bg-[#f5f5f5] px-4 font-sans text-sm text-[var(--cert-ink)] placeholder:text-black/35 focus:border-[#0066cc] focus:bg-white focus:outline-none"
+                  className="h-12 w-full rounded-2xl border border-black/10 bg-[#f5f5f5] px-4 font-sans text-[15px] tracking-[0.01em] text-[var(--cert-ink)] placeholder:text-black/35 focus:border-[#0066cc] focus:bg-white focus:outline-none"
                 />
               </div>
 
               {/* Preferred Contact Radio Pills */}
               <div className="flex flex-col gap-2">
-                <span className="font-sans text-xs font-semibold uppercase tracking-wide text-[var(--cert-muted)]">
+                <span className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--cert-muted)]">
                   Preferred contact
                 </span>
                 <div role="radiogroup" aria-label="Preferred contact method" className="grid grid-cols-2 gap-2">
@@ -179,7 +179,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                         role="radio"
                         aria-checked={active}
                         onClick={() => setPreferredMethod(method)}
-                        className={`h-11 cursor-pointer rounded-full text-sm font-semibold transition-colors ${
+                        className={`h-11 cursor-pointer rounded-full text-[15px] font-semibold tracking-[0.01em] transition-colors ${
                           active
                             ? "bg-[#0066cc] text-white"
                             : "bg-[#f5f5f5] text-[var(--cert-ink)] hover:bg-black/10"
@@ -197,11 +197,11 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="cert-message"
-                    className="font-sans text-xs font-semibold uppercase tracking-wide text-[var(--cert-muted)]"
+                    className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--cert-muted)]"
                   >
                     Message (optional)
                   </label>
-                  <span className="font-sans text-xs text-[var(--cert-muted)]">
+                  <span className="font-sans text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">
                     {remainingChars} characters left
                   </span>
                 </div>
@@ -212,13 +212,13 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Ask about a vehicle, inspection item, warranty coverage..."
-                  className="w-full resize-none rounded-2xl border border-black/10 bg-[#f5f5f5] p-4 font-sans text-sm text-[var(--cert-ink)] placeholder:text-black/35 focus:border-[#0066cc] focus:bg-white focus:outline-none"
+                  className="w-full resize-none rounded-2xl border border-black/10 bg-[#f5f5f5] p-4 font-sans text-[15px] tracking-[0.01em] text-[var(--cert-ink)] placeholder:text-black/35 focus:border-[#0066cc] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="mt-2 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#0066cc] text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,102,204,0.28)] transition-colors hover:bg-[#0052a3]"
+                className="mt-2 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#0066cc] text-[15px] font-semibold tracking-[0.01em] text-white shadow-[0_8px_20px_rgba(0,102,204,0.28)] transition-colors hover:bg-[#0052a3]"
               >
                 Send
               </button>
@@ -234,8 +234,8 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
           >
             <Mail className="h-5 w-5 text-[#0066cc]" />
             <div>
-              <p className="font-sans text-sm font-semibold text-[var(--cert-ink)]">Email us</p>
-              <p className="truncate font-sans text-xs text-[var(--cert-muted)]">{EMAIL_1}</p>
+              <p className="font-sans text-[15px] font-semibold tracking-[0.01em] text-[var(--cert-ink)]">Email us</p>
+              <p className="truncate font-sans text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">{EMAIL_1}</p>
             </div>
           </a>
 
@@ -245,8 +245,8 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
           >
             <Phone className="h-5 w-5 text-[#0066cc]" />
             <div>
-              <p className="font-sans text-sm font-semibold text-[var(--cert-ink)]">Call us</p>
-              <p className="truncate font-sans text-xs text-[var(--cert-muted)]">{PHONE_NUMBER}</p>
+              <p className="font-sans text-[15px] font-semibold tracking-[0.01em] text-[var(--cert-ink)]">Call us</p>
+              <p className="truncate font-sans text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">{PHONE_NUMBER}</p>
             </div>
           </a>
         </div>

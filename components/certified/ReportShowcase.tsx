@@ -20,7 +20,7 @@ export default function ReportShowcase() {
     <RevealSection id="reports" className="w-full">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 md:px-6 md:py-20 lg:px-10">
         <div className="flex flex-col gap-8 md:gap-12">
-          <h2 className="max-w-full font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[34px] md:leading-[38px] lg:max-w-[50%] lg:text-[38px] lg:leading-[42px]">
+          <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[36px] md:leading-[40px] lg:max-w-[50%] lg:text-[40px] lg:leading-[44px]">
             Check the exact car
           </h2>
 
@@ -47,17 +47,17 @@ export default function ReportShowcase() {
 
                 {/* Top Subtle Badge */}
                 <div className="absolute top-5 left-5 z-10">
-                  <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                  <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[13px] font-semibold tracking-[0.01em] text-white backdrop-blur-md">
                     {card.badge}
                   </span>
                 </div>
 
                 {/* Bottom-Left Overlay Copy */}
                 <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-1 p-6">
-                  <h3 className="font-sans text-lg leading-6 font-semibold tracking-[-0.1px] text-white">
+                  <h3 className="font-sans text-[20px] leading-7 font-semibold tracking-[0.01em] text-white">
                     {card.title}
                   </h3>
-                  <p className="font-sans text-sm leading-5 text-white/80">
+                  <p className="font-sans text-[15px] leading-6 tracking-[0.01em] text-white/80">
                     {card.subtitle}
                   </p>
                 </div>
