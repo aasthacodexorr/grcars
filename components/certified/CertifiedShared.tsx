@@ -58,7 +58,7 @@ export function PillarShieldBadge({ id }: { id: CertifiedPillar["id"] }) {
         alt={badge.alt}
         width={56}
         height={56}
-        className="h-full w-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.12)]"
+        className="h-full w-full scale-140 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.12)]"
       />
     </div>
   );
