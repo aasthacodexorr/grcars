@@ -9,7 +9,7 @@ export default function CertificationPillars({ brandLabel = "GR" }: { brandLabel
     <RevealSection className="w-full">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 md:px-6 md:py-20 lg:px-10">
         <div className="flex flex-col gap-8 md:gap-12">
-          <h2 className="max-w-full font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[34px] md:leading-[38px] lg:max-w-[50%] lg:text-[38px] lg:leading-[42px]">
+          <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[36px] md:leading-[40px] lg:max-w-[50%] lg:text-[40px] lg:leading-[44px]">
             Every {brandLabel} vehicle, certified
           </h2>
 
@@ -21,11 +21,11 @@ export default function CertificationPillars({ brandLabel = "GR" }: { brandLabel
               >
                 <PillarShieldBadge id={pillar.id} />
 
-                <div className="flex flex-col gap-1 sm:mt-auto">
-                  <h3 className="font-sans text-base leading-6 font-semibold tracking-[-0.1px] text-[var(--cert-ink)]">
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-sans text-[17px] leading-7 font-semibold tracking-[0.01em] text-[var(--cert-ink)]">
                     {pillar.title}
                   </h3>
-                  <p className="font-sans text-sm leading-5 text-[var(--cert-muted)]">
+                  <p className="font-sans text-[15px] leading-6 tracking-[0.01em] text-[var(--cert-muted)]">
                     {pillar.subtitle}
                   </p>
                 </div>

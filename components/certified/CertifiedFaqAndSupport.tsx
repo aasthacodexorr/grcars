@@ -27,7 +27,7 @@ export default function CertifiedFaqAndSupport() {
               onClick={() => setOpenIndex(isOpen ? null : globalIdx)}
               className="flex w-full cursor-pointer items-center justify-between gap-4 py-1 text-left"
             >
-              <span className="font-sans text-base leading-6 font-semibold text-[var(--cert-ink)]">
+              <span className="font-sans text-[17px] leading-7 font-semibold tracking-[0.01em] text-[var(--cert-ink)]">
                 {faq.question}
               </span>
               <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.05] text-[var(--cert-ink)]">
@@ -36,7 +36,7 @@ export default function CertifiedFaqAndSupport() {
             </button>
 
             {isOpen && (
-              <p className="mt-2.5 pr-10 font-sans text-sm leading-5 text-[var(--cert-body)]">
+              <p className="mt-2.5 pr-10 font-sans text-[15px] leading-6 tracking-[0.01em] text-[var(--cert-body)]">
                 {faq.answer}
               </p>
             )}
@@ -51,7 +51,7 @@ export default function CertifiedFaqAndSupport() {
       <RevealSection id="faqs" className="w-full">
         <div className="mx-auto w-full max-w-[1440px] px-4 py-12 md:px-6 md:py-20 lg:px-10">
           <div className="flex flex-col gap-8 md:gap-12">
-            <h2 className="max-w-full font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[34px] md:leading-[38px] lg:max-w-[50%] lg:text-[38px] lg:leading-[42px]">
+            <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[36px] md:leading-[40px] lg:max-w-[50%] lg:text-[40px] lg:leading-[44px]">
               FAQs
             </h2>
 
@@ -67,14 +67,14 @@ export default function CertifiedFaqAndSupport() {
               {/* "Still have a question?" Support CTA Banner */}
               <div className="cert-support-glow relative flex flex-col justify-between gap-5 overflow-hidden rounded-[var(--cert-radius-card)] p-6 md:flex-row md:items-center md:p-8">
                 <div className="relative z-10 flex items-center gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0d0d0d] font-sans text-xl font-bold text-white shadow-sm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0d0d0d] font-sans text-[21px] font-bold tracking-[0.01em] text-white shadow-sm">
                     ?
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    <h3 className="font-sans text-base leading-6 font-semibold text-[var(--cert-ink)]">
+                    <h3 className="font-sans text-[17px] leading-7 font-semibold tracking-[0.01em] text-[var(--cert-ink)]">
                       Still have a question?
                     </h3>
-                    <p className="font-sans text-sm leading-5 text-[var(--cert-muted)]">
+                    <p className="font-sans text-[15px] leading-6 tracking-[0.01em] text-[var(--cert-muted)]">
                       One of our experts will get back to you.
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export default function CertifiedFaqAndSupport() {
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  className="relative z-10 inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0066cc] px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,102,204,0.28)] transition-colors hover:bg-[#0052a3]"
+                  className="relative z-10 inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0066cc] px-6 text-[15px] font-semibold tracking-[0.01em] text-white shadow-[0_8px_20px_rgba(0,102,204,0.28)] transition-colors hover:bg-[#0052a3]"
                 >
                   Ask a question
                 </button>

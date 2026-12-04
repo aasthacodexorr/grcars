@@ -143,7 +143,7 @@ export function VDPPriceDetails({ price }: { price: number }) {
     >
       <h2
         id="vehicle-price-heading"
-        className="mb-5 text-center text-[25px] font-semibold leading-tight tracking-[-0.02em] text-[#111827] sm:text-[30px]"
+        className="mb-5 text-center text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[#111827]"
       >
         Price Details
       </h2>
@@ -205,10 +205,10 @@ export function VDPProtection({
       className="w-full max-w-[925px] scroll-mt-44 -mt-4"
       aria-labelledby="vehicle-protection-heading"
     >
-      <header className="mb-4 mt-3 lg:mt-0 text-center">
+      <header className="mb-4 mt-3 lg:mt-10 text-center">
         <h2
           id="vehicle-protection-heading"
-          className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[#111827] sm:text-[30px]"
+          className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[#111827]"
         >
           Added Protection
         </h2>

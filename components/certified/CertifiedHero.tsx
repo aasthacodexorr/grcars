@@ -22,7 +22,7 @@ interface CertifiedHeroProps {
   brandLabel?: string;
 }
 
-const HEADLINE_TEXT = "Know the car\nbefore you buy it";
+const HEADLINE_TEXT = "Know the GR before you buy it";
 
 /**
  * Splits headline text into per-character sweep spans (32ms per char, 64ms per space)
@@ -171,7 +171,7 @@ export default function CertifiedHero({ videoSrc, brandLabel = "GR" }: Certified
           <div className="relative z-10 col-start-1 row-start-1 flex aspect-square min-h-0 flex-col items-center justify-center self-start p-6 text-center md:p-10 lg:aspect-4/3 xl:aspect-16/9">
             <div className="flex max-w-3xl flex-col items-center gap-5 md:gap-7 lg:gap-9">
               <h1
-                className="font-sans text-[36px] leading-[40px] font-bold tracking-[-0.04em] text-balance text-white md:text-[54px] md:leading-[58px] lg:text-[60px] lg:leading-[64px]"
+                className="whitespace-nowrap font-sans text-[clamp(22px,5.4vw,38px)] leading-[40px] font-semibold tracking-[-0.02em] text-white md:text-[56px] md:leading-[60px] lg:text-[62px] lg:leading-[66px]"
                 style={{
                   filter: "drop-shadow(0 1px 16px rgba(0,0,0,0.42)) drop-shadow(0 3px 56px rgba(0,0,0,0.28))",
                 }}
@@ -207,7 +207,7 @@ export default function CertifiedHero({ videoSrc, brandLabel = "GR" }: Certified
               >
                 <Link
                   href="/inventory"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#0066cc] px-6 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(0,102,204,0.38)] transition-all duration-200 hover:bg-[#0052a3] hover:shadow-[0_14px_32px_rgba(0,102,204,0.45)] active:scale-[0.98]"
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#0066cc] px-6 text-[15px] font-medium tracking-[0.01em] text-white shadow-[0_10px_28px_rgba(0,102,204,0.38)] transition-all duration-200 hover:bg-[#0052a3] hover:shadow-[0_14px_32px_rgba(0,102,204,0.45)] active:scale-[0.98]"
                 >
                   Shop {brandLabel} Certified
                 </Link>

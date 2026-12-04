@@ -24,13 +24,13 @@ export default function FloatingCertifiedDock({ brandLabel = "GR" }: { brandLabe
       }`}
     >
       <div className="cert-shadow-float pointer-events-auto flex items-center gap-4 rounded-full border border-black/[0.07] bg-white/85 py-2 pr-2 pl-5 backdrop-blur-md">
-        <span className="font-sans text-sm font-medium text-[var(--cert-muted)]">
+        <span className="font-sans text-[15px] font-medium tracking-[0.01em] text-[var(--cert-muted)]">
           Find your next car
         </span>
         <Link
           href="/inventory"
           tabIndex={visible ? 0 : -1}
-          className="inline-flex h-10 items-center justify-center rounded-full bg-[#0066cc] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0052a3]"
+          className="inline-flex h-10 items-center justify-center rounded-full bg-[#0066cc] px-5 text-[15px] font-semibold tracking-[0.01em] text-white transition-colors hover:bg-[#0052a3]"
         >
           Shop {brandLabel} Certified
         </Link>

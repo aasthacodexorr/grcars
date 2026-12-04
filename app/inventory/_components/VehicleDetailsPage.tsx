@@ -261,7 +261,7 @@ export default async function VehicleDetailsPage({
                                 {hasFeatures && (
                                     <div
                                         id="vehicle-features-section"
-                                        className="w-full max-w-[925px] scroll-mt-44 mb-0 lg:mb-10"
+                                        className="w-full max-w-[925px] scroll-mt-44 mb-0"
                                     >
                                         <VehicleFeatures vehicle={vehicle} />
                                     </div>

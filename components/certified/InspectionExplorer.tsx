@@ -22,14 +22,14 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
           <div className="flex flex-col gap-8 md:gap-12">
             {/* Header Row */}
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <h2 className="max-w-full font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[34px] md:leading-[38px] lg:max-w-[50%] lg:text-[38px] lg:leading-[42px]">
+              <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[36px] md:leading-[40px] lg:max-w-[50%] lg:text-[40px] lg:leading-[44px]">
                 See all {totalChecks} checks
               </h2>
 
               <button
                 type="button"
                 onClick={() => setSampleOpen(true)}
-                className="inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#eaf5ff] px-5 text-sm font-semibold text-[#0066cc] transition-colors hover:bg-[#d8ecff]"
+                className="inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#eaf5ff] px-5 text-[15px] font-semibold tracking-[0.01em] text-[#0066cc] transition-colors hover:bg-[#d8ecff]"
               >
                 View sample report
               </button>
@@ -51,20 +51,13 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setActiveCategoryId(category.id)}
-                      className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-semibold transition-all duration-150 ${
+                      className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-[15px] font-semibold tracking-[0.01em] transition-all duration-150 ${
                         isSelected
                           ? "bg-[#0066cc] text-white shadow-[0_6px_18px_rgba(0,102,204,0.28)]"
                           : "bg-[var(--cert-card-inset)] text-[var(--cert-ink)] hover:bg-black/[0.08]"
                       }`}
                     >
                       <span>{category.label}</span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                          isSelected ? "bg-white/20 text-white" : "bg-black/[0.06] text-[var(--cert-muted)]"
-                        }`}
-                      >
-                        {category.items.length}
-                      </span>
                     </button>
                   );
                 })}
@@ -79,7 +72,7 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
                   {activeCategory.items.map((item) => (
                     <li key={item} className="flex items-center gap-3.5">
                       <CheckBadge />
-                      <span className="font-sans text-base leading-6 font-medium text-[var(--cert-ink)]">
+                      <span className="font-sans text-[17px] leading-7 font-medium tracking-[0.01em] text-[var(--cert-ink)]">
                         {item}
                       </span>
                     </li>
@@ -104,11 +97,8 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
                       className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="font-sans text-base font-semibold text-[var(--cert-ink)]">
+                        <span className="font-sans text-[17px] font-semibold tracking-[0.01em] text-[var(--cert-ink)]">
                           {category.label}
-                        </span>
-                        <span className="rounded-full bg-[#eaf5ff] px-2.5 py-0.5 text-xs font-semibold text-[#0066cc]">
-                          {category.items.length}
                         </span>
                       </div>
 
@@ -125,7 +115,7 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
                           {category.items.map((item) => (
                             <li key={item} className="flex items-center gap-3">
                               <CheckBadge />
-                              <span className="font-sans text-sm leading-5 font-medium text-[var(--cert-ink)]">
+                              <span className="font-sans text-[15px] leading-6 font-medium tracking-[0.01em] text-[var(--cert-ink)]">
                                 {item}
                               </span>
                             </li>
@@ -157,11 +147,11 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-black/10 px-6 py-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f9f3] px-3 py-1 text-xs font-semibold text-[#007955]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f9f3] px-3 py-1 text-[13px] font-semibold tracking-[0.01em] text-[#007955]">
                   <span className="h-2 w-2 rounded-full bg-[#00af66]" />
                   {brandLabel} Certified · {totalChecks}/{totalChecks} Passed
                 </span>
-                <h3 className="mt-2 font-sans text-xl font-bold text-[var(--cert-ink)]">
+                <h3 className="mt-2 font-sans text-[21px] font-bold tracking-[0.01em] text-[var(--cert-ink)]">
                   Sample {totalChecks}-Point Inspection Report
                 </h3>
               </div>
@@ -170,7 +160,7 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="hidden h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#eaf5ff] px-4 text-xs font-semibold text-[#0066cc] transition-colors hover:bg-[#d8ecff] sm:inline-flex"
+                  className="hidden h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#eaf5ff] px-4 text-[13px] font-semibold tracking-[0.01em] text-[#0066cc] transition-colors hover:bg-[#d8ecff] sm:inline-flex"
                 >
                   Print
                 </button>
@@ -187,38 +177,38 @@ export default function InspectionExplorer({ brandLabel = "GR" }: { brandLabel?:
 
             {/* Modal Body */}
             <div className="overflow-y-auto px-6 py-5 space-y-6">
-              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#f5f5f5] p-4 text-sm sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#f5f5f5] p-4 text-[15px] tracking-[0.01em] sm:grid-cols-4">
                 <div>
-                  <p className="text-xs text-[var(--cert-muted)]">Status</p>
-                  <p className="font-semibold text-[#007955]">Certified Passed</p>
+                  <p className="text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">Status</p>
+                  <p className="font-semibold tracking-[0.01em] text-[#007955]">Certified Passed</p>
                 </div>
                 <div>
-                  <p className="text-xs text-[var(--cert-muted)]">Warranty</p>
-                  <p className="font-semibold text-[var(--cert-ink)]">6-Month Included</p>
+                  <p className="text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">Warranty</p>
+                  <p className="font-semibold tracking-[0.01em] text-[var(--cert-ink)]">6-Month Included</p>
                 </div>
                 <div>
-                  <p className="text-xs text-[var(--cert-muted)]">Exchange</p>
-                  <p className="font-semibold text-[var(--cert-ink)]">10-Day Guarantee</p>
+                  <p className="text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">Exchange</p>
+                  <p className="font-semibold tracking-[0.01em] text-[var(--cert-ink)]">10-Day Guarantee</p>
                 </div>
                 <div>
-                  <p className="text-xs text-[var(--cert-muted)]">History</p>
-                  <p className="font-semibold text-[var(--cert-ink)]">Clean CARFAX</p>
+                  <p className="text-[13px] tracking-[0.01em] text-[var(--cert-muted)]">History</p>
+                  <p className="font-semibold tracking-[0.01em] text-[var(--cert-ink)]">Clean CARFAX</p>
                 </div>
               </div>
 
               {INSPECTION_CATEGORIES.map((category) => (
                 <div key={category.id} className="space-y-3">
                   <div className="flex items-center justify-between border-b border-black/10 pb-2">
-                    <h4 className="font-sans text-base font-bold text-[var(--cert-ink)]">
+                    <h4 className="font-sans text-[17px] font-bold tracking-[0.01em] text-[var(--cert-ink)]">
                       {category.label}
                     </h4>
-                    <span className="text-xs font-semibold text-[#007955]">
+                    <span className="text-[13px] font-semibold tracking-[0.01em] text-[#007955]">
                       {category.items.length}/{category.items.length} Passed
                     </span>
                   </div>
                   <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {category.items.map((item) => (
-                      <li key={item} className="flex items-center gap-2.5 text-sm text-[var(--cert-ink)]">
+                      <li key={item} className="flex items-center gap-2.5 text-[15px] tracking-[0.01em] text-[var(--cert-ink)]">
                         <CheckBadge className="h-5 w-5" />
                         <span>{item}</span>
                       </li>

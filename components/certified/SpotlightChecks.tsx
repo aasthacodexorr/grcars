@@ -12,7 +12,7 @@ export default function SpotlightChecks() {
         <div className="flex flex-col gap-8 md:gap-12">
           {/* Split Header */}
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="max-w-full font-sans text-[26px] leading-[30px] font-bold tracking-[-0.03em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[34px] md:leading-[38px] lg:max-w-[50%] lg:text-[38px] lg:leading-[42px]">
+            <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[36px] md:leading-[40px] lg:max-w-[50%] lg:text-[40px] lg:leading-[44px]">
               Start with the essentials
             </h2>
 
@@ -24,7 +24,7 @@ export default function SpotlightChecks() {
               {SPOTLIGHT_CHECKS.map((check) => (
                 <li key={check} className="flex items-center gap-3.5">
                   <CheckBadge />
-                  <span className="font-sans text-base leading-6 font-medium text-[var(--cert-ink)]">
+                  <span className="font-sans text-[17px] leading-7 font-medium tracking-[0.01em] text-[var(--cert-ink)]">
                     {check}
                   </span>
                 </li>
