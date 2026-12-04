@@ -65,6 +65,7 @@ const Footer = () => {
             { label: "PAYMENT CALCULATOR", href: "/payment-calculator" },
             { label: "ABOUT US", href: "/about-us" },
             { label: "BLOG", href: "https://blog.grcars.ca/" },
+            // { label: "CERTIFIED", href: "/certified" },
             { label: "CONTACT", href: "/contact-us" },
           ],
         },
@@ -124,11 +125,11 @@ const Footer = () => {
           title: "SELL MY CAR",
           responsiveOrder: 4,
           links: [
-            { label: "SELL MY CAR IN TORONTO", href: "/trade-in-my-car-in-toronto", external: false },
-            { label: "SELL MY CAR IN BRAMPTON", href: "/trade-in-my-car-in-brampton", external: false },
-            { label: "SELL MY CAR IN MISSISSAUGA", href: "/trade-in-my-car-in-mississauga", external: false },
-            { label: "SELL MY CAR IN MILTON", href: "/trade-in-my-car-in-milton", external: false },
-            { label: "SELL MY CAR IN CALEDON", href: "/trade-in-my-car-in-caledon", external: false },
+            { label: "SELL MY CAR IN TORONTO", href: "/Sell-my-car-toronto", external: false },
+            { label: "SELL MY CAR IN BRAMPTON", href: "/Sell-my-car-brampton", external: false },
+            { label: "SELL MY CAR IN MISSISSAUGA", href: "/Sell-my-car-mississauga", external: false },
+            { label: "SELL MY CAR IN MILTON", href: "/Sell-my-car-milton", external: false },
+            { label: "SELL MY CAR IN CALEDON", href: "/Sell-my-car-caledon", external: false },
           ],
         },
         {
@@ -145,7 +146,7 @@ const Footer = () => {
 
   return (
     <footer className="w-full font-sans">
-      <div className="max-w-[2050px] mx-auto bg-[#101827] text-white px-8 pt-8 pb-6 sm:px-12 lg:px-14">
+      <div className={`max-w-[2050px] mx-auto bg-[#101827] text-white px-8 pt-8 ${pathname === "/certified" ? "pb-24" : "pb-6"} sm:px-12 lg:px-14`}>
 
         {/* Main Grid: Logo + Nav Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 mb-1">
@@ -253,9 +254,9 @@ const Footer = () => {
 
         {/* Copyright and Legal Terms */}
         <div className="pt-6 space-y-3 text-[15px] text-white">
-          <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-sm text-white">
+          <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-xs sm:text-sm text-white">
             <p>Copyright © {new Date().getFullYear()} GR Cars Inc. All Rights Reserved.</p>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center justify-center text-center gap-1 w-full sm:text-left sm:w-auto">
               <span>Powered by</span>
               <a href="https://www.zopdealer.com/" target="_blank" rel="noopener noreferrer">
                 <Image src={zlogo} alt="Zop Dealer" width={18} height={18} className="w-auto h-3.5 object-contain" />
