@@ -1,18 +1,15 @@
 "use client";
 
 import React from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { RECONDITIONING_STEPS, ReconditioningStep } from "@/constants/certifiedData";
+import { CERTIFIED_IMAGES } from "@/constants/certifiedImages";
 import { RevealSection } from "./CertifiedShared";
 
-import whyImgBreak from "@/assets/icons/whyImg-break.jpg";
-import tireImg from "@/assets/icons/tire.jpg";
-import sellImg2 from "@/assets/cars/sell-image2.jpg";
-
-const STEP_IMAGES: Record<ReconditioningStep["imageKey"], StaticImageData> = {
-  inspect: whyImgBreak,
-  address: tireImg,
-  review: sellImg2,
+const STEP_IMAGES: Record<ReconditioningStep["imageKey"], string> = {
+  inspect: CERTIFIED_IMAGES.reconditioning.inspect,
+  address: CERTIFIED_IMAGES.reconditioning.address,
+  review: CERTIFIED_IMAGES.reconditioning.review,
 };
 
 export default function ReconditioningSteps() {

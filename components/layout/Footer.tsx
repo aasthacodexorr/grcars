@@ -65,11 +65,11 @@ const Footer = () => {
             { label: "PAYMENT CALCULATOR", href: "/payment-calculator" },
             { label: "ABOUT US", href: "/about-us" },
             { label: "BLOG", href: "https://blog.grcars.ca/" },
-            // { label: "CERTIFIED", href: "/certified" },
+            { label: "CERTIFIED", href: "/certified" },
             { label: "CONTACT", href: "/contact-us" },
           ],
         },
-      ],
+      ]
     },
 
     {
