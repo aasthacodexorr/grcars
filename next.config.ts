@@ -111,6 +111,31 @@ const nextConfig: NextConfig = {
         destination: '/used-car-dealership-toronto',
         permanent: true,
       },
+      {
+        source: '/trade-in-my-car-in-brampton',
+        destination: '/Sell-my-car-brampton',
+        permanent: true,
+      },
+      {
+        source: '/trade-in-my-car-in-caledon',
+        destination: '/Sell-my-car-caledon',
+        permanent: true,
+      },
+      {
+        source: '/trade-in-my-car-in-milton',
+        destination: '/Sell-my-car-milton',
+        permanent: true,
+      },
+      {
+        source: '/trade-in-my-car-in-mississauga',
+        destination: '/Sell-my-car-mississauga',
+        permanent: true,
+      },
+      {
+        source: '/trade-in-my-car-in-toronto',
+        destination: '/Sell-my-car-toronto',
+        permanent: true,
+      },
     ];
   },
 

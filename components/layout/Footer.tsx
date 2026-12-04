@@ -125,11 +125,11 @@ const Footer = () => {
           title: "SELL MY CAR",
           responsiveOrder: 4,
           links: [
-            { label: "SELL MY CAR IN TORONTO", href: "/trade-in-my-car-in-toronto", external: false },
-            { label: "SELL MY CAR IN BRAMPTON", href: "/trade-in-my-car-in-brampton", external: false },
-            { label: "SELL MY CAR IN MISSISSAUGA", href: "/trade-in-my-car-in-mississauga", external: false },
-            { label: "SELL MY CAR IN MILTON", href: "/trade-in-my-car-in-milton", external: false },
-            { label: "SELL MY CAR IN CALEDON", href: "/trade-in-my-car-in-caledon", external: false },
+            { label: "SELL MY CAR IN TORONTO", href: "/Sell-my-car-toronto", external: false },
+            { label: "SELL MY CAR IN BRAMPTON", href: "/Sell-my-car-brampton", external: false },
+            { label: "SELL MY CAR IN MISSISSAUGA", href: "/Sell-my-car-mississauga", external: false },
+            { label: "SELL MY CAR IN MILTON", href: "/Sell-my-car-milton", external: false },
+            { label: "SELL MY CAR IN CALEDON", href: "/Sell-my-car-caledon", external: false },
           ],
         },
         {
