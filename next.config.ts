@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "phaeton.b-cdn.net",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "blog.grcars.ca",
         pathname: "/**",
       },

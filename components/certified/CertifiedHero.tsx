@@ -1,19 +1,10 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import whyImgBreak from "@/assets/icons/whyImg-break.jpg";
-import batteryImg from "@/assets/icons/Battery.jpg";
-import tireImg from "@/assets/icons/tire.jpg";
-import pc2Img from "@/assets/cars/PC2.jpg";
-import pc1Img from "@/assets/cars/PC1.jpg";
-import sellImg1 from "@/assets/cars/sell-image1.jpg";
-import sellImg2 from "@/assets/cars/sell-image2.jpg";
-import carFeatured2 from "@/assets/cars/car-featured-2.jpg";
-import carFeatured3 from "@/assets/cars/car-featured-3.jpg";
-import carFeatured4 from "@/assets/cars/car-featured-4.jpg";
+import { CERTIFIED_IMAGES } from "@/constants/certifiedImages";
 
 interface CertifiedHeroProps {
   /** Optional custom MP4 URL if you add a video file under /public later. */
@@ -58,48 +49,66 @@ const COLLAGE_COLUMNS = [
   {
     className: "cert-col-1",
     tiles: [
-      { src: tireImg, alt: "Alloy wheel and tire tread inspection" },
-      { src: carFeatured4, alt: "Inspected pickup truck" },
-      { src: sellImg1, alt: "Road test inspection" },
+      { src: CERTIFIED_IMAGES.heroCollage[0][0], alt: "Alloy wheel and tire tread inspection" },
+      { src: CERTIFIED_IMAGES.heroCollage[0][1], alt: "Inspected pickup truck" },
+      { src: CERTIFIED_IMAGES.heroCollage[0][2], alt: "Road test inspection" },
     ],
   },
   {
     className: "cert-col-2",
     tiles: [
-      { src: pc2Img, alt: "OBD2 diagnostics check" },
-      { src: whyImgBreak, alt: "Brake rotor and caliper check" },
-      { src: carFeatured3, alt: "Sports coupe exterior inspection" },
+      { src: CERTIFIED_IMAGES.heroCollage[1][0], alt: "OBD2 diagnostics check" },
+      { src: CERTIFIED_IMAGES.heroCollage[1][1], alt: "Brake rotor and caliper check" },
+      { src: CERTIFIED_IMAGES.heroCollage[1][2], alt: "Sports coupe exterior inspection" },
     ],
   },
   {
     className: "cert-col-3",
     // Center tile (index 1) is the focal zoom-out / zoom-in hero frame
     tiles: [
-      { src: sellImg2, alt: "Highway performance road test" },
-      { src: batteryImg, alt: "Under-hood mechanical & battery inspection" },
-      { src: pc1Img, alt: "Certified key handoff" },
+      { src: CERTIFIED_IMAGES.heroCollage[2][0], alt: "Highway performance road test" },
+      { src: CERTIFIED_IMAGES.heroCollage[2][1], alt: "Under-hood mechanical & battery inspection" },
+      { src: CERTIFIED_IMAGES.heroCollage[2][2], alt: "Certified key handoff" },
     ],
   },
   {
     className: "cert-col-4",
     tiles: [
-      { src: carFeatured2, alt: "Certified SUV inspection" },
-      { src: tireImg, alt: "Tire sidewall & pressure check" },
-      { src: pc2Img, alt: "Digital vehicle diagnostic scan" },
+      { src: CERTIFIED_IMAGES.heroCollage[3][0], alt: "Certified SUV inspection" },
+      { src: CERTIFIED_IMAGES.heroCollage[3][1], alt: "Tire sidewall & pressure check" },
+      { src: CERTIFIED_IMAGES.heroCollage[3][2], alt: "Digital vehicle diagnostic scan" },
     ],
   },
   {
     className: "cert-col-5",
     tiles: [
-      { src: whyImgBreak, alt: "Brake pad measurement" },
-      { src: sellImg1, alt: "Suspension and handling test" },
-      { src: batteryImg, alt: "Powertrain & charging check" },
+      { src: CERTIFIED_IMAGES.heroCollage[4][0], alt: "Brake pad measurement" },
+      { src: CERTIFIED_IMAGES.heroCollage[4][1], alt: "Suspension and handling test" },
+      { src: CERTIFIED_IMAGES.heroCollage[4][2], alt: "Powertrain & charging check" },
     ],
   },
 ];
 
 export default function CertifiedHero({ videoSrc, brandLabel = "GR" }: CertifiedHeroProps) {
   const { renderedLines, headlineEndMs } = useSweepTokens(HEADLINE_TEXT);
+  const [focusImageIndex, setFocusImageIndex] = useState(0);
+
+  useEffect(() => {
+    if (videoSrc) return;
+
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+    const timeoutId = setTimeout(() => {
+      setFocusImageIndex((index) => (index + 1) % CERTIFIED_IMAGES.heroFocusSequence.length);
+      intervalId = setInterval(() => {
+        setFocusImageIndex((index) => (index + 1) % CERTIFIED_IMAGES.heroFocusSequence.length);
+      }, 8500);
+    }, 2200);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [videoSrc]);
 
   return (
     <section id="certified-hero" className="w-full">
@@ -147,7 +156,11 @@ export default function CertifiedHero({ videoSrc, brandLabel = "GR" }: Certified
                             className="relative w-full flex-1 overflow-hidden rounded-[14px] bg-[#0e1724] md:rounded-[20px]"
                           >
                             <Image
-                              src={tile.src}
+                              src={
+                                colIdx === 2 && tileIdx === 1
+                                  ? CERTIFIED_IMAGES.heroFocusSequence[focusImageIndex]
+                                  : tile.src
+                              }
                               alt={tile.alt}
                               fill
                               priority={colIdx === 2 && tileIdx === 1}
