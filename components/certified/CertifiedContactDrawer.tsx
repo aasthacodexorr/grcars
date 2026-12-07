@@ -23,11 +23,17 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
 
   useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open, onClose]);
 
   useEffect(() => {
@@ -60,7 +66,7 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto bg-white p-6 shadow-2xl md:p-8"
+        className="flex h-full w-full max-w-[410px] flex-col justify-between overflow-y-auto bg-white p-6 shadow-2xl md:px-6 md:py-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-col gap-6">
@@ -73,10 +79,19 @@ export default function CertifiedContactDrawer({ open, onClose }: CertifiedConta
               type="button"
               aria-label="Close contact drawer"
               onClick={onClose}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/5 text-[var(--cert-ink)] transition-colors hover:bg-black/10"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/[0.06] text-[var(--cert-ink)] transition-colors hover:bg-black/10"
             >
               <X className="h-5 w-5" />
             </button>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <h4 className="font-sans text-[30px] leading-[36px] font-bold tracking-[-0.02em] text-[var(--cert-ink)] md:text-[34px] md:leading-[40px]">
+              We&apos;re here to help
+            </h4>
+            <p className="max-w-[350px] font-sans text-[16px] leading-7 tracking-[0.01em] text-[var(--cert-muted)]">
+              Fill out the form below, and one of our experts will contact you shortly.
+            </p>
           </div>
 
           {/* Zopsoftware Contact Form Iframe */}
