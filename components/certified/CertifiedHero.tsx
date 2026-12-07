@@ -13,7 +13,7 @@ interface CertifiedHeroProps {
   brandLabel?: string;
 }
 
-const HEADLINE_TEXT = "Know the GR before you buy it";
+const HEADLINE_TEXT = "Know the Cars before you buy it";
 
 /**
  * Splits headline text into per-character sweep spans (32ms per char, 64ms per space)
