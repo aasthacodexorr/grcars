@@ -19,7 +19,7 @@ export const NAV_ITEMS = [
   { label: "Sell/Trade", to: "/trade-in-my-car" },
   { label: "Financing", to: "/finance" },
   { label: "Tire & Rims", to: "https://www.grwheels.ca/" },
-  { label: "Contact", to: "/contact-us" }, 
+  { label: "Certified", to: "/certified" },
 ] as const;
 
 
