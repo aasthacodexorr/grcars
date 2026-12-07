@@ -10,7 +10,7 @@ export default function CertificationPillars({ brandLabel = "GR" }: { brandLabel
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 md:px-6 md:py-20 lg:px-10">
         <div className="flex flex-col gap-8 md:gap-12">
           <h2 className="max-w-full font-sans text-[28px] leading-[32px] font-bold tracking-[-0.01em] text-[var(--cert-ink)] sm:max-w-[75%] md:text-[36px] md:leading-[40px] lg:max-w-[50%] lg:text-[40px] lg:leading-[44px]">
-            Every {brandLabel} car, certified
+            Every {brandLabel} vehicle, certified
           </h2>
 
           <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">

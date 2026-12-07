@@ -69,12 +69,8 @@ export default function VDPRecentlyViewed({
     });
   };
 
-  if (!isHydrated) {
+  if (!isHydrated || otherVehicles.length === 0) {
     return null;
-  }
-
-  if (otherVehicles.length === 0) {
-    return <div aria-hidden="true" className="h-16 w-full" />;
   }
 
   return (
@@ -82,7 +78,7 @@ export default function VDPRecentlyViewed({
       className="w-full bg-white mb-10 overflow-hidden"
       aria-labelledby="vdp-recently-viewed-heading"
     >
-      <div className="mx-auto w-full max-w-[1664px] px-3 lg:px-8">
+      <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20">
         {/* Section Heading & Carousel Controls */}
         <div className="mb-6 flex flex-col items-center lg:flex-row lg:justify-between mt-7 sm:mt-18  ">
           <h2
