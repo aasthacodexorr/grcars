@@ -395,8 +395,7 @@ export default function AskAnythingCard({
                 className="-mt-1 text-[12px] leading-4 text-red-600"
                 role="alert"
               >
-                Please enter a valid phone number, with a country code (e.g. +44)
-                if it is not a US number.
+                Please enter a valid phone number, with a country code (e.g. +44) if it is not a Canadian number.
               </p>
             )}
 
