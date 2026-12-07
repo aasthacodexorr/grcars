@@ -132,15 +132,15 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 pb-8 border-b border-gray-800/80">
 
           {/* Brand, Contact Info, Call Us & Social Column */}
-          <div className="lg:col-span-1 flex flex-col gap-6">
-            <Link href="/" className="inline-block">
+          <div className="contents lg:col-span-1 lg:flex lg:flex-col lg:gap-6">
+            <Link href="/" className="inline-block order-0 lg:order-none">
               <div className="rounded-full -mt-4 flex items-center justify-start -ml-4">
                 <img src={logo?.src} alt="GR Cars Logo" width={"220"} />
               </div>
             </Link>
 
             {/* Contact Info */}
-            <div>
+            <div className="order-5 lg:order-none">
               <h3 className="text-[18px] font-bold text-white tracking-wide mb-3">
                 CONTACT INFO
               </h3>
@@ -160,7 +160,7 @@ const Footer = () => {
                   </a>
                 </li>
               </ul>
-              <div className="mt-4">
+              <div className="mt-4 hidden lg:block">
                 <a
                   href={googleMapsUrl}
                   target="_blank"
@@ -173,7 +173,7 @@ const Footer = () => {
             </div>
 
             {/* Call Us */}
-            <div>
+            <div className="order-6 lg:order-none">
               <h3 className="text-[18px] font-bold text-white tracking-wide mb-2">
                 CALL US
               </h3>
@@ -186,7 +186,7 @@ const Footer = () => {
             </div>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-4 pt-1 text-gray-200">
+            <div className="flex items-center gap-4 pt-1 text-gray-200 order-7 lg:order-none">
               <a href={safeD.social_media_facebook || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Facebook">
                 <Image
                   src={facebook}
