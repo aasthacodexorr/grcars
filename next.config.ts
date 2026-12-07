@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "phaeton.b-cdn.net",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "blog.grcars.ca",
         pathname: "/**",
       },
@@ -60,6 +65,7 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+    qualities: [75, 90],
   },
 
   async redirects() {
@@ -113,27 +119,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/trade-in-my-car-in-brampton',
-        destination: '/Sell-my-car-brampton',
+        destination: '/sell-my-car-brampton',
         permanent: true,
       },
       {
         source: '/trade-in-my-car-in-caledon',
-        destination: '/Sell-my-car-caledon',
+        destination: '/sell-my-car-caledon',
         permanent: true,
       },
       {
         source: '/trade-in-my-car-in-milton',
-        destination: '/Sell-my-car-milton',
+        destination: '/sell-my-car-milton',
         permanent: true,
       },
       {
         source: '/trade-in-my-car-in-mississauga',
-        destination: '/Sell-my-car-mississauga',
+        destination: '/sell-my-car-mississauga',
         permanent: true,
       },
       {
         source: '/trade-in-my-car-in-toronto',
-        destination: '/Sell-my-car-toronto',
+        destination: '/sell-my-car-toronto',
         permanent: true,
       },
     ];

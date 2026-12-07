@@ -1,18 +1,15 @@
 "use client";
 
 import React from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { REPORT_CARDS, ReportCardItem } from "@/constants/certifiedData";
+import { CERTIFIED_IMAGES } from "@/constants/certifiedImages";
 import { RevealSection } from "./CertifiedShared";
 
-import pc2Img from "@/assets/cars/PC2.jpg";
-import batteryImg from "@/assets/icons/Battery.jpg";
-import pc1Img from "@/assets/cars/PC1.jpg";
-
-const CARD_IMAGES: Record<ReportCardItem["imageKey"], StaticImageData> = {
-  inspection: pc2Img,
-  diagnostics: batteryImg,
-  carfax: pc1Img,
+const CARD_IMAGES: Record<ReportCardItem["imageKey"], string> = {
+  inspection: CERTIFIED_IMAGES.reports.inspection,
+  diagnostics: CERTIFIED_IMAGES.reports.diagnostics,
+  carfax: CERTIFIED_IMAGES.reports.carfax,
 };
 
 export default function ReportShowcase() {
@@ -35,14 +32,14 @@ export default function ReportShowcase() {
                   src={CARD_IMAGES[card.imageKey]}
                   alt={card.title}
                   fill
-                  sizes="(max-width: 1024px) 320px, 33vw"
+                  sizes=""
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
 
                 {/* Bottom Gradient Scrim */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10"
+                  className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/10"
                 />
 
                 {/* Top Subtle Badge */}

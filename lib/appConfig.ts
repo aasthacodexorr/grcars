@@ -39,7 +39,7 @@ export const defaultAppConfig = defineAppConfig({
     cell_phone_2: "",
     fax_number_1: "",
     fax_number_2: "",
-    email_1: "support@example.com",
+    email_1: "sales@grcars.ca",
     email_2: "",
     social_media_facebook: "https://www.facebook.com/Gediroute.ca",
     social_media_instagram: "https://www.instagram.com/gediroutecars/",
