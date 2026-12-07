@@ -1,5 +1,5 @@
 const CERTIFIED_IMAGE_SEQUENCE = [
-  "https://phaeton.b-cdn.net/images/car-service-person.png",
+  "https://phaeton.b-cdn.net/images/car-service-person.png?v=2",
   "https://phaeton.b-cdn.net/images/automotive-diagnostic-scan-inside-modern-car.png",
   "https://phaeton.b-cdn.net/images/focused-mechanic-diagnosing-car-laptop.png",
   "https://phaeton.b-cdn.net/images/tire-servicing.png",
