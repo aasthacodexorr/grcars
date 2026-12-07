@@ -65,11 +65,11 @@ const Footer = () => {
             { label: "PAYMENT CALCULATOR", href: "/payment-calculator" },
             { label: "ABOUT US", href: "/about-us" },
             { label: "BLOG", href: "https://blog.grcars.ca/" },
-            // { label: "CERTIFIED", href: "/certified" },
+            { label: "CERTIFIED", href: "/certified" },
             { label: "CONTACT", href: "/contact-us" },
           ],
         },
-      ],
+      ]
     },
 
     {
@@ -104,18 +104,6 @@ const Footer = () => {
             { label: "USED CARS IN CALEDON", href: "/inventory/used-cars-caledon", external: false },
           ],
         },
-        {
-          title: "CONTACT INFO",
-          hasUnderline: true,
-          hasExtraTopSpacing: true,
-          responsiveOrder: 5,
-          links: [
-            { label: "316 ORENDA RD,", href: googleMapsUrl },
-            { label: "BRAMPTON ON,", href: googleMapsUrl },
-            { label: "L6T 1G1", href: googleMapsUrl },
-          ],
-          hasDirectionButton: true,
-        },
       ],
     },
 
@@ -125,19 +113,11 @@ const Footer = () => {
           title: "SELL MY CAR",
           responsiveOrder: 4,
           links: [
-            { label: "SELL MY CAR IN TORONTO", href: "/Sell-my-car-toronto", external: false },
-            { label: "SELL MY CAR IN BRAMPTON", href: "/Sell-my-car-brampton", external: false },
-            { label: "SELL MY CAR IN MISSISSAUGA", href: "/Sell-my-car-mississauga", external: false },
-            { label: "SELL MY CAR IN MILTON", href: "/Sell-my-car-milton", external: false },
-            { label: "SELL MY CAR IN CALEDON", href: "/Sell-my-car-caledon", external: false },
-          ],
-        },
-        {
-          title: "CALL US",
-          hasExtraTopSpacing: true,
-          responsiveOrder: 6,
-          links: [
-            { label: "Sales: 1-(905)-247-8040", href: "tel:+19052478040" },
+            { label: "SELL MY CAR IN TORONTO", href: "/sell-my-car-toronto", external: false },
+            { label: "SELL MY CAR IN BRAMPTON", href: "/sell-my-car-brampton", external: false },
+            { label: "SELL MY CAR IN MISSISSAUGA", href: "/sell-my-car-mississauga", external: false },
+            { label: "SELL MY CAR IN MILTON", href: "/sell-my-car-milton", external: false },
+            { label: "SELL MY CAR IN CALEDON", href: "/sell-my-car-caledon", external: false },
           ],
         },
       ],
@@ -148,19 +128,95 @@ const Footer = () => {
     <footer className="w-full font-sans">
       <div className={`max-w-[2050px] mx-auto bg-[#101827] text-white px-8 pt-8 ${pathname === "/certified" ? "pb-24" : "pb-6"} sm:px-12 lg:px-14`}>
 
-        {/* Main Grid: Logo + Nav Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 mb-1">
+        {/* Main Grid: Brand & Contact Column + 4 Nav Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 pb-8 border-b border-gray-800/80">
 
-          {/* Logo Column */}
-          <div className="lg:col-span-1 " >
-            <Link href="/" className="inline-block">
-              <div className="rounded-full -mt-4 flex items-center justify-center -ml-4">
-                <img src={logo?.src} alt="Logo" width={"240"} />
+          {/* Brand, Contact Info, Call Us & Social Column */}
+          <div className="contents lg:col-span-1 lg:flex lg:flex-col lg:gap-6">
+            <Link href="/" className="inline-block order-0 lg:order-none">
+              <div className="rounded-full -mt-4 flex items-center justify-start -ml-4">
+                <img src={logo?.src} alt="GR Cars Logo" width={"220"} />
               </div>
             </Link>
+
+            {/* Contact Info */}
+            <div className="order-5 lg:order-none">
+              <h3 className="text-[18px] font-bold text-white tracking-wide mb-3">
+                CONTACT INFO
+              </h3>
+              <ul className="space-y-2 text-[14px] text-gray-200 font-sans">
+                <li>
+                  <a
+                    href={googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors block leading-relaxed"
+                  >
+                    316 ORENDA RD,
+                    <br />
+                    BRAMPTON ON,
+                    <br />
+                    L6T 1G1
+                  </a>
+                </li>
+              </ul>
+              <div className="mt-4 hidden lg:block">
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-[#0080ff] hover:bg-blue-600 text-white font-medium px-6 py-2.5 rounded-full text-sm transition-colors"
+                >
+                  Get Directions
+                </a>
+              </div>
+            </div>
+
+            {/* Call Us */}
+            <div className="order-6 lg:order-none">
+              <h3 className="text-[18px] font-bold text-white tracking-wide mb-2">
+                CALL US
+              </h3>
+              <a
+                href="tel:+19052478040"
+                className="text-[14px] text-gray-200 hover:text-white transition-colors inline-block"
+              >
+                Sales: 1-(905)-247-8040
+              </a>
+            </div>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-4 pt-1 text-gray-200 order-7 lg:order-none">
+              <a href={safeD.social_media_facebook || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Facebook">
+                <Image
+                  src={facebook}
+                  alt="Facebook"
+                  width={23}
+                  height={23}
+                  style={{
+                    width: "auto",
+                    height: "auto",
+                    maxWidth: "100%",
+                  }}
+                />
+              </a>
+              <a href={safeD.social_media_instagram || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Instagram">
+                <Image
+                  src={instagram}
+                  alt="Instagram"
+                  width={23}
+                  height={23}
+                  style={{
+                    width: "auto",
+                    height: "auto",
+                    maxWidth: "100%",
+                  }}
+                />
+              </a>
+            </div>
           </div>
 
-          {/* Dynamic Columns */}
+          {/* Dynamic Nav Columns */}
           {footerColumns.map((col, colIdx) => (
             <div key={colIdx} className="contents space-y-0 lg:block lg:space-y-8">
               {col.sections.map((sec, secIdx) => (
@@ -198,58 +254,10 @@ const Footer = () => {
                       );
                     })}
                   </ul>
-
-                  {/* Get Direction Button */}
-                  {sec.hasDirectionButton && (
-                    <div className="mt-5 hidden lg:block">
-                      <a
-                        href={googleMapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-[#0080ff] hover:bg-blue-600 text-white font-medium px-6 py-2.5 rounded-full text-sm transition-colors"
-                      >
-                        Get Directions
-                      </a>
-                    </div>
-                  )}
                 </div>
               ))}
             </div>
           ))}
-        </div>
-
-        {/* Links Bar & Social Media Icons */}
-        <div className="flex flex-col md:flex-row md:items-end justify-end gap-4 pb-6 border-b border-gray-800/80 text-sm font-semibold">
-
-          {/* Social Icons */}
-          <div className="flex items-center lg:justify-end mt-3 lg:mt-0 gap-5 text-gray-200">
-            <a href={safeD.social_media_facebook || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Facebook">
-              <Image
-                src={facebook}
-                alt="Facebook"
-                width={23}
-                height={23}
-                style={{
-                  width: "auto",
-                  height: "auto",
-                  maxWidth: "100%",
-                }}
-              />
-            </a>
-            <a href={safeD.social_media_instagram || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Instagram">
-              <Image
-                src={instagram}
-                alt="Instagram"
-                width={23}
-                height={23}
-                style={{
-                  width: "auto",
-                  height: "auto",
-                  maxWidth: "100%",
-                }}
-              />
-            </a>
-          </div>
         </div>
 
         {/* Copyright and Legal Terms */}

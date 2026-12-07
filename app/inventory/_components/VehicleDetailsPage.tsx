@@ -34,6 +34,8 @@ import { VDPPriceDetails, VDPProtection } from "@/components/inventory/VDPPriceP
 import Link from "next/link";
 import { getEffectivePrice } from "@/utils/pricing";
 import RecentlyViewedTracker from "@/components/inventory/RecentlyViewedTracker";
+import AskAnythingCard from "@/components/inventory/AskAnythingCard";
+import StickyVehicleSidebar from "@/components/inventory/StickyVehicleSidebar";
 // Force dynamic rendering — vehicle data changes frequently
 export const dynamic = "force-dynamic";
 
@@ -188,7 +190,7 @@ export default async function VehicleDetailsPage({
                 <div className="w-full pt-[2px] flex-1 mx-auto">
 
                     {/* CONTAINER WRAPPER */}
-                    <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-7 md:px-18 lg:px-20 w-full">
+                    <div className="mx-auto w-full max-w-[1564px] px-3 lg:px-16">
 
                         {/* SECTION ROW: Grid containing both columns */}
                         <div className="flex flex-col gap-8 lg:flex-row items-stretch relative w-full">
@@ -222,10 +224,11 @@ export default async function VehicleDetailsPage({
 
                                 {/* vehicle header on mobile */}
                                 <div className={`flex justify-center w-full lg:hidden -mt-4`}>
-                                    <div className="w-full">
+                                    <div className="w-full space-y-5">
                                         <div className="border border-gray-200 rounded-xl bg-white overflow-hidden">
                                             <VehicleHeaderAndCTA vehicle={vehicle} topWishlistId="vdp-top-wishlist-mobile" />
                                         </div>
+                                        <AskAnythingCard vehicle={vehicle} vehicleUrl={vehicleUrl} />
                                     </div>
                                 </div>
 
@@ -288,16 +291,19 @@ export default async function VehicleDetailsPage({
 
                             {/* Right column: Sticky Sidebar + Right Aligned Wishlist */}
                             {showSidebar && (
-                                <div className="hidden lg:block lg:w-[450px] xl:w-[450px] 2xl:w-[520px]">
+                                <div className="hidden lg:block lg:w-[400px] lg:flex-none">
                                     <div id="vdp-top-wishlist-desktop" className="flex justify-end w-full max-w-[410px]">
                                         <VDPWishlistButton vehicle={vehicle} />
                                     </div>
 
-                                    <div className="sticky top-6 h-fit space-y-1 lg:-mt-2">
-                                        <div className="max-w-[400px] shadow-2xl rounded-xl bg-white overflow-hidden">
+                                    <StickyVehicleSidebar>
+                                        <div className="max-w-[400px] shadow-lg rounded-xl bg-white overflow-hidden">
                                             <VehicleHeaderAndCTA vehicle={vehicle} topWishlistId="vdp-top-wishlist-desktop" />
                                         </div>
-                                    </div>
+                                        <div className="max-w-[400px]">
+                                            <AskAnythingCard vehicle={vehicle} vehicleUrl={vehicleUrl} />
+                                        </div>
+                                    </StickyVehicleSidebar>
                                 </div>
                             )}
                         </div>
