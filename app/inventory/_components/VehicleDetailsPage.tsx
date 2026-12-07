@@ -34,7 +34,6 @@ import { VDPPriceDetails, VDPProtection } from "@/components/inventory/VDPPriceP
 import Link from "next/link";
 import { getEffectivePrice } from "@/utils/pricing";
 import RecentlyViewedTracker from "@/components/inventory/RecentlyViewedTracker";
-import AskAnythingCard from "@/components/inventory/AskAnythingCard";
 // Force dynamic rendering — vehicle data changes frequently
 export const dynamic = "force-dynamic";
 
@@ -223,11 +222,10 @@ export default async function VehicleDetailsPage({
 
                                 {/* vehicle header on mobile */}
                                 <div className={`flex justify-center w-full lg:hidden -mt-4`}>
-                                    <div className="w-full space-y-5">
+                                    <div className="w-full">
                                         <div className="border border-gray-200 rounded-xl bg-white overflow-hidden">
                                             <VehicleHeaderAndCTA vehicle={vehicle} topWishlistId="vdp-top-wishlist-mobile" />
                                         </div>
-                                        <AskAnythingCard vehicle={vehicle} vehicleUrl={vehicleUrl} />
                                     </div>
                                 </div>
 
@@ -295,12 +293,9 @@ export default async function VehicleDetailsPage({
                                         <VDPWishlistButton vehicle={vehicle} />
                                     </div>
 
-                                    <div className="sticky top-6 h-fit space-y-4 lg:-mt-2">
+                                    <div className="sticky top-6 h-fit space-y-1 lg:-mt-2">
                                         <div className="max-w-[400px] shadow-2xl rounded-xl bg-white overflow-hidden">
                                             <VehicleHeaderAndCTA vehicle={vehicle} topWishlistId="vdp-top-wishlist-desktop" />
-                                        </div>
-                                        <div className="max-w-[400px]">
-                                            <AskAnythingCard vehicle={vehicle} vehicleUrl={vehicleUrl} />
                                         </div>
                                     </div>
                                 </div>

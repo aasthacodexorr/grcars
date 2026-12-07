@@ -15,5 +15,4 @@ export { default as VehicleFeatures } from "./VehicleFeatures";
 export { default as WarrantyStatus } from "./WarrantyStatus";
 export { default as PopularFeatureSearchChips } from "./PopularFeatureSearchChips";
 export { default as VDPRecentlyViewed } from "./VDPRecentlyViewed";
-export { default as AskAnythingCard } from "./AskAnythingCard";
 export { HitCardSkeleton, InventoryGridSkeleton, InventoryLoadMoreSkeleton } from "./HitCardSkeleton";

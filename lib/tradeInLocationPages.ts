@@ -81,8 +81,8 @@ export const tradeInLocationPages: Record<TradeInLocationKey, TradeInLocationPag
     gettingHere: "316 Orenda Rd, Brampton, ON L6T 1G1, just off Hwy 410",
     hours: "Mon-Fri 10 AM-6 PM · Sat 10 AM-4 PM · Sun closed",
     meta: {
-      url: "https://www.grcars.ca/sell-my-car-brampton",
-      canonical: "https://www.grcars.ca/sell-my-car-brampton",
+      url: "https://www.grcars.ca/Sell-my-car-brampton",
+      canonical: "https://www.grcars.ca/Sell-my-car-brampton",
       title: "Sell My Car Brampton | Firm Offer, Paid Fast | GR Cars",
       description:
         "Sell or trade in your car in Brampton at GR Cars, 316 Orenda Rd. Get a firm trade-in value online, then drop by to get paid or upgrade. Call 1-(905)-247-8040.",
@@ -211,8 +211,8 @@ export const tradeInLocationPages: Record<TradeInLocationKey, TradeInLocationPag
     gettingHere: "316 Orenda Rd, Brampton, ON L6T 1G1, via Hwy 10 or Hwy 410",
     hours: "Mon-Fri 10 AM-6 PM · Sat 10 AM-4 PM · Sun closed",
     meta: {
-      url: "https://www.grcars.ca/sell-my-car-caledon",
-      canonical: "https://www.grcars.ca/sell-my-car-caledon",
+      url: "https://www.grcars.ca/Sell-my-car-caledon",
+      canonical: "https://www.grcars.ca/Sell-my-car-caledon",
       title: "Sell My Car Caledon & Bolton | Firm Offer, Paid Fast | GR Cars",
       description:
         "Sell or trade in your car in Caledon and Bolton. Get a quick, firm trade-in value from GR Cars on any car, truck or SUV, just down Hwy 410.",
@@ -339,8 +339,8 @@ export const tradeInLocationPages: Record<TradeInLocationKey, TradeInLocationPag
     gettingHere: "316 Orenda Rd, Brampton, ON L6T 1G1, via Hwy 401 or Hwy 407",
     hours: "Mon-Fri 10 AM-6 PM · Sat 10 AM-4 PM · Sun closed",
     meta: {
-      url: "https://www.grcars.ca/sell-my-car-milton",
-      canonical: "https://www.grcars.ca/sell-my-car-milton",
+      url: "https://www.grcars.ca/Sell-my-car-milton",
+      canonical: "https://www.grcars.ca/Sell-my-car-milton",
       title: "Sell My Car Milton, ON | Firm Offer, Paid Fast | GR Cars",
       description:
         "Sell or trade in your car in Milton, Ontario. Get a fast, firm trade-in value from GR Cars online and get paid or upgrade, a short drive up Hwy 401.",
@@ -467,8 +467,8 @@ export const tradeInLocationPages: Record<TradeInLocationKey, TradeInLocationPag
     gettingHere: "316 Orenda Rd, Brampton, ON L6T 1G1, via Hwy 410",
     hours: "Mon-Fri 10 AM-6 PM · Sat 10 AM-4 PM · Sun closed",
     meta: {
-      url: "https://www.grcars.ca/sell-my-car-mississauga",
-      canonical: "https://www.grcars.ca/sell-my-car-mississauga",
+      url: "https://www.grcars.ca/Sell-my-car-mississauga",
+      canonical: "https://www.grcars.ca/Sell-my-car-mississauga",
       title: "Sell My Car Mississauga | Firm Vehicle Offer | GR Cars",
       description:
         "Sell or trade in your car in Mississauga, made simple. Check your car trade-in value with GR Cars, get a firm offer and get paid fast.",
@@ -596,8 +596,8 @@ export const tradeInLocationPages: Record<TradeInLocationKey, TradeInLocationPag
     gettingHere: "316 Orenda Rd, Brampton, ON L6T 1G1, via Hwy 427 or Hwy 410",
     hours: "Mon-Fri 10 AM-6 PM · Sat 10 AM-4 PM · Sun closed",
     meta: {
-      url: "https://www.grcars.ca/sell-my-car-toronto",
-      canonical: "https://www.grcars.ca/sell-my-car-toronto",
+      url: "https://www.grcars.ca/Sell-my-car-toronto",
+      canonical: "https://www.grcars.ca/Sell-my-car-toronto",
       title: "Sell My Car Toronto | Get a Firm Offer | GR Cars",
       description:
         "Sell your car in Toronto the easy way. Get a firm trade-in value from GR Cars in minutes and put it toward your next car, or take the cash.",
