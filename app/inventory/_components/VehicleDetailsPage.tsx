@@ -35,6 +35,7 @@ import Link from "next/link";
 import { getEffectivePrice } from "@/utils/pricing";
 import RecentlyViewedTracker from "@/components/inventory/RecentlyViewedTracker";
 import AskAnythingCard from "@/components/inventory/AskAnythingCard";
+import StickyVehicleSidebar from "@/components/inventory/StickyVehicleSidebar";
 // Force dynamic rendering — vehicle data changes frequently
 export const dynamic = "force-dynamic";
 
@@ -295,14 +296,14 @@ export default async function VehicleDetailsPage({
                                         <VDPWishlistButton vehicle={vehicle} />
                                     </div>
 
-                                    <div className="sticky top-6 h-fit space-y-4 lg:-mt-2">
+                                    <StickyVehicleSidebar>
                                         <div className="max-w-[400px] shadow-2xl rounded-xl bg-white overflow-hidden">
                                             <VehicleHeaderAndCTA vehicle={vehicle} topWishlistId="vdp-top-wishlist-desktop" />
                                         </div>
                                         <div className="max-w-[400px]">
                                             <AskAnythingCard vehicle={vehicle} vehicleUrl={vehicleUrl} />
                                         </div>
-                                    </div>
+                                    </StickyVehicleSidebar>
                                 </div>
                             )}
                         </div>
