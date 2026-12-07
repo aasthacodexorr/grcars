@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    deviceSizes: [480, 640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
+    formats: ['image/webp'],
+
     remotePatterns: [
       {
         protocol: "https",
@@ -45,9 +49,9 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'zd-website.b-cdn.net',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "zd-website.b-cdn.net",
+        pathname: "/**",
       },
       {
         protocol: "https",
