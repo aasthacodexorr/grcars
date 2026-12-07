@@ -32,14 +32,14 @@ export default function ReportShowcase() {
                   src={CARD_IMAGES[card.imageKey]}
                   alt={card.title}
                   fill
-                  sizes="(max-width: 1024px) 320px, 33vw"
+                  sizes=""
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
 
                 {/* Bottom Gradient Scrim */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10"
+                  className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/10"
                 />
 
                 {/* Top Subtle Badge */}
