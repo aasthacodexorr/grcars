@@ -190,7 +190,7 @@ export default async function VehicleDetailsPage({
                 <div className="w-full pt-[2px] flex-1 mx-auto">
 
                     {/* CONTAINER WRAPPER */}
-                    <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-7 md:px-18 lg:px-20 w-full">
+                    <div className="mx-auto w-full max-w-[1564px] px-3 lg:px-16">
 
                         {/* SECTION ROW: Grid containing both columns */}
                         <div className="flex flex-col gap-8 lg:flex-row items-stretch relative w-full">
@@ -291,13 +291,13 @@ export default async function VehicleDetailsPage({
 
                             {/* Right column: Sticky Sidebar + Right Aligned Wishlist */}
                             {showSidebar && (
-                                <div className="hidden lg:block lg:w-[450px] xl:w-[450px] 2xl:w-[520px]">
+                                <div className="hidden lg:block lg:w-[400px] lg:flex-none">
                                     <div id="vdp-top-wishlist-desktop" className="flex justify-end w-full max-w-[410px]">
                                         <VDPWishlistButton vehicle={vehicle} />
                                     </div>
 
                                     <StickyVehicleSidebar>
-                                        <div className="max-w-[400px] shadow-2xl rounded-xl bg-white overflow-hidden">
+                                        <div className="max-w-[400px] shadow-lg rounded-xl bg-white overflow-hidden">
                                             <VehicleHeaderAndCTA vehicle={vehicle} topWishlistId="vdp-top-wishlist-desktop" />
                                         </div>
                                         <div className="max-w-[400px]">

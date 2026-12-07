@@ -304,7 +304,7 @@ export default function AskAnythingCard({
     <>
       <section
         aria-label="Ask anything about this vehicle"
-        className="relative w-full tracking-wide overflow-hidden rounded-2xl border border-gray-200/90 bg-[#f6f7f7] p-4 sm:p-5 shadow-sm font-sans"
+        className="relative w-full tracking-wide overflow-hidden shadow-xl rounded-2xl border border-gray-200/90 bg-[#f6f7f7] p-4 sm:p-5 font-sans"
       >
       {/* Emerald / mint radial glow along the bottom */}
       <div
