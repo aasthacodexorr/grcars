@@ -106,6 +106,22 @@ const DEFAULT_TEXT_PLACEHOLDER =
 const DEFAULT_EMAIL_PLACEHOLDER =
   "I'm interested in learning more or test driving this vehicle, please email me.";
 
+const formatUSPhoneNumber = (value: string) => {
+  const digits = value.replace(/\D/g, "");
+  if (value.trim().startsWith("+") && !digits.startsWith("1")) return value;
+
+  const nationalDigits =
+    digits.length === 11 && digits.startsWith("1")
+      ? digits.slice(1)
+      : digits.length === 10 && !digits.startsWith("1")
+        ? digits
+        : "";
+  if (!nationalDigits) return value;
+
+  const formatted = `(${nationalDigits.slice(0, 3)}) ${nationalDigits.slice(3, 6)}-${nationalDigits.slice(6)}`;
+  return digits.length === 11 ? `+1 ${formatted}` : formatted;
+};
+
 export default function AskAnythingCard({
   vehicle,
   vehicleUrl,
@@ -216,7 +232,18 @@ export default function AskAnythingCard({
     ? `sms:${smsRecipient}?&body=${encodeURIComponent(smsMessage)}`
     : "#";
 
-  const isPhoneValid = phone.replace(/\D/g, "").length >= 10;
+  const phoneDigits = phone.replace(/\D/g, "");
+  const hasValidPhoneFormat = /^\+?[\d\s().-]+$/.test(phone.trim());
+  const hasValidCountryCode =
+    phoneDigits.length === 10 ||
+    (phoneDigits.length === 11 && phoneDigits.startsWith("1")) ||
+    phone.trim().startsWith("+");
+  const isPhoneValid =
+    hasValidPhoneFormat &&
+    phoneDigits.length >= 10 &&
+    phoneDigits.length <= 15 &&
+    hasValidCountryCode;
+  const showPhoneError = phone.length > 0 && !isPhoneValid;
   const isFormSubmitEnabled =
     channel === "sms" ? isPhoneValid && Boolean(smsRecipient) : true;
 
@@ -277,7 +304,7 @@ export default function AskAnythingCard({
     <>
       <section
         aria-label="Ask anything about this vehicle"
-        className="relative w-full tracking-wide overflow-hidden rounded-2xl border border-gray-200/90 bg-[#f6f7f7] p-4 sm:p-5 shadow-sm font-sans"
+        className="relative w-full tracking-wide overflow-hidden shadow-xl rounded-2xl border border-gray-200/90 bg-[#f6f7f7] p-4 sm:p-5 font-sans"
       >
       {/* Emerald / mint radial glow along the bottom */}
       <div
@@ -343,11 +370,34 @@ export default function AskAnythingCard({
                 inputMode="tel"
                 autoComplete="tel"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (value.replace(/\D/g, "").length <= 15) {
+                    setPhone(formatUSPhoneNumber(value));
+                  }
+                }}
                 placeholder="Phone"
                 aria-label="Phone"
-                className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-[14px] text-neutral-900 placeholder:text-neutral-400 shadow-xs outline-none transition-colors focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
+                aria-invalid={showPhoneError}
+                aria-describedby={
+                  showPhoneError ? `phone-error-${instanceId}` : undefined
+                }
+                className={`h-11 w-full rounded-xl border bg-white px-4 text-[14px] text-neutral-900 placeholder:text-neutral-400 shadow-xs outline-none transition-colors focus:ring-1 ${
+                  showPhoneError
+                    ? "border-red-400 focus:border-red-500 focus:ring-red-500"
+                    : "border-gray-200 focus:border-neutral-900 focus:ring-neutral-900"
+                }`}
               />
+            )}
+            {channel === "sms" && showPhoneError && (
+              <p
+                id={`phone-error-${instanceId}`}
+                className="-mt-1 text-[12px] leading-4 text-red-600"
+                role="alert"
+              >
+                Please enter a valid phone number, with a country code (e.g. +44)
+                if it is not a US number.
+              </p>
             )}
 
             {/* Textarea + Submit Action */}
