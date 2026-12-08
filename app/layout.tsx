@@ -86,6 +86,7 @@ export default async function RootLayout({
     >
       <GoogleTagManager gtmId="GTM-W877TL97" />
       <head>
+        <meta name="google-site-verification" content="baLfw6UhZYtwQ96qlFYXGvClucivwFq74oEzGumLibs" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" />
         {/* Load form validation script before any interactive content */}
