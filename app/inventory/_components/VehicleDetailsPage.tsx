@@ -190,13 +190,13 @@ export default async function VehicleDetailsPage({
                 <div className="w-full pt-[2px] flex-1 mx-auto">
 
                     {/* CONTAINER WRAPPER */}
-                    <div className="mx-auto w-full max-w-[1564px] px-3 lg:px-16">
+                    <div className="mx-auto w-full max-w-[1320px] px-3 lg:px-8">
 
                         {/* SECTION ROW: Grid containing both columns */}
                         <div className="flex flex-col gap-8 lg:flex-row items-stretch relative w-full">
 
                             {/* Left column: Breadcrumbs + Gallery + Specs */}
-                            <div className={`flex flex-col gap-8 items-start flex-1 w-full ${showSidebar ? "lg:flex-1" : "mx-auto"}`}>
+                            <div className={`flex flex-col gap-8 items-start flex-1 min-w-0 w-full ${showSidebar ? "lg:flex-1" : "mx-auto"}`}>
 
                                 {/* BREADCRUMBS */}
                                 <nav className="flex items-center w-full h-12 lg:h-8 -mb-9 lg:-mb-6">
@@ -291,8 +291,8 @@ export default async function VehicleDetailsPage({
 
                             {/* Right column: Sticky Sidebar + Right Aligned Wishlist */}
                             {showSidebar && (
-                                <div className="hidden lg:block lg:w-[400px] lg:flex-none">
-                                    <div id="vdp-top-wishlist-desktop" className="flex justify-end w-full max-w-[410px]">
+                                <div className="hidden lg:block lg:w-[380px] xl:w-[400px] lg:flex-none">
+                                    <div id="vdp-top-wishlist-desktop" className="flex justify-end w-full">
                                         <VDPWishlistButton vehicle={vehicle} />
                                     </div>
 

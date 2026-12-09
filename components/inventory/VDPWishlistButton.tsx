@@ -50,7 +50,7 @@ export default function VDPWishlistButton({ vehicle, showLabel = false }: VDPWis
       <button
         onClick={handleClick}
         disabled={!isHydrated}
-        className={`flex cursor-pointer items-center gap-2 py-3 rounded-lg font-semibold transition-all duration-300 lg:px-4 ${
+        className={`flex cursor-pointer items-center gap-2 py-3 rounded-lg font-semibold transition-all duration-300 lg:px-0 ${
           showLabel ? "text-[#0d2238] hover:text-[#06c]" : ""
         }`}
         aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
