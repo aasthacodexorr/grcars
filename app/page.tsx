@@ -13,6 +13,7 @@
 import { Header, Footer } from "@/components/layout";
 
 // Home-specific sections
+import WelcomeBackCards from "@/components/home/hero/WelcomeBackCards";
 import {
   Hero,
   CategoryPills,
@@ -39,6 +40,7 @@ const HomePage = () => {
       <div className="bg-hero-bg ">
         <Hero />
       </div>
+      <WelcomeBackCards />
 
       {/* Homepage sections */}
       <WhyGrCars />
