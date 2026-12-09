@@ -75,7 +75,7 @@ export default function RecentlyViewedVehicles() {
           {activeVehicles.length > 1 && (
             <div
               className={`hidden lg:flex items-center gap-2 ${
-                activeVehicles.length <= 3 ? "lg:hidden" : ""
+                activeVehicles.length <= 4 ? "lg:hidden" : ""
               }`}
             >
               <button
@@ -104,14 +104,14 @@ export default function RecentlyViewedVehicles() {
         <div
           ref={carouselRef}
           aria-label="Recently viewed vehicles carousel"
-className="flex items-stretch gap-4 md:gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden px-4 lg:px-0"        >
+          className="flex items-stretch gap-4 md:gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden px-0"        >
           {activeVehicles.map((vehicle, index) => {
             const vehicleId = getVehicleInventoryId(vehicle) || `vehicle-${index}`;
             return (
               <div
                 key={vehicleId}
                 data-card
-                className="flex-none w-[calc(100vw-48px)] max-w-[330px] sm:w-[350px] lg:w-[calc((100%_-_2.5rem)/3)] lg:max-w-none snap-start flex flex-col self-stretch"
+                className="flex-none w-[calc(100vw-48px)] max-w-[330px] sm:w-[350px] lg:w-[calc((100%_-_3.75rem)/4)] lg:max-w-none snap-start flex flex-col self-stretch"
               >
                 <HitCard hit={vehicle} showRecentlyViewed={false} />
               </div>

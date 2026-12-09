@@ -48,7 +48,70 @@ function extractVehicleTitle(url: string): string {
   }
 }
 
-function getInventoryListings(urls: SitemapUrl[]): SitemapLink[] {
+function extractVehicleIdFromUrl(url: string): string {
+  try {
+    const pathname = new URL(url).pathname;
+    const match = pathname.match(/^\/inventory\/([^/]+)/);
+    if (!match) return '';
+    const firstPart = match[1].split('-')[0];
+    return /^\d+$/.test(firstPart) ? firstPart : '';
+  } catch {
+    return '';
+  }
+}
+
+async function fetchInventoryTitleMap(
+  host?: string,
+  collection?: string,
+  apiKey?: string
+): Promise<Map<string, string>> {
+  const titleMap = new Map<string, string>();
+  if (!host || !collection || !apiKey) return titleMap;
+
+  try {
+    const perPage = 250;
+    let page = 1;
+    let totalFound = Infinity;
+
+    while ((page - 1) * perPage < totalFound && page <= 10) {
+      const res = await fetch(
+        `https://${host}/collections/${collection}/documents/search?q=*&per_page=${perPage}&page=${page}&include_fields=id,inventory_id,year,make,model,trim`,
+        {
+          headers: { 'X-TYPESENSE-API-KEY': apiKey },
+          cache: 'no-store',
+        }
+      );
+      if (!res.ok) break;
+      const data = await res.json();
+      totalFound = typeof data.found === 'number' ? data.found : 0;
+      const hits = Array.isArray(data.hits) ? data.hits : [];
+      if (hits.length === 0) break;
+
+      for (const hit of hits) {
+        const doc = hit?.document;
+        if (!doc) continue;
+        const title = [doc.year, doc.make, doc.model, doc.trim]
+          .map((part) => (part != null ? String(part).trim() : ''))
+          .filter(Boolean)
+          .join(' ');
+        if (!title) continue;
+
+        if (doc.id != null) titleMap.set(String(doc.id).trim(), title);
+        if (doc.inventory_id != null) titleMap.set(String(doc.inventory_id).trim(), title);
+      }
+      page += 1;
+    }
+  } catch (err) {
+    console.warn('Sitemap Typesense title lookup failed, falling back to URL slugs:', err);
+  }
+
+  return titleMap;
+}
+
+function getInventoryListings(
+  urls: SitemapUrl[],
+  titleMap: Map<string, string>
+): SitemapLink[] {
   return urls
     .filter(({ loc }) => {
       try {
@@ -63,11 +126,15 @@ function getInventoryListings(urls: SitemapUrl[]): SitemapLink[] {
         return false;
       }
     })
-    .map(({ loc, lastmod }) => ({
-      label: extractVehicleTitle(loc),
-      url: loc,
-      lastmod,
-    }))
+    .map(({ loc, lastmod }) => {
+      const id = extractVehicleIdFromUrl(loc);
+      const label = (id && titleMap.get(id)) || extractVehicleTitle(loc);
+      return {
+        label,
+        url: loc,
+        lastmod,
+      };
+    })
     .filter((item) => item.label)
     .sort((a, b) => a.label.localeCompare(b.label));
 }
@@ -87,9 +154,16 @@ export default function SitemapPage() {
 
     const fetchSitemap = async () => {
       try {
-        const response = await fetch('/api/sitemap', {
-          cache: 'no-store',
-        });
+        const [response, titleMap] = await Promise.all([
+          fetch('/api/sitemap', {
+            cache: 'no-store',
+          }),
+          fetchInventoryTitleMap(
+            appConfig?.site?.typesense_host,
+            appConfig?.site?.collection,
+            appConfig?.site?.inventory_search_only_key
+          ),
+        ]);
 
         if (!response.ok) {
           throw new Error('Failed to fetch sitemap');
@@ -120,7 +194,7 @@ export default function SitemapPage() {
           }
         }
 
-        setInventoryListings(getInventoryListings(urls));
+        setInventoryListings(getInventoryListings(urls, titleMap));
       } catch (err) {
         console.error('Sitemap error:', err);
         setError(
@@ -132,7 +206,7 @@ export default function SitemapPage() {
     };
 
     fetchSitemap();
-  }, []);
+  }, [appConfig?.site?.typesense_host, appConfig?.site?.collection, appConfig?.site?.inventory_search_only_key]);
 
   return (
     <>

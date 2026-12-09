@@ -1,0 +1,563 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ChevronRight, Heart, Repeat, Wallet } from "lucide-react";
+import { useAppConfig } from "@/app/providers";
+import { getConstants } from "@/constants";
+import { useWishlist } from "@/context/WishlistContext";
+import {
+  BODY_TYPE_GROUPS,
+  findBodyTypeGroup,
+  useRecentSearches,
+} from "@/lib/recentSearches";
+import {
+  getVehicleInventoryId,
+  isSoldVehicle,
+  RecentlyViewedVehicle,
+  useRecentlyViewed,
+} from "@/lib/recentlyViewed";
+import { getEffectivePrice, isValidPriceDrop } from "@/utils/pricing";
+import { getInventoryUrlByRefinement } from "@/lib/inventoryUrls";
+
+function buildVdpUrl(vehicle: RecentlyViewedVehicle): string {
+  const id = getVehicleInventoryId(vehicle);
+  const slug = [id, vehicle.year, vehicle.make, vehicle.model, vehicle.trim]
+    .filter(Boolean)
+    .join("-")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `/inventory/${slug}`;
+}
+
+function resolveVehicleImage(
+  vehicle: RecentlyViewedVehicle,
+  assetBaseUrl?: string,
+  placeholder?: string
+): string {
+  const raw = vehicle.image_urls ?? vehicle.image ?? vehicle.image_url;
+  const list =
+    typeof raw === "string"
+      ? raw.split(";")
+      : Array.isArray(raw)
+      ? raw
+      : [];
+  if (list.length > 0 && list[0]) {
+    const first = String(list[0]).trim();
+    if (first.startsWith("/")) {
+      return `${assetBaseUrl || ""}${first}`;
+    }
+    return first;
+  }
+  return placeholder || `${assetBaseUrl || ""}/image/default-placeholder.jpg`;
+}
+
+function formatCurrency(amount: number): string {
+  return `$${Math.round(amount).toLocaleString("en-US")}`;
+}
+
+interface SearchCardItem {
+  id: string;
+  label: string;
+  subtitle?: string;
+  url: string;
+  query?: string;
+}
+
+export default function WelcomeBackCards() {
+  const appConfig = useAppConfig();
+  const { SITE_CONFIG, DEFAULT_PLACEHOLDER_IMAGE } = getConstants(appConfig);
+  const {
+    recentlyViewed,
+    isResolved: isRecentResolved,
+  } = useRecentlyViewed(appConfig);
+  const { recentSearches, clearSearches } = useRecentSearches();
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
+  const [liveCounts, setLiveCounts] = useState<Record<string, number>>({});
+  const [bodyTypeCounts, setBodyTypeCounts] = useState<Record<string, number>>({});
+  const [isLoadingBodyTypes, setIsLoadingBodyTypes] = useState(true);
+
+  const activeVehicles = useMemo(
+    () => recentlyViewed.filter((v) => !isSoldVehicle(v)).slice(0, 3),
+    [recentlyViewed]
+  );
+
+  // Fetch live body_type facet counts from Typesense for Suggested searches
+  useEffect(() => {
+    const host = appConfig?.site?.typesense_host;
+    const collection = appConfig?.site?.collection;
+    const apiKey = appConfig?.site?.inventory_search_only_key;
+    if (!host || !collection || !apiKey) {
+      setIsLoadingBodyTypes(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsLoadingBodyTypes(true);
+    fetch(
+      `https://${host}/collections/${collection}/documents/search?q=*&filter_by=status:=instock&facet_by=body_type&max_facet_values=50&per_page=0`,
+      { headers: { "X-TYPESENSE-API-KEY": apiKey } }
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.facet_counts) return;
+        const bodyFacet = data.facet_counts.find(
+          (f: { field_name?: string }) => f.field_name === "body_type"
+        );
+        if (!Array.isArray(bodyFacet?.counts)) return;
+
+        const grouped: Record<string, number> = {};
+        for (const entry of bodyFacet.counts as { value?: string; count?: number }[]) {
+          const val = String(entry.value || "").trim().toLowerCase();
+          const count = Number(entry.count) || 0;
+          if (!val || count <= 0) continue;
+
+          const matchedGroup = BODY_TYPE_GROUPS.find((g) =>
+            g.matchValues.includes(val)
+          );
+          if (matchedGroup) {
+            grouped[matchedGroup.id] = (grouped[matchedGroup.id] || 0) + count;
+          }
+        }
+        setBodyTypeCounts(grouped);
+      })
+      .catch(() => {
+        // Ignore facet lookup errors
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingBodyTypes(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [appConfig]);
+
+  // Build middle-card items: real recent searches first, or body types with live vehicle counts
+  const { isShowingRecent, searchItems } = useMemo<{
+    isShowingRecent: boolean;
+    searchItems: SearchCardItem[];
+  }>(() => {
+    if (recentSearches.length > 0) {
+      return {
+        isShowingRecent: true,
+        searchItems: recentSearches.slice(0, 4).map((s) => {
+          const matchedGroup = BODY_TYPE_GROUPS.find(
+            (g) => g.label.toLowerCase() === s.label.trim().toLowerCase()
+          );
+          const groupCount = matchedGroup
+            ? bodyTypeCounts[matchedGroup.id]
+            : undefined;
+          const resolvedCount =
+            typeof groupCount === "number" ? groupCount : s.count;
+
+          return {
+            id: s.id,
+            label: s.label,
+            subtitle:
+              typeof resolvedCount === "number"
+                ? `${resolvedCount.toLocaleString("en-US")} ${
+                    resolvedCount === 1 ? "result" : "results"
+                  }`
+                : undefined,
+            url: s.url,
+            query: s.query,
+          };
+        }),
+      };
+    }
+
+    const latestBodyGroup = findBodyTypeGroup(activeVehicles[0]?.body_type);
+    const withCounts = BODY_TYPE_GROUPS.map((group) => ({
+      group,
+      count: bodyTypeCounts[group.id] || 0,
+    }));
+
+    const available = withCounts
+      .filter((item) => item.count > 0)
+      .sort((a, b) => {
+        if (latestBodyGroup) {
+          if (a.group.id === latestBodyGroup.id) return -1;
+          if (b.group.id === latestBodyGroup.id) return 1;
+        }
+        return b.count - a.count;
+      });
+
+    const listToShow =
+      available.length > 0 ? available.slice(0, 4) : withCounts.slice(0, 4);
+
+    return {
+      isShowingRecent: false,
+      searchItems: listToShow.map(({ group, count }) => ({
+        id: group.id,
+        label: group.label,
+        subtitle:
+          count > 0
+            ? `${count.toLocaleString("en-US")} ${count === 1 ? "result" : "results"}`
+            : "Browse vehicles",
+        url: getInventoryUrlByRefinement("body_type", group.urlValues, appConfig),
+      })),
+    };
+  }, [recentSearches, bodyTypeCounts, activeVehicles, appConfig]);
+
+  // Fetch live result counts from Typesense for items that have a query string
+  useEffect(() => {
+    const host = appConfig?.site?.typesense_host;
+    const collection = appConfig?.site?.collection;
+    const apiKey = appConfig?.site?.inventory_search_only_key;
+    if (!host || !collection || !apiKey) return;
+
+    const itemsToFetch = searchItems.filter(
+      (item) => item.query && liveCounts[item.id] === undefined
+    );
+    if (itemsToFetch.length === 0) return;
+
+    let cancelled = false;
+    Promise.all(
+      itemsToFetch.map(async (item) => {
+        try {
+          const res = await fetch(
+            `https://${host}/collections/${collection}/documents/search?q=${encodeURIComponent(
+              item.query!
+            )}&query_by=make,model,trim,body_type,year&filter_by=status:=instock&per_page=0`,
+            { headers: { "X-TYPESENSE-API-KEY": apiKey } }
+          );
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (typeof data.found === "number") {
+            return { id: item.id, count: data.found };
+          }
+        } catch {
+          return null;
+        }
+        return null;
+      })
+    ).then((results) => {
+      if (cancelled) return;
+      const updates: Record<string, number> = {};
+      for (const r of results) {
+        if (r) updates[r.id] = r.count;
+      }
+      if (Object.keys(updates).length > 0) {
+        setLiveCounts((prev) => ({ ...prev, ...updates }));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [searchItems, appConfig, liveCounts]);
+
+  if (isRecentResolved && activeVehicles.length === 0) {
+    return null;
+  }
+
+  if (!isRecentResolved) {
+    return (
+      <div
+        aria-hidden="true"
+        className="hero-welcome-returning relative z-20 -mt-28 md:-mt-36 px-4 sm:px-6 md:px-12 pb-6"
+      >
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          {/* Skeleton Card 1: Recently viewed */}
+          <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
+            <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942] mb-3">
+              Recently viewed
+            </h2>
+            <div className="flex flex-col divide-y divide-gray-100 flex-1 animate-pulse">
+              {[0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                >
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="h-4 w-3/4 rounded bg-gray-200" />
+                    <div className="h-3 w-1/3 rounded bg-gray-100" />
+                    <div className="h-4 w-20 rounded bg-gray-200 mt-1" />
+                  </div>
+                  <div className="w-[108px] h-[72px] rounded-lg bg-gray-200 shrink-0" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Skeleton Card 2: Recent searches */}
+          <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
+            <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942] mb-3">
+              Recent searches
+            </h2>
+            <div className="flex flex-col divide-y divide-gray-100 flex-1 animate-pulse">
+              {[0, 1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1"
+                >
+                  <div className="space-y-2 flex-1">
+                    <div className="h-4 w-28 rounded bg-gray-200" />
+                    <div className="h-3 w-20 rounded bg-gray-100" />
+                  </div>
+                  <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Skeleton Card 3: Stacked Financing & Sell/Trade CTA Cards */}
+          <div className="flex flex-col gap-4 h-full animate-pulse">
+            {[0, 1].map((i) => (
+              <div
+                key={i}
+                className="bg-gradient-to-br from-[#00529B] to-[#003D75] rounded-xl p-6 flex flex-col justify-between flex-1 shadow-lg"
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="h-10 w-10 rounded-xl bg-white/20 shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 w-40 rounded bg-white/25" />
+                    <div className="h-3 w-full rounded bg-white/15" />
+                  </div>
+                </div>
+                <div className="mt-5 h-10 w-full rounded-full bg-white/80" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="hero-welcome-returning relative z-20 -mt-28 md:-mt-36 px-4 sm:px-6 md:px-12 pb-6">
+      <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        {/* Card 1: Recently viewed */}
+        <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942]">
+              Recently viewed
+            </h2>
+          </div>
+
+          <div className="flex flex-col divide-y divide-gray-100 flex-1">
+            {activeVehicles.map((vehicle, index) => {
+              const id = getVehicleInventoryId(vehicle) || `recent-${index}`;
+              const vdpUrl = buildVdpUrl(vehicle);
+              const title =
+                [vehicle.year, vehicle.make, vehicle.model]
+                  .filter(Boolean)
+                  .join(" ") || "Featured Vehicle";
+              const trim = vehicle.trim ? String(vehicle.trim) : "";
+              const imageSrc = resolveVehicleImage(
+                vehicle,
+                SITE_CONFIG?.urls?.assetBaseUrl,
+                DEFAULT_PLACEHOLDER_IMAGE
+              );
+
+              const rawPrice = Number(vehicle.price) || 0;
+              const rawSpecial = Number(vehicle.special_price) || 0;
+              const effectivePrice = getEffectivePrice(rawPrice, rawSpecial) ?? 0;
+              const hasPriceDrop = isValidPriceDrop(rawPrice, rawSpecial);
+              const saved = id ? isInWishlist(id) : false;
+
+              const handleWishlistClick = (e: React.MouseEvent) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!id) return;
+                if (saved) {
+                  removeFromWishlist(id);
+                } else {
+                  addToWishlist({
+                    inventory_id: id,
+                    title,
+                    price: effectivePrice,
+                    odometer: Number(vehicle.odometer) || 0,
+                    image_url: imageSrc,
+                    year: Number(vehicle.year) || 0,
+                    make: String(vehicle.make || ""),
+                    model: String(vehicle.model || ""),
+                    trim,
+                    stock_no: String(vehicle.stock_no || ""),
+                    drivetrain: String(vehicle.drivetrain || ""),
+                    status: String(vehicle.status || "instock"),
+                  });
+                }
+              };
+
+              return (
+                <Link
+                  key={id}
+                  href={vdpUrl}
+                  className="group flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1 transition-colors"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[14px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
+                      {title}
+                    </p>
+                    {trim && (
+                      <p className="text-[12px] text-gray-500 truncate mt-0.5">
+                        {trim}
+                      </p>
+                    )}
+                    <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                      {hasPriceDrop && (
+                        <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-white">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-2.5 w-2.5"
+                          >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                          </svg>
+                        </span>
+                      )}
+                      <span className="text-[14px] font-extrabold text-[#0F2942]">
+                        {effectivePrice > 0
+                          ? formatCurrency(effectivePrice)
+                          : "Call for price"}
+                      </span>
+                    </div>
+                    {hasPriceDrop && rawPrice > 0 && (
+                      <p className="text-[11px] text-gray-500 mt-0.5">
+                        was{" "}
+                        <span className="line-through">
+                          {formatCurrency(rawPrice)}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="relative w-[108px] h-[72px] rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-100">
+                    <Image
+                      src={imageSrc}
+                      alt={title}
+                      fill
+                      sizes="108px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      unoptimized
+                    />
+                    <button
+                      type="button"
+                      onClick={handleWishlistClick}
+                      aria-label={saved ? "Remove from saved" : "Save vehicle"}
+                      className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[#0F2942] shadow-xs hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <Heart
+                        className={`h-3.5 w-3.5 ${
+                          saved ? "fill-brand text-brand" : "text-[#0F2942]"
+                        }`}
+                      />
+                    </button>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Card 2: Recent searches */}
+        <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942]">
+              Recent searches
+            </h2>
+          </div>
+
+          <div className="flex flex-col divide-y divide-gray-100 flex-1">
+            {!isShowingRecent && isLoadingBodyTypes
+              ? [0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 animate-pulse"
+                  >
+                    <div className="space-y-2 flex-1">
+                      <div className="h-4 w-28 rounded bg-gray-200" />
+                      <div className="h-3 w-20 rounded bg-gray-100" />
+                    </div>
+                    <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
+                  </div>
+                ))
+              : searchItems.map((item) => {
+              const liveCount = liveCounts[item.id];
+              const subtitle =
+                typeof liveCount === "number"
+                  ? `${liveCount.toLocaleString("en-US")} ${
+                      liveCount === 1 ? "result" : "results"
+                    }`
+                  : item.subtitle || "Explore matching vehicles";
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.url}
+                  className="group flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[15px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
+                      {item.label}
+                    </p>
+                    <p className="text-[13px] text-gray-500 mt-0.5 truncate">
+                      {subtitle}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#0F2942]/70 group-hover:text-brand-green group-hover:translate-x-0.5 transition-all" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Card 3: Stacked Financing & Sell/Trade CTA Cards */}
+        <div className="flex flex-col gap-4 h-full">
+          <div className="bg-gradient-to-br from-[#00529B] to-[#003D75] text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+                <Wallet className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-[17px] md:text-[18px] font-bold leading-snug">
+                  Financing made simple
+                </h3>
+                <p className="text-xs md:text-[13px] text-white/85 mt-1 leading-relaxed">
+                  No credit impact, view real payments while shopping.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/finance"
+              className="mt-5 w-full bg-white text-[#004687] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
+            >
+              Get Pre-Qualified
+            </Link>
+          </div>
+
+          <div className="bg-gradient-to-br from-[#00529B] to-[#003D75] text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+                <Repeat className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-[17px] md:text-[18px] font-bold leading-snug">
+                  Sell or trade your car
+                </h3>
+                <p className="text-xs md:text-[13px] text-white/85 mt-1 leading-relaxed">
+                  Get a real offer in under 2 minutes. Sell or trade your vehicle.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/trade-in-my-car"
+              className="mt-5 w-full bg-white text-[#004687] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
+            >
+              Get Your Offer
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

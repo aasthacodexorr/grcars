@@ -122,13 +122,13 @@ export default function VehicleDetailsTabsNav({
       className="w-full bg-white shadow-lg border-b border-gray-200 rounded-full sticky z-50"
     >
       <div className="w-full flex items-center justify-start py-3 px-3">
-        <div className="inline-flex items-center gap-1 bg-white rounded-full p-1.5 overflow-x-auto max-w-full">
+        <div className="inline-flex items-center gap-2 bg-white rounded-full p-1.5 overflow-x-auto max-w-full">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => handleTabClick(tab.id, tab.target)}
-              className={`px-4 lg:px-8 py-3 text-[16px] font-semibold rounded-full cursor-pointer transition-all duration-200 whitespace-nowrap ${
+              className={`px-4 lg:px-6 py-3 text-[15px] font-semibold rounded-full cursor-pointer transition-all duration-200 whitespace-nowrap ${
                 activeTab === tab.id
                   ? 'bg-[#eaf4ff] text-[#0d2238] shadow-sm'
                   : 'bg-transparent text-gray-700 hover:text-gray-900 hover:bg-gray-50'

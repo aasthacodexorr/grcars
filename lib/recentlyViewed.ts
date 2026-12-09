@@ -463,6 +463,8 @@ export function useRecentlyViewed(appConfigOverride?: AppConfig) {
     []
   );
 
+  const isResolved = isHydrated && inventoryVehicles.key === inventoryKey;
+
   return {
     recentlyViewed,
     recentlyViewedVehicles: recentlyViewed,
@@ -474,5 +476,6 @@ export function useRecentlyViewed(appConfigOverride?: AppConfig) {
     removeRecentlyViewed,
     clearRecentlyViewed,
     isHydrated,
+    isResolved,
   };
 }
