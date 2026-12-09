@@ -43,7 +43,7 @@ const WHY_ITEMS: { icon: ReactNode; title: string; body: string }[] = [
 ];
 
 const WhyGrCars = () => (
-  <section className="w-full px-3 pt-8 md:px-[4%]">
+  <section className="w-full px-8 pt-8 md:px-[4%]">
     <div className="mx-auto max-w-[1280px]">
       <div className="relative overflow-hidden rounded-[14px] bg-gradient-to-r from-[#f7f8fb] via-[#f2f6fb] to-[#e9f1fb]  py-4 lg:py-6 shadow-[0_3px_14px_rgba(15,41,66,0.04)] sm:px-6 lg:px-[22px] lg:py-3">
         <div className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#dceaff]/70 blur-2xl" />

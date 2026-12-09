@@ -3,7 +3,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, Heart, Repeat, Wallet } from "lucide-react";
+import { ChevronRight, Heart, Repeat, Search, Wallet } from "lucide-react";
+import suvImg from "@/assets/cars/suv.webp";
+import sedanImg from "@/assets/cars/sedan.webp";
+import truckImg from "@/assets/cars/truck.webp";
+import evsImg from "@/assets/cars/electric.webp";
+import hybridImg from "@/assets/cars/hybrid.webp";
+import coupeImg from "@/assets/cars/coupe.webp";
+import hatchbackImg from "@/assets/cars/hatchback.webp";
 import { useAppConfig } from "@/app/providers";
 import { getConstants } from "@/constants";
 import { useWishlist } from "@/context/WishlistContext";
@@ -58,12 +65,52 @@ function formatCurrency(amount: number): string {
   return `$${Math.round(amount).toLocaleString("en-US")}`;
 }
 
+const BODY_TYPE_IMAGE_MAP: Record<string, string | undefined> = {
+  "body-suvs": suvImg?.src,
+  suvs: suvImg?.src,
+  suv: suvImg?.src,
+  "body-sedans": sedanImg?.src,
+  sedans: sedanImg?.src,
+  sedan: sedanImg?.src,
+  "body-trucks": truckImg?.src,
+  trucks: truckImg?.src,
+  truck: truckImg?.src,
+  pickup: truckImg?.src,
+  evs: evsImg?.src,
+  ev: evsImg?.src,
+  electric: evsImg?.src,
+  hybrids: hybridImg?.src,
+  hybrid: hybridImg?.src,
+  "body-coupes": coupeImg?.src,
+  coupes: coupeImg?.src,
+  coupe: coupeImg?.src,
+  "body-hatchbacks": hatchbackImg?.src,
+  hatchbacks: hatchbackImg?.src,
+  hatchback: hatchbackImg?.src,
+  "body-minivans": suvImg?.src,
+  minivans: suvImg?.src,
+  minivan: suvImg?.src,
+  van: suvImg?.src,
+  "body-convertibles": coupeImg?.src,
+  convertibles: coupeImg?.src,
+  convertible: coupeImg?.src,
+};
+
+function resolveBodyTypeImage(label: string, groupId?: string): string | undefined {
+  if (groupId && BODY_TYPE_IMAGE_MAP[groupId]) {
+    return BODY_TYPE_IMAGE_MAP[groupId];
+  }
+  const normalized = label.trim().toLowerCase();
+  return BODY_TYPE_IMAGE_MAP[normalized];
+}
+
 interface SearchCardItem {
   id: string;
   label: string;
   subtitle?: string;
   url: string;
   query?: string;
+  image?: string;
 }
 
 export default function WelcomeBackCards() {
@@ -164,6 +211,7 @@ export default function WelcomeBackCards() {
                 : undefined,
             url: s.url,
             query: s.query,
+            image: resolveBodyTypeImage(s.label, matchedGroup?.id),
           };
         }),
       };
@@ -198,6 +246,7 @@ export default function WelcomeBackCards() {
             ? `${count.toLocaleString("en-US")} ${count === 1 ? "result" : "results"}`
             : "Browse vehicles",
         url: getInventoryUrlByRefinement("body_type", group.urlValues, appConfig),
+        image: resolveBodyTypeImage(group.label, group.id),
       })),
     };
   }, [recentSearches, bodyTypeCounts, activeVehicles, appConfig]);
@@ -294,9 +343,12 @@ export default function WelcomeBackCards() {
                   key={i}
                   className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1"
                 >
-                  <div className="space-y-2 flex-1">
-                    <div className="h-4 w-28 rounded bg-gray-200" />
-                    <div className="h-3 w-20 rounded bg-gray-100" />
+                  <div className="flex items-center gap-3 flex-1 min-w-0">
+                    <div className="h-10 w-16 rounded-lg bg-gray-200 shrink-0" />
+                    <div className="space-y-2 flex-1">
+                      <div className="h-4 w-28 rounded bg-gray-200" />
+                      <div className="h-3 w-20 rounded bg-gray-100" />
+                    </div>
                   </div>
                   <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
                 </div>
@@ -309,7 +361,7 @@ export default function WelcomeBackCards() {
             {[0, 1].map((i) => (
               <div
                 key={i}
-                className="bg-gradient-to-br from-[#00529B] to-[#003D75] rounded-xl p-6 flex flex-col justify-between flex-1 shadow-lg"
+                className="bg-gradient-to-br from-[#0075e3] to-[#0066CC] rounded-xl p-6 flex flex-col justify-between flex-1 shadow-lg"
               >
                 <div className="flex items-start gap-3.5">
                   <div className="h-10 w-10 rounded-xl bg-white/20 shrink-0" />
@@ -328,7 +380,7 @@ export default function WelcomeBackCards() {
   }
 
   return (
-    <div className="hero-welcome-returning relative z-20 -mt-28 md:-mt-36 px-4 sm:px-6 md:px-12 pb-6">
+    <div className="hero-welcome-returning relative z-20 -mt-28 md:-mt-36 px-8 sm:px-6 md:px-12 pb-6">
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
         {/* Card 1: Recently viewed */}
         <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
@@ -474,9 +526,12 @@ export default function WelcomeBackCards() {
                     key={i}
                     className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 animate-pulse"
                   >
-                    <div className="space-y-2 flex-1">
-                      <div className="h-4 w-28 rounded bg-gray-200" />
-                      <div className="h-3 w-20 rounded bg-gray-100" />
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      <div className="h-10 w-16 rounded-lg bg-gray-200 shrink-0" />
+                      <div className="space-y-2 flex-1">
+                        <div className="h-4 w-28 rounded bg-gray-200" />
+                        <div className="h-3 w-20 rounded bg-gray-100" />
+                      </div>
                     </div>
                     <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
                   </div>
@@ -496,13 +551,30 @@ export default function WelcomeBackCards() {
                   href={item.url}
                   className="group flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 transition-colors"
                 >
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
-                      {item.label}
-                    </p>
-                    <p className="text-[13px] text-gray-500 mt-0.5 truncate">
-                      {subtitle}
-                    </p>
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    {item.image ? (
+                      <div className="relative h-10 w-16 shrink-0 flex items-center justify-center border border-gray-200 rounded-lg bg-[#F5F7FA] text-[#0F2942]/60 overflow-hidden">
+                        <Image
+                          src={item.image}
+                          alt={item.label}
+                          width={64}
+                          height={40}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-lg bg-[#F5F7FA] text-[#0F2942]/60">
+                        <Search className="h-4 w-4" />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-[15px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
+                        {item.label}
+                      </p>
+                      <p className="text-[13px] text-gray-500 mt-0.5 truncate">
+                        {subtitle}
+                      </p>
+                    </div>
                   </div>
                   <ChevronRight className="h-5 w-5 shrink-0 text-[#0F2942]/70 group-hover:text-brand-green group-hover:translate-x-0.5 transition-all" />
                 </Link>
@@ -513,7 +585,7 @@ export default function WelcomeBackCards() {
 
         {/* Card 3: Stacked Financing & Sell/Trade CTA Cards */}
         <div className="flex flex-col gap-4 h-full">
-          <div className="bg-gradient-to-br from-[#00529B] to-[#003D75] text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
+          <div className="bg-brand text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
             <div className="flex items-start gap-3.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
                 <Wallet className="h-5 w-5 text-white" />
@@ -529,13 +601,13 @@ export default function WelcomeBackCards() {
             </div>
             <Link
               href="/finance"
-              className="mt-5 w-full bg-white text-[#004687] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
+              className="mt-5 w-full bg-white text-[#0066CC] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
             >
               Get Pre-Qualified
             </Link>
           </div>
 
-          <div className="bg-gradient-to-br from-[#00529B] to-[#003D75] text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
+          <div className="bg-brand text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
             <div className="flex items-start gap-3.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
                 <Repeat className="h-5 w-5 text-white" />
@@ -551,7 +623,7 @@ export default function WelcomeBackCards() {
             </div>
             <Link
               href="/trade-in-my-car"
-              className="mt-5 w-full bg-white text-[#004687] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
+              className="mt-5 w-full bg-white text-[#0066CC] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
             >
               Get Your Offer
             </Link>
