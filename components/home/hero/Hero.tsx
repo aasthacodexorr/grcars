@@ -46,7 +46,7 @@ const Hero = () => {
       <div className="absolute inset-0 md:hidden bg-black/30 pointer-events-none z-[1]" />
 
       {/* Main Hero Content Container */}
-      <div className="relative z-10 max-w-[1280px] w-full mt-3 md:mt-16 lg:mt-24 mx-auto flex flex-col justify-between h-full min-h-[320px] md:min-h-[380px]">
+      <div className="relative z-10 max-w-[1280px] w-full mt-3 md:mt-16 lg:mt-24 mx-auto flex flex-col justify-between h-full min-h-[350px] md:min-h-[380px]">
         {/* Top Text & Search Section */}
         <div className="max-w-xl space-y-3 md:space-y-6 pt-0 md:pt-6">
           <h1

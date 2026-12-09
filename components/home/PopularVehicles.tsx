@@ -91,7 +91,7 @@ const PopularModels = () => {
   };
 
   return (
-    <section className="w-full bg-white py-10 px-8 md:px-12">
+    <section className="w-full bg-white py-2 lg:py-10 px-8 md:px-12">
       <div className="max-w-[1280px] mx-auto">
         {/* Header Section */}
         <div className="flex items-center justify-between mb-6">
