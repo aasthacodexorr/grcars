@@ -88,7 +88,7 @@ const Header = () => {
     <>
       {/* Desktop Header */}
       <header className={`hidden lg:block ${positionClass} z-50 w-full shadow-[0_2px_10px_rgba(0,0,0,0.05)] px-8 bg-black`}>
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between py-[18px]">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-between py-[18px]">
 
           {/* Logo */}
           <div className="[&_img]:w-full [&_img]:object-[initial] [&_img]:h-auto [&_img]:max-w-[165px]">
