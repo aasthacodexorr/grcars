@@ -382,7 +382,7 @@ export default function AskAnythingCard({
                 aria-describedby={
                   showPhoneError ? `phone-error-${instanceId}` : undefined
                 }
-                className={`h-11 w-full rounded-xl border bg-white px-4 text-[14px] text-neutral-900 placeholder:text-neutral-400 shadow-xs outline-none transition-colors focus:ring-1 ${
+                className={`h-11 w-full rounded-xl border bg-white px-4 text-[16px] md:text-[14px] text-neutral-900 placeholder:text-neutral-400 shadow-xs outline-none transition-colors focus:ring-1 ${
                   showPhoneError
                     ? "border-red-400 focus:border-red-500 focus:ring-red-500"
                     : "border-gray-200 focus:border-neutral-900 focus:ring-neutral-900"
@@ -407,7 +407,7 @@ export default function AskAnythingCard({
                 onChange={(e) => handleMessageChange(e.target.value)}
                 placeholder={placeholder}
                 aria-label="Your question about this vehicle"
-                className="w-full resize-none overflow-y-auto bg-transparent text-[14px] leading-relaxed text-neutral-900 placeholder:text-neutral-400 outline-none"
+                className="w-full resize-none overflow-y-auto bg-transparent text-[16px] md:text-[14px] leading-relaxed text-neutral-900 placeholder:text-neutral-400 outline-none"
               />
 
               {channel === "imessage" && (
