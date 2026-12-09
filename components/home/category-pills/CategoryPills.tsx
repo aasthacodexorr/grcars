@@ -68,7 +68,7 @@ const CategoryPills = () => {
   };
 
   return (
-    <section className="mt-2 w-full overflow-hidden bg-white px-3 pt-4 pb-10 md:px-12">
+    <section className="mt-2 w-full overflow-hidden bg-white px-3 pt-3 pb-4 md:px-12">
       <div className="max-w-[1280px] mx-auto">
         {/* Header & Controls */}
         <div className="flex items-center justify-between mb-6 px-6 lg:px-0">

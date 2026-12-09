@@ -136,7 +136,7 @@ export default function BudgetCards() {
   };
 
   return (
-    <div className="w-full flex flex-col items-center py-5 font-sans overflow-x-hidden">
+    <div className="w-full flex flex-col items-center py-4 lg:py-5 font-sans overflow-x-hidden">
       {/* 1. FIXED HEADING SECTION (Stationary on scroll) */}
       <div className="w-full max-w-[1280px] px-8 md:px-4 mx-auto">
         <h2 className="text-[20px] mb-4 md:text-[28px] font-bold text-[#0F2942]">
