@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useAppConfig } from "@/app/providers";
 import { useRecentlyViewed, getVehicleInventoryId, isSoldVehicle } from "@/lib/recentlyViewed";
+import { addRecentSearch, findBodyTypeGroup } from "@/lib/recentSearches";
+import { getInventoryUrlByRefinement } from "@/lib/inventoryUrls";
 
 interface RecentlyViewedTrackerProps {
   vehicle?: Record<string, any> | null;
@@ -12,6 +15,7 @@ export default function RecentlyViewedTracker({
   vehicle,
   inventoryId,
 }: RecentlyViewedTrackerProps) {
+  const appConfig = useAppConfig();
   const { addRecentlyViewed } = useRecentlyViewed();
   const lastTrackedKey = useRef<string | null>(null);
 
@@ -32,8 +36,15 @@ export default function RecentlyViewedTracker({
     lastTrackedKey.current = currentId;
     if (vehicle) {
       addRecentlyViewed(vehicle);
+      const bodyGroup = findBodyTypeGroup(vehicle.body_type);
+      if (bodyGroup) {
+        addRecentSearch({
+          label: bodyGroup.label,
+          url: getInventoryUrlByRefinement("body_type", bodyGroup.urlValues, appConfig),
+        });
+      }
     }
-  }, [addRecentlyViewed, vehicle, inventoryId]);
+  }, [addRecentlyViewed, vehicle, inventoryId, appConfig]);
 
   return null;
 }

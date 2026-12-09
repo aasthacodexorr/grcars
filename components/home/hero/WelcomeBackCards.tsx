@@ -7,7 +7,11 @@ import { ChevronRight, Heart, Repeat, Wallet } from "lucide-react";
 import { useAppConfig } from "@/app/providers";
 import { getConstants } from "@/constants";
 import { useWishlist } from "@/context/WishlistContext";
-import { useRecentSearches } from "@/lib/recentSearches";
+import {
+  BODY_TYPE_GROUPS,
+  findBodyTypeGroup,
+  useRecentSearches,
+} from "@/lib/recentSearches";
 import {
   getVehicleInventoryId,
   isSoldVehicle,
@@ -54,58 +58,6 @@ function formatCurrency(amount: number): string {
   return `$${Math.round(amount).toLocaleString("en-US")}`;
 }
 
-interface BodyTypeGroup {
-  id: string;
-  label: string;
-  matchValues: string[];
-  urlValues: string[];
-}
-
-const BODY_TYPE_GROUPS: BodyTypeGroup[] = [
-  {
-    id: "body-suvs",
-    label: "SUVs",
-    matchValues: ["suv", "sport utility vehicle", "suv-crossover", "suvs", "sport utility 4-door"],
-    urlValues: ["Suvs", "Sport Utility Vehicle", "SUV-Crossover", "SUV"],
-  },
-  {
-    id: "body-sedans",
-    label: "Sedans",
-    matchValues: ["sedan", "sedan 4 dr."],
-    urlValues: ["Sedan", "Sedan 4 Dr."],
-  },
-  {
-    id: "body-trucks",
-    label: "Trucks",
-    matchValues: ["pickup truck", "truck", "pickup-truck", "trucks", "pickup"],
-    urlValues: ["Truck", "Pickup", "Pickup-Truck", "Pickup Truck"],
-  },
-  {
-    id: "body-minivans",
-    label: "Minivans",
-    matchValues: ["van", "minivan-van", "minivan"],
-    urlValues: ["Minivan", "Van", "Minivan-Van"],
-  },
-  {
-    id: "body-hatchbacks",
-    label: "Hatchbacks",
-    matchValues: ["hatchback", "hatchback 2 dr."],
-    urlValues: ["Hatchback"],
-  },
-  {
-    id: "body-coupes",
-    label: "Coupes",
-    matchValues: ["coupe", "coupes", "coupe 2-door"],
-    urlValues: ["Coupe"],
-  },
-  {
-    id: "body-convertibles",
-    label: "Convertibles",
-    matchValues: ["convertible", "convertibles"],
-    urlValues: ["Convertible"],
-  },
-];
-
 interface SearchCardItem {
   id: string;
   label: string;
@@ -117,7 +69,10 @@ interface SearchCardItem {
 export default function WelcomeBackCards() {
   const appConfig = useAppConfig();
   const { SITE_CONFIG, DEFAULT_PLACEHOLDER_IMAGE } = getConstants(appConfig);
-  const { recentlyViewed, isHydrated: isRecentHydrated } = useRecentlyViewed(appConfig);
+  const {
+    recentlyViewed,
+    isResolved: isRecentResolved,
+  } = useRecentlyViewed(appConfig);
   const { recentSearches, clearSearches } = useRecentSearches();
   const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
   const [liveCounts, setLiveCounts] = useState<Record<string, number>>({});
@@ -214,6 +169,7 @@ export default function WelcomeBackCards() {
       };
     }
 
+    const latestBodyGroup = findBodyTypeGroup(activeVehicles[0]?.body_type);
     const withCounts = BODY_TYPE_GROUPS.map((group) => ({
       group,
       count: bodyTypeCounts[group.id] || 0,
@@ -221,7 +177,13 @@ export default function WelcomeBackCards() {
 
     const available = withCounts
       .filter((item) => item.count > 0)
-      .sort((a, b) => b.count - a.count);
+      .sort((a, b) => {
+        if (latestBodyGroup) {
+          if (a.group.id === latestBodyGroup.id) return -1;
+          if (b.group.id === latestBodyGroup.id) return 1;
+        }
+        return b.count - a.count;
+      });
 
     const listToShow =
       available.length > 0 ? available.slice(0, 4) : withCounts.slice(0, 4);
@@ -238,7 +200,7 @@ export default function WelcomeBackCards() {
         url: getInventoryUrlByRefinement("body_type", group.urlValues, appConfig),
       })),
     };
-  }, [recentSearches, bodyTypeCounts, appConfig]);
+  }, [recentSearches, bodyTypeCounts, activeVehicles, appConfig]);
 
   // Fetch live result counts from Typesense for items that have a query string
   useEffect(() => {
@@ -288,11 +250,11 @@ export default function WelcomeBackCards() {
     };
   }, [searchItems, appConfig, liveCounts]);
 
-  if (isRecentHydrated && activeVehicles.length === 0) {
+  if (isRecentResolved && activeVehicles.length === 0) {
     return null;
   }
 
-  if (!isRecentHydrated) {
+  if (!isRecentResolved) {
     return (
       <div
         aria-hidden="true"
@@ -503,15 +465,6 @@ export default function WelcomeBackCards() {
             <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942]">
               Recent searches
             </h2>
-            {isShowingRecent && (
-              <button
-                type="button"
-                onClick={clearSearches}
-                className="text-xs font-medium text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
           </div>
 
           <div className="flex flex-col divide-y divide-gray-100 flex-1">
