@@ -20,6 +20,10 @@ import {
   useRecentSearches,
 } from "@/lib/recentSearches";
 import {
+  getFeaturedVehicles,
+  type FeaturedVehicle,
+} from "@/lib/featuredVehicles";
+import {
   getVehicleInventoryId,
   isSoldVehicle,
   RecentlyViewedVehicle,
@@ -96,7 +100,10 @@ const BODY_TYPE_IMAGE_MAP: Record<string, string | undefined> = {
   convertible: coupeImg?.src,
 };
 
-function resolveBodyTypeImage(label: string, groupId?: string): string | undefined {
+function resolveBodyTypeImage(
+  label: string,
+  groupId?: string
+): string | undefined {
   if (groupId && BODY_TYPE_IMAGE_MAP[groupId]) {
     return BODY_TYPE_IMAGE_MAP[groupId];
   }
@@ -113,6 +120,165 @@ interface SearchCardItem {
   image?: string;
 }
 
+function VehicleCardRow({
+  vehicle,
+  index,
+  keyPrefix,
+  assetBaseUrl,
+  placeholderImage,
+  isInWishlist,
+  addToWishlist,
+  removeFromWishlist,
+}: {
+  vehicle: RecentlyViewedVehicle;
+  index: number;
+  keyPrefix: string;
+  assetBaseUrl?: string;
+  placeholderImage?: string;
+  isInWishlist: (id: string) => boolean;
+  addToWishlist: (item: {
+    inventory_id: string;
+    title: string;
+    price: number;
+    odometer: number;
+    image_url: string;
+    year: number;
+    make: string;
+    model: string;
+    trim: string;
+    stock_no: string;
+    drivetrain: string;
+    status: string;
+  }) => void;
+  removeFromWishlist: (id: string) => void;
+}) {
+  const id = getVehicleInventoryId(vehicle) || `${keyPrefix}-${index}`;
+  const vdpUrl = buildVdpUrl(vehicle);
+  const title =
+    [vehicle.year, vehicle.make, vehicle.model].filter(Boolean).join(" ") ||
+    "Featured Vehicle";
+  const trim = vehicle.trim ? String(vehicle.trim) : "";
+  const imageSrc = resolveVehicleImage(vehicle, assetBaseUrl, placeholderImage);
+
+  const rawPrice = Number(vehicle.price) || 0;
+  const rawSpecial = Number(vehicle.special_price) || 0;
+  const effectivePrice = getEffectivePrice(rawPrice, rawSpecial) ?? 0;
+  const hasPriceDrop = isValidPriceDrop(rawPrice, rawSpecial);
+  const saved = id ? isInWishlist(id) : false;
+
+  const handleWishlistClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!id) return;
+    if (saved) {
+      removeFromWishlist(id);
+    } else {
+      addToWishlist({
+        inventory_id: id,
+        title,
+        price: effectivePrice,
+        odometer: Number(vehicle.odometer) || 0,
+        image_url: imageSrc,
+        year: Number(vehicle.year) || 0,
+        make: String(vehicle.make || ""),
+        model: String(vehicle.model || ""),
+        trim,
+        stock_no: String(vehicle.stock_no || ""),
+        drivetrain: String(vehicle.drivetrain || ""),
+        status: String(vehicle.status || "instock"),
+      });
+    }
+  };
+
+  return (
+    <Link
+      href={vdpUrl}
+      className="group flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1 transition-colors"
+    >
+      <div className="min-w-0 flex-1">
+        <p className="text-[14px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
+          {title}
+        </p>
+        {trim && (
+          <p className="text-[12px] text-gray-500 truncate mt-0.5">{trim}</p>
+        )}
+        <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+          {hasPriceDrop && (
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-2.5 w-2.5"
+              >
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+            </span>
+          )}
+          <span className="text-[14px] font-extrabold text-[#0F2942]">
+            {effectivePrice > 0
+              ? formatCurrency(effectivePrice)
+              : "Call for price"}
+          </span>
+        </div>
+        {hasPriceDrop && rawPrice > 0 && (
+          <p className="text-[11px] text-gray-500 mt-0.5">
+            was{" "}
+            <span className="line-through">{formatCurrency(rawPrice)}</span>
+          </p>
+        )}
+      </div>
+
+      <div className="relative w-[108px] h-[72px] rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-100">
+        <Image
+          src={imageSrc}
+          alt={title}
+          fill
+          sizes="108px"
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          unoptimized
+        />
+        <button
+          type="button"
+          onClick={handleWishlistClick}
+          aria-label={saved ? "Remove from saved" : "Save vehicle"}
+          className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[#0F2942] shadow-xs hover:scale-110 transition-transform cursor-pointer"
+        >
+          <Heart
+            className={`h-3.5 w-3.5 ${
+              saved ? "fill-brand text-brand" : "text-[#0F2942]"
+            }`}
+          />
+        </button>
+      </div>
+    </Link>
+  );
+}
+
+function VehicleListSkeleton() {
+  return (
+    <div className="flex flex-col divide-y divide-gray-100 flex-1 animate-pulse">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+        >
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="h-4 w-3/4 rounded bg-gray-200" />
+            <div className="h-3 w-1/3 rounded bg-gray-100" />
+            <div className="h-4 w-20 rounded bg-gray-200 mt-1" />
+          </div>
+          <div className="w-[108px] h-[72px] rounded-lg bg-gray-200 shrink-0" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function WelcomeBackCards() {
   const appConfig = useAppConfig();
   const { SITE_CONFIG, DEFAULT_PLACEHOLDER_IMAGE } = getConstants(appConfig);
@@ -120,32 +286,99 @@ export default function WelcomeBackCards() {
     recentlyViewed,
     isResolved: isRecentResolved,
   } = useRecentlyViewed(appConfig);
-  const { recentSearches, clearSearches } = useRecentSearches();
+  const { recentSearches } = useRecentSearches();
   const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
+  const [featuredVehicles, setFeaturedVehicles] = useState<
+    RecentlyViewedVehicle[]
+  >([]);
+  const [loadedFeaturedKey, setLoadedFeaturedKey] = useState<string | null>(
+    null
+  );
   const [liveCounts, setLiveCounts] = useState<Record<string, number>>({});
-  const [bodyTypeCounts, setBodyTypeCounts] = useState<Record<string, number>>({});
-  const [isLoadingBodyTypes, setIsLoadingBodyTypes] = useState(true);
+  const [bodyTypeCounts, setBodyTypeCounts] = useState<Record<string, number>>(
+    {}
+  );
+  const [loadedBodyTypesKey, setLoadedBodyTypesKey] = useState<string | null>(
+    null
+  );
+
+  const typesenseHost = appConfig?.site?.typesense_host;
+  const typesenseCollection = appConfig?.site?.collection;
+  const featuredApiKey = appConfig?.site?.feature_inventory_key;
+  const searchApiKey = appConfig?.site?.inventory_search_only_key;
+
+  const hasFeaturedConfig = Boolean(
+    typesenseHost && typesenseCollection && featuredApiKey
+  );
+  const isLoadingFeatured =
+    hasFeaturedConfig && loadedFeaturedKey !== featuredApiKey;
+
+  const shouldFallbackToRecentSearches =
+    !isLoadingFeatured && featuredVehicles.length === 0;
+
+  const hasSearchConfig = Boolean(
+    typesenseHost && typesenseCollection && searchApiKey
+  );
+  const bodyTypesKey = `${typesenseHost || ""}:${typesenseCollection || ""}:${searchApiKey || ""}`;
+  const isLoadingBodyTypes =
+    shouldFallbackToRecentSearches &&
+    hasSearchConfig &&
+    loadedBodyTypesKey !== bodyTypesKey;
 
   const activeVehicles = useMemo(
     () => recentlyViewed.filter((v) => !isSoldVehicle(v)).slice(0, 3),
     [recentlyViewed]
   );
 
-  // Fetch live body_type facet counts from Typesense for Suggested searches
+  // Fetch featured vehicles using the shared lib/featuredVehicles helper (same pattern as Cardora)
   useEffect(() => {
-    const host = appConfig?.site?.typesense_host;
-    const collection = appConfig?.site?.collection;
-    const apiKey = appConfig?.site?.inventory_search_only_key;
-    if (!host || !collection || !apiKey) {
-      setIsLoadingBodyTypes(false);
+    if (!hasFeaturedConfig || !featuredApiKey) {
       return;
     }
 
     let cancelled = false;
-    setIsLoadingBodyTypes(true);
+    getFeaturedVehicles(appConfig, 3)
+      .then((data: FeaturedVehicle[]) => {
+        if (cancelled) return;
+        const normalized: RecentlyViewedVehicle[] = data
+          .filter((vehicle) => !isSoldVehicle(vehicle as RecentlyViewedVehicle))
+          .slice(0, 3)
+          .map((vehicle) => {
+            const staticImg =
+              vehicle.static_images?.find((img) => img.active === "1")
+                ?.image_url ||
+              vehicle.static_images?.[0]?.image_url ||
+              "";
+            const resolvedImages = vehicle.image_urls || staticImg || undefined;
+
+            return {
+              ...vehicle,
+              inventory_id: vehicle.inventory_id ?? vehicle.id,
+              price: vehicle.price ?? vehicle.selling_price ?? 0,
+              image_urls: resolvedImages,
+            };
+          });
+        setFeaturedVehicles(normalized);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadedFeaturedKey(featuredApiKey);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [appConfig, hasFeaturedConfig, featuredApiKey]);
+
+  // Fallback: fetch live body_type facet counts when no featured vehicles are available
+  useEffect(() => {
+    if (!shouldFallbackToRecentSearches || !typesenseHost || !typesenseCollection || !searchApiKey) {
+      return;
+    }
+
+    let cancelled = false;
     fetch(
-      `https://${host}/collections/${collection}/documents/search?q=*&filter_by=status:=instock&facet_by=body_type&max_facet_values=50&per_page=0`,
-      { headers: { "X-TYPESENSE-API-KEY": apiKey } }
+      `https://${typesenseHost}/collections/${typesenseCollection}/documents/search?q=*&filter_by=status:=instock&facet_by=body_type&max_facet_values=50&per_page=0`,
+      { headers: { "X-TYPESENSE-API-KEY": searchApiKey } }
     )
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -156,7 +389,10 @@ export default function WelcomeBackCards() {
         if (!Array.isArray(bodyFacet?.counts)) return;
 
         const grouped: Record<string, number> = {};
-        for (const entry of bodyFacet.counts as { value?: string; count?: number }[]) {
+        for (const entry of bodyFacet.counts as {
+          value?: string;
+          count?: number;
+        }[]) {
           const val = String(entry.value || "").trim().toLowerCase();
           const count = Number(entry.count) || 0;
           if (!val || count <= 0) continue;
@@ -174,15 +410,21 @@ export default function WelcomeBackCards() {
         // Ignore facet lookup errors
       })
       .finally(() => {
-        if (!cancelled) setIsLoadingBodyTypes(false);
+        if (!cancelled) setLoadedBodyTypesKey(bodyTypesKey);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [appConfig]);
+  }, [
+    shouldFallbackToRecentSearches,
+    typesenseHost,
+    typesenseCollection,
+    searchApiKey,
+    bodyTypesKey,
+  ]);
 
-  // Build middle-card items: real recent searches first, or body types with live vehicle counts
+  // Build middle-card fallback items: real recent searches first, or body types with live vehicle counts
   const { isShowingRecent, searchItems } = useMemo<{
     isShowingRecent: boolean;
     searchItems: SearchCardItem[];
@@ -243,7 +485,9 @@ export default function WelcomeBackCards() {
         label: group.label,
         subtitle:
           count > 0
-            ? `${count.toLocaleString("en-US")} ${count === 1 ? "result" : "results"}`
+            ? `${count.toLocaleString("en-US")} ${
+                count === 1 ? "result" : "results"
+              }`
             : "Browse vehicles",
         url: getInventoryUrlByRefinement("body_type", group.urlValues, appConfig),
         image: resolveBodyTypeImage(group.label, group.id),
@@ -251,12 +495,11 @@ export default function WelcomeBackCards() {
     };
   }, [recentSearches, bodyTypeCounts, activeVehicles, appConfig]);
 
-  // Fetch live result counts from Typesense for items that have a query string
+  // Fetch live result counts from Typesense for fallback recent-search items that have a query string
   useEffect(() => {
-    const host = appConfig?.site?.typesense_host;
-    const collection = appConfig?.site?.collection;
-    const apiKey = appConfig?.site?.inventory_search_only_key;
-    if (!host || !collection || !apiKey) return;
+    if (!shouldFallbackToRecentSearches || !typesenseHost || !typesenseCollection || !searchApiKey) {
+      return;
+    }
 
     const itemsToFetch = searchItems.filter(
       (item) => item.query && liveCounts[item.id] === undefined
@@ -268,10 +511,10 @@ export default function WelcomeBackCards() {
       itemsToFetch.map(async (item) => {
         try {
           const res = await fetch(
-            `https://${host}/collections/${collection}/documents/search?q=${encodeURIComponent(
+            `https://${typesenseHost}/collections/${typesenseCollection}/documents/search?q=${encodeURIComponent(
               item.query!
             )}&query_by=make,model,trim,body_type,year&filter_by=status:=instock&per_page=0`,
-            { headers: { "X-TYPESENSE-API-KEY": apiKey } }
+            { headers: { "X-TYPESENSE-API-KEY": searchApiKey } }
           );
           if (!res.ok) return null;
           const data = await res.json();
@@ -297,7 +540,14 @@ export default function WelcomeBackCards() {
     return () => {
       cancelled = true;
     };
-  }, [searchItems, appConfig, liveCounts]);
+  }, [
+    shouldFallbackToRecentSearches,
+    searchItems,
+    typesenseHost,
+    typesenseCollection,
+    searchApiKey,
+    liveCounts,
+  ]);
 
   if (isRecentResolved && activeVehicles.length === 0) {
     return null;
@@ -315,45 +565,13 @@ export default function WelcomeBackCards() {
             <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942] mb-3">
               Recently viewed
             </h2>
-            <div className="flex flex-col divide-y divide-gray-100 flex-1 animate-pulse">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
-                >
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="h-4 w-3/4 rounded bg-gray-200" />
-                    <div className="h-3 w-1/3 rounded bg-gray-100" />
-                    <div className="h-4 w-20 rounded bg-gray-200 mt-1" />
-                  </div>
-                  <div className="w-[108px] h-[72px] rounded-lg bg-gray-200 shrink-0" />
-                </div>
-              ))}
-            </div>
+            <VehicleListSkeleton />
           </div>
 
-          {/* Skeleton Card 2: Recent searches */}
+          {/* Skeleton Card 2: Manager special / Recent searches */}
           <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
-            <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942] mb-3">
-              Recent searches
-            </h2>
-            <div className="flex flex-col divide-y divide-gray-100 flex-1 animate-pulse">
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1"
-                >
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <div className="h-10 w-16 rounded-lg bg-gray-200 shrink-0" />
-                    <div className="space-y-2 flex-1">
-                      <div className="h-4 w-28 rounded bg-gray-200" />
-                      <div className="h-3 w-20 rounded bg-gray-100" />
-                    </div>
-                  </div>
-                  <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
-                </div>
-              ))}
-            </div>
+            <div className="h-6 md:h-7 w-40 rounded bg-gray-200 mb-3 animate-pulse" />
+            <VehicleListSkeleton />
           </div>
 
           {/* Skeleton Card 3: Stacked Financing & Sell/Trade CTA Cards */}
@@ -391,196 +609,118 @@ export default function WelcomeBackCards() {
           </div>
 
           <div className="flex flex-col divide-y divide-gray-100 flex-1">
-            {activeVehicles.map((vehicle, index) => {
-              const id = getVehicleInventoryId(vehicle) || `recent-${index}`;
-              const vdpUrl = buildVdpUrl(vehicle);
-              const title =
-                [vehicle.year, vehicle.make, vehicle.model]
-                  .filter(Boolean)
-                  .join(" ") || "Featured Vehicle";
-              const trim = vehicle.trim ? String(vehicle.trim) : "";
-              const imageSrc = resolveVehicleImage(
-                vehicle,
-                SITE_CONFIG?.urls?.assetBaseUrl,
-                DEFAULT_PLACEHOLDER_IMAGE
-              );
-
-              const rawPrice = Number(vehicle.price) || 0;
-              const rawSpecial = Number(vehicle.special_price) || 0;
-              const effectivePrice = getEffectivePrice(rawPrice, rawSpecial) ?? 0;
-              const hasPriceDrop = isValidPriceDrop(rawPrice, rawSpecial);
-              const saved = id ? isInWishlist(id) : false;
-
-              const handleWishlistClick = (e: React.MouseEvent) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (!id) return;
-                if (saved) {
-                  removeFromWishlist(id);
-                } else {
-                  addToWishlist({
-                    inventory_id: id,
-                    title,
-                    price: effectivePrice,
-                    odometer: Number(vehicle.odometer) || 0,
-                    image_url: imageSrc,
-                    year: Number(vehicle.year) || 0,
-                    make: String(vehicle.make || ""),
-                    model: String(vehicle.model || ""),
-                    trim,
-                    stock_no: String(vehicle.stock_no || ""),
-                    drivetrain: String(vehicle.drivetrain || ""),
-                    status: String(vehicle.status || "instock"),
-                  });
-                }
-              };
-
-              return (
-                <Link
-                  key={id}
-                  href={vdpUrl}
-                  className="group flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1 transition-colors"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[14px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
-                      {title}
-                    </p>
-                    {trim && (
-                      <p className="text-[12px] text-gray-500 truncate mt-0.5">
-                        {trim}
-                      </p>
-                    )}
-                    <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                      {hasPriceDrop && (
-                        <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-white">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-2.5 w-2.5"
-                          >
-                            <path d="M12 5v14" />
-                            <path d="m19 12-7 7-7-7" />
-                          </svg>
-                        </span>
-                      )}
-                      <span className="text-[14px] font-extrabold text-[#0F2942]">
-                        {effectivePrice > 0
-                          ? formatCurrency(effectivePrice)
-                          : "Call for price"}
-                      </span>
-                    </div>
-                    {hasPriceDrop && rawPrice > 0 && (
-                      <p className="text-[11px] text-gray-500 mt-0.5">
-                        was{" "}
-                        <span className="line-through">
-                          {formatCurrency(rawPrice)}
-                        </span>
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="relative w-[108px] h-[72px] rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-100">
-                    <Image
-                      src={imageSrc}
-                      alt={title}
-                      fill
-                      sizes="108px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      unoptimized
-                    />
-                    <button
-                      type="button"
-                      onClick={handleWishlistClick}
-                      aria-label={saved ? "Remove from saved" : "Save vehicle"}
-                      className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[#0F2942] shadow-xs hover:scale-110 transition-transform cursor-pointer"
-                    >
-                      <Heart
-                        className={`h-3.5 w-3.5 ${
-                          saved ? "fill-brand text-brand" : "text-[#0F2942]"
-                        }`}
-                      />
-                    </button>
-                  </div>
-                </Link>
-              );
-            })}
+            {activeVehicles.map((vehicle, index) => (
+              <VehicleCardRow
+                key={getVehicleInventoryId(vehicle) || `recent-${index}`}
+                vehicle={vehicle}
+                index={index}
+                keyPrefix="recent"
+                assetBaseUrl={SITE_CONFIG?.urls?.assetBaseUrl}
+                placeholderImage={DEFAULT_PLACEHOLDER_IMAGE}
+                isInWishlist={isInWishlist}
+                addToWishlist={addToWishlist}
+                removeFromWishlist={removeFromWishlist}
+              />
+            ))}
           </div>
         </div>
 
-        {/* Card 2: Recent searches */}
+        {/* Card 2: Manager special (falls back to Recent searches if no featured vehicles) */}
         <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex flex-col">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942]">
-              Recent searches
-            </h2>
+            {isLoadingFeatured ? (
+              <div className="h-6 md:h-7 w-40 rounded bg-gray-200 animate-pulse" />
+            ) : (
+              <h2 className="text-[18px] md:text-[20px] font-bold text-[#0F2942]">
+                {shouldFallbackToRecentSearches
+                  ? "Recent searches"
+                  : "Manager special"}
+              </h2>
+            )}
           </div>
 
-          <div className="flex flex-col divide-y divide-gray-100 flex-1">
-            {!isShowingRecent && isLoadingBodyTypes
-              ? [0, 1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 animate-pulse"
-                  >
-                    <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <div className="h-10 w-16 rounded-lg bg-gray-200 shrink-0" />
-                      <div className="space-y-2 flex-1">
-                        <div className="h-4 w-28 rounded bg-gray-200" />
-                        <div className="h-3 w-20 rounded bg-gray-100" />
+          {isLoadingFeatured ? (
+            <VehicleListSkeleton />
+          ) : featuredVehicles.length > 0 ? (
+            <div className="flex flex-col divide-y divide-gray-100 flex-1">
+              {featuredVehicles.map((vehicle, index) => (
+                <VehicleCardRow
+                  key={getVehicleInventoryId(vehicle) || `featured-${index}`}
+                  vehicle={vehicle}
+                  index={index}
+                  keyPrefix="featured"
+                  assetBaseUrl={SITE_CONFIG?.urls?.assetBaseUrl}
+                  placeholderImage={DEFAULT_PLACEHOLDER_IMAGE}
+                  isInWishlist={isInWishlist}
+                  addToWishlist={addToWishlist}
+                  removeFromWishlist={removeFromWishlist}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col divide-y divide-gray-100 flex-1">
+              {!isShowingRecent && isLoadingBodyTypes
+                ? [0, 1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 animate-pulse"
+                    >
+                      <div className="flex items-center gap-3 flex-1 min-w-0">
+                        <div className="h-10 w-16 rounded-lg bg-gray-200 shrink-0" />
+                        <div className="space-y-2 flex-1">
+                          <div className="h-4 w-28 rounded bg-gray-200" />
+                          <div className="h-3 w-20 rounded bg-gray-100" />
+                        </div>
                       </div>
+                      <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
                     </div>
-                    <div className="h-4 w-4 rounded bg-gray-200 shrink-0" />
-                  </div>
-                ))
-              : searchItems.map((item) => {
-              const liveCount = liveCounts[item.id];
-              const subtitle =
-                typeof liveCount === "number"
-                  ? `${liveCount.toLocaleString("en-US")} ${
-                      liveCount === 1 ? "result" : "results"
-                    }`
-                  : item.subtitle || "Explore matching vehicles";
+                  ))
+                : searchItems.map((item) => {
+                    const liveCount = liveCounts[item.id];
+                    const subtitle =
+                      typeof liveCount === "number"
+                        ? `${liveCount.toLocaleString("en-US")} ${
+                            liveCount === 1 ? "result" : "results"
+                          }`
+                        : item.subtitle || "Explore matching vehicles";
 
-              return (
-                <Link
-                  key={item.id}
-                  href={item.url}
-                  className="group flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 transition-colors"
-                >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    {item.image ? (
-                      <div className="relative h-10 w-16 shrink-0 flex items-center justify-center border border-gray-200 rounded-lg bg-[#F5F7FA] text-[#0F2942]/60 overflow-hidden">
-                        <Image
-                          src={item.image}
-                          alt={item.label}
-                          width={64}
-                          height={40}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-lg bg-[#F5F7FA] text-[#0F2942]/60">
-                        <Search className="h-4 w-4" />
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-[15px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
-                        {item.label}
-                      </p>
-                      <p className="text-[13px] text-gray-500 mt-0.5 truncate">
-                        {subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-[#0F2942]/70 group-hover:text-brand-green group-hover:translate-x-0.5 transition-all" />
-                </Link>
-              );
-            })}
-          </div>
+                    return (
+                      <Link
+                        key={item.id}
+                        href={item.url}
+                        className="group flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1 transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          {item.image ? (
+                            <div className="relative h-10 w-16 shrink-0 flex items-center justify-center border border-gray-200 rounded-lg bg-[#F5F7FA] text-[#0F2942]/60 overflow-hidden">
+                              <Image
+                                src={item.image}
+                                alt={item.label}
+                                width={64}
+                                height={40}
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
+                          ) : (
+                            <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-lg bg-[#F5F7FA] text-[#0F2942]/60">
+                              <Search className="h-4 w-4" />
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="text-[15px] font-bold text-[#0F2942] group-hover:text-brand-green transition-colors truncate">
+                              {item.label}
+                            </p>
+                            <p className="text-[13px] text-gray-500 mt-0.5 truncate">
+                              {subtitle}
+                            </p>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-5 w-5 shrink-0 text-[#0F2942]/70 group-hover:text-brand-green group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    );
+                  })}
+            </div>
+          )}
         </div>
 
         {/* Card 3: Stacked Financing & Sell/Trade CTA Cards */}
