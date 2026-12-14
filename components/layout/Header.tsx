@@ -3,7 +3,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Menu, Repeat, Wallet, X } from "lucide-react";
+import { MapPin, Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 
 import facebook from "@/assets/social/fb.png";
@@ -166,11 +166,31 @@ const Header = () => {
 
         {/* Top bar: logo + social icons */}
         <div className="flex items-center justify-between pl-[12px] pr-[29px] py-[20px] w-full ">
-          <Link href="/" aria-label="GrCars home" className="[&_img]:max-w-[200px] [&_img]:h-auto">
+          <Link href="/" aria-label="GrCars home" className="[&_img]:max-w-[180px] [&_img]:h-auto">
             <GrCarsLogo />
           </Link>
 
-          <div className="flex items-center w-full justify-end gap-3">
+          <div className="flex items-center w-full justify-end gap-2 max-[397px]:gap-0">
+            {/* Phone Icon */}
+            <a
+              href={PHONE_HREF}
+              className="flex h-[32px] w-[32px] shrink-0 items-center justify-center"
+              aria-label={`Call ${PHONE_NUMBER}`}
+            >
+              <Phone className="h-[22px] w-[22px] text-white" strokeWidth={1.8} />
+            </a>
+
+            {/* Location Icon */}
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-[32px] w-[32px] shrink-0 items-center justify-center"
+              aria-label="Get directions"
+            >
+              <MapPin className="h-[23px] w-[23px] text-white" strokeWidth={1.8} />
+            </a>
+
             {/* Favorites Icon */}
             <button
               onClick={openWishlistDrawer}
