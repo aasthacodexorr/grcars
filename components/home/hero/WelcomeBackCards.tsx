@@ -579,7 +579,7 @@ export default function WelcomeBackCards() {
             {[0, 1].map((i) => (
               <div
                 key={i}
-                className="bg-gradient-to-br from-[#0075e3] to-[#0066CC] rounded-xl p-6 flex flex-col justify-between flex-1 shadow-lg"
+                className="bg-[#a8d4fc] rounded-[18px] p-[18px] flex flex-col justify-between flex-1"
               >
                 <div className="flex items-start gap-3.5">
                   <div className="h-10 w-10 rounded-xl bg-white/20 shrink-0" />
@@ -725,45 +725,45 @@ export default function WelcomeBackCards() {
 
         {/* Card 3: Stacked Financing & Sell/Trade CTA Cards */}
         <div className="flex flex-col gap-4 h-full">
-          <div className="bg-brand text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
+          <div className="bg-[#a8d4fc] text-[#003366] rounded-[18px] p-[18px] flex flex-col justify-between flex-1">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0062bd]">
                 <Wallet className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h3 className="text-[17px] md:text-[18px] font-bold leading-snug">
+                <h3 className="text-[21px] font-extrabold leading-[1.2] tracking-[-0.02em]">
                   Financing made simple
                 </h3>
-                <p className="text-xs md:text-[13px] text-white/85 mt-1 leading-relaxed">
+                <p className="mt-1.5 text-[12.5px] text-[#5a6b7c] leading-[1.4]">
                   No credit impact, view real payments while shopping.
                 </p>
               </div>
             </div>
             <Link
               href="/finance"
-              className="mt-5 w-full bg-white text-[#0066CC] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
+              className="mt-5 w-full rounded-full bg-[#0062bd] hover:bg-[#0052a0] text-white text-[14px] font-bold leading-none py-3 px-3.5 text-center transition-colors"
             >
               Get Pre-Qualified
             </Link>
           </div>
 
-          <div className="bg-brand text-white rounded-2xl p-6 flex flex-col justify-between flex-1 shadow-lg">
+          <div className="bg-[#a8d4fc] text-[#003366] rounded-[18px] p-[18px] flex flex-col justify-between flex-1">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0062bd]">
                 <Repeat className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h3 className="text-[17px] md:text-[18px] font-bold leading-snug">
+                <h3 className="text-[21px] font-extrabold leading-[1.2] tracking-[-0.02em]">
                   Sell or trade your car
                 </h3>
-                <p className="text-xs md:text-[13px] text-white/85 mt-1 leading-relaxed">
+                <p className="mt-1.5 text-[12.5px] text-[#5a6b7c] leading-[1.4]">
                   Get a real offer in under 2 minutes. Sell or trade your vehicle.
                 </p>
               </div>
             </div>
             <Link
               href="/trade-in-my-car"
-              className="mt-5 w-full bg-white text-[#0066CC] hover:bg-gray-100 font-semibold py-2.5 px-4 rounded-full text-sm text-center transition-colors shadow-sm"
+              className="mt-5 w-full rounded-full bg-[#0062bd] hover:bg-[#0052a0] text-white text-[14px] font-bold leading-none py-3 px-3.5 text-center transition-colors"
             >
               Get Your Offer
             </Link>
