@@ -747,7 +747,7 @@ export default function WelcomeBackCards() {
             </Link>
           </div>
 
-          <div className="bg-[#a8d4fc] text-[#003366] rounded-[18px] p-[18px] flex flex-col justify-between flex-1">
+          <div className="bg-[#c5d4e0] text-[#003366] rounded-[18px] p-[18px] flex flex-col justify-between flex-1">
             <div className="flex items-start gap-3.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0062bd]">
                 <Repeat className="h-5 w-5 text-white" />
