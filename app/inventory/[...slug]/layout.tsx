@@ -38,7 +38,10 @@ export async function generateMetadata({
         make: vehicle.make,
         model: vehicle.model,
         trim: vehicle.trim || "",
-        dynamic_price_placeholder: "$" + (getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0).toLocaleString("en-CA"),
+        dynamic_price_placeholder: String(vehicle.vehicle_type || "").trim().toLowerCase() === "as-is"
+          || (getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0) <= 0
+          ? "Call for price"
+          : "$" + (getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0).toLocaleString("en-CA"),
       },
       canonicalPath: `/inventory/${slug[0]}`,
       images: images,

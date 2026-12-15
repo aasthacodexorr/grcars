@@ -14,6 +14,13 @@ export const VehicleHeaderAndCTA = ({
   vehicle,
   topWishlistId = "vdp-top-wishlist-desktop",
 }: any) => {
+  const isAsIs = String(vehicle?.vehicle_type || "").trim().toLowerCase() === "as-is";
+  const rawPrice = Number(vehicle?.price) || 0;
+  const rawSpecialPrice = Number(vehicle?.special_price) || 0;
+  const effectivePrice = rawSpecialPrice > 0 && rawSpecialPrice < rawPrice
+    ? rawSpecialPrice
+    : rawPrice;
+  const shouldCallForPrice = isAsIs || effectivePrice <= 0;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeTooltip, setActiveTooltip] = useState<boolean>(false);
   const [showSticky, setShowSticky] = useState(false);
@@ -108,7 +115,7 @@ export const VehicleHeaderAndCTA = ({
     vehicle?.original_price ||
     (vehicle?.selling_price ? vehicle?.price : 0);
 
-  const hasPriceDrop = originalPrice && originalPrice > currentPrice;
+  const hasPriceDrop = !shouldCallForPrice && originalPrice && originalPrice > currentPrice;
 
   const isSold =
     vehicle.status && vehicle.status.toLowerCase() !== "instock";
@@ -172,6 +179,7 @@ export const VehicleHeaderAndCTA = ({
                         price={vehicle?.price}
                         specialPrice={vehicle?.special_price}
                         className="text-[28px] font-extrabold leading-none text-price-black"
+                        callForPrice={shouldCallForPrice}
                       />
                     </div>
 
@@ -188,7 +196,7 @@ export const VehicleHeaderAndCTA = ({
                         type="button"
                         onClick={toggleTooltip}
                         aria-label="Price information"
-                        className="flex items-center justify-center mb-1 cursor-pointer"
+                        className="flex items-center justify-center cursor-pointer"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"

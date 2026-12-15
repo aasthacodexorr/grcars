@@ -30,6 +30,7 @@ export interface Vehicle {
   transmission?: string;
   drivetrain?: string;
   fuel_type?: string;
+  vehicle_type?: string;
   vehicle_description?: string;
   image_urls?: string;
   status?: string;

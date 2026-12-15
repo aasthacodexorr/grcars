@@ -134,7 +134,14 @@ function ProtectionCard({
   );
 }
 
-export function VDPPriceDetails({ price }: { price: number }) {
+export function VDPPriceDetails({
+  price,
+  callForPrice = false,
+}: {
+  price: number;
+  callForPrice?: boolean;
+}) {
+  const shouldCallForPrice = callForPrice || Number(price) <= 0;
   return (
     <section
       id="vehicle-pricing-section"
@@ -153,9 +160,23 @@ export function VDPPriceDetails({ price }: { price: number }) {
           <h3 className="text-[16px] font-medium uppercase tracking-[0.06em] text-[#64748b] sm:text-[14px]">
             Vehicle Price
           </h3>
-          <p className="mt-0.5 text-[38px] font-extrabold leading-none tracking-[-0.045em] text-[#111827] sm:text-[40px]">
-            ${price.toLocaleString("en-CA")}
-          </p>
+          {shouldCallForPrice ? (
+            <p className="mt-0.5 inline-flex items-center gap-1 text-[24px] py-2 font-extrabold leading-none text-price-green sm:text-[20px]">
+              <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                />
+              </svg>
+              <span>Call for price</span>
+            </p>
+          ) : (
+            <p className="mt-0.5 text-[38px] font-extrabold leading-none tracking-[-0.045em] text-[#111827] sm:text-[40px]">
+              ${price.toLocaleString("en-CA")}
+            </p>
+          )}
           <p className="mt-1.5 text-[14px] leading-snug text-[#4b5563] sm:text-[12px]">
             Price does not include taxes and licensing fees.
           </p>
