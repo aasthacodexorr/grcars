@@ -161,7 +161,7 @@ export function VDPPriceDetails({
             Vehicle Price
           </h3>
           {shouldCallForPrice ? (
-            <p className="mt-0.5 inline-flex items-center gap-1 text-[24px] py-2 font-extrabold leading-none text-price-green sm:text-[20px]">
+            <p className="mt-0.5 flex h-[38px] items-center gap-1 text-[24px] font-extrabold leading-none text-price-green sm:h-[40px] sm:text-[20px]">
               <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path
                   strokeLinecap="round"
@@ -173,7 +173,7 @@ export function VDPPriceDetails({
               <span>Call for price</span>
             </p>
           ) : (
-            <p className="mt-0.5 text-[38px] font-extrabold leading-none tracking-[-0.045em] text-[#111827] sm:text-[40px]">
+            <p className="mt-0.5 flex h-[38px] items-center text-[38px] font-extrabold leading-none tracking-[-0.045em] text-[#111827] sm:h-[40px] sm:text-[40px]">
               ${price.toLocaleString("en-CA")}
             </p>
           )}
