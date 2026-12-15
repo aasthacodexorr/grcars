@@ -177,9 +177,11 @@ export function VDPPriceDetails({
               ${price.toLocaleString("en-CA")}
             </p>
           )}
-          <p className="mt-1.5 text-[14px] leading-snug text-[#4b5563] sm:text-[12px]">
-            Price does not include taxes and licensing fees.
-          </p>
+          {!shouldCallForPrice && (
+            <p className="mt-1.5 text-[14px] leading-snug text-[#4b5563] sm:text-[12px]">
+              Price does not include taxes and licensing fees.
+            </p>
+          )}
         </div>
 
         <div className="pt-4 sm:pl-5 sm:pt-0">
