@@ -163,7 +163,7 @@ export const VehicleHeaderAndCTA = ({
           <div className="my-2">
             <div
               id="vehicle-price-panel"
-              className="relative bg-[#f1f8f5] rounded-xl px-4 lg:px-2 py-4 mx-6 mb-3"
+              className="relative rounded-xl px-6 mb-3"
             >
               {!isSold && hasPriceDrop && (
                 <div className="mb-1 mt-1 w-fit rounded-full bg-[#00a650] px-2 py-1 text-[11px] font-medium leading-3 text-white">
@@ -197,7 +197,7 @@ export const VehicleHeaderAndCTA = ({
                           type="button"
                           onClick={toggleTooltip}
                           aria-label="Price information"
-                          className="flex items-center justify-center cursor-pointer"
+                          className="flex items-center justify-center cursor-pointer mb-1"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
