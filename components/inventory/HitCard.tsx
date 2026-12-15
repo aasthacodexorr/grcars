@@ -317,10 +317,10 @@ export const HitCard = ({
             </p>
 
             {/* Simple Price - from API with no finance or cash price mentions */}
-            <div className="mt-[17px]">
+            <div className="mt-[17px] h-[28px] flex items-center">
               {!isSold ? (
                 hit?.vehicle_type?.toLowerCase() === "as-is" ? (
-                  <div className="text-[17px] w-full font-semibold text-foreground leading-6">
+                  <div className="text-[17px] w-full font-semibold text-foreground leading-7 -mt-3">
                     <div className="flex justify-between items-center w-full">
                       <span className="flex items-center gap-1 text-price-green">
                         <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -342,13 +342,13 @@ export const HitCard = ({
                         <PriceDrop
                           price={hit.price}
                           specialPrice={hit.special_price}
-                          className="text-[24px] font-extrabold leading-[26px] text-price-black"
+                          className="h-[28px] flex items-center text-[24px] font-extrabold leading-[28px] text-price-black"
                         />
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="text-[17px] w-full font-semibold leading-6">
+                  <div className="text-[17px] w-full font-semibold leading-6 -mt-3">
                     <div className="flex items-center gap-1 text-price-green">
                       <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path

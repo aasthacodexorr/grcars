@@ -31,7 +31,7 @@ export const PriceDrop = ({
 
   if (callForPrice || originalPrice === null || originalPrice <= 0) {
     return (
-      <span className={`inline-flex items-center gap-1 text-price-green ${className || ""}`}>
+      <span className={`inline-flex h-[28px] items-center gap-1 text-price-green -mt-2 ${className || ""}`}>
         <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path
             strokeLinecap="round"
