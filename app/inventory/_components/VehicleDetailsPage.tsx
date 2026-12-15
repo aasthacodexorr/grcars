@@ -72,7 +72,10 @@ export async function generateMetadata({
                 make: vehicle.make,
                 model: vehicle.model,
                 trim: vehicle.trim || "",
-                dynamic_price_placeholder: "$" + ((getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0).toLocaleString()),
+                dynamic_price_placeholder: String(vehicle.vehicle_type || "").trim().toLowerCase() === "as-is"
+                    || (getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0) <= 0
+                    ? "Call for price"
+                    : "$" + ((getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0).toLocaleString()),
             },
         });
     } catch (error) {
@@ -114,6 +117,10 @@ export default async function VehicleDetailsPage({
         : [DEFAULT_PLACEHOLDER_IMAGE || `${SITE_CONFIG.urls.assetBaseUrl}/image/default-placeholder.jpg`];
 
     const isSold = vehicle.status?.toLowerCase() !== "instock";
+    const isAsIs = String(vehicle.vehicle_type || "").trim().toLowerCase() === "as-is";
+    const effectiveVdpPrice = getEffectivePrice(vehicle.price, vehicle.special_price) ?? 0;
+    const vdpPrice = effectiveVdpPrice;
+    const shouldCallForPrice = isAsIs || effectiveVdpPrice <= 0;
 
     const rawFeatures = extractVehicleFeatureNames(vehicle);
     const effectiveBodyType = vehicle?.body_type ?? vehicle?.body_style ?? null;
@@ -153,7 +160,7 @@ export default async function VehicleDetailsPage({
         } : undefined,
         "offers": {
             "@type": "Offer",
-            "price": getEffectivePrice(vehicle.price, vehicle.special_price) ?? "0",
+            ...(isAsIs || effectiveVdpPrice <= 0 ? {} : { "price": effectiveVdpPrice }),
             "priceCurrency": appConfig.schema_org?.currencies_accepted || "CAD",
             "availability": isSold ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
             "itemCondition": "https://schema.org/UsedCondition",
@@ -255,7 +262,8 @@ export default async function VehicleDetailsPage({
                                 {!isSold && (
                                     <div className="w-full max-w-[925px] scroll-mt-44 mb-0 -mt-6 lg:-mt-6">
                                         <VDPPriceDetails
-                                            price={vehicle.selling_price || vehicle.price || 0}
+                                            price={vdpPrice}
+                                            callForPrice={shouldCallForPrice}
                                         />
                                     </div>
                                 )}
