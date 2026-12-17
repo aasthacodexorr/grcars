@@ -9,8 +9,7 @@ import { headers } from "next/headers";
 import { Inter } from "next/font/google";
 import { Footer, Header } from "@/components/layout";
 import { MainContent } from "@/components/layout/MainContent";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { MetaPixel } from "@/components/MetaPixel";
+import { TrackingScripts } from "@/components/TrackingScripts";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -84,14 +83,12 @@ export default async function RootLayout({
       className={`h-full antialiased ${inter.variable}`}
       style={CSS_VARIABLES as React.CSSProperties}
     >
-      <GoogleTagManager gtmId="GTM-W877TL97" />
       <head>
         <meta name="google-site-verification" content="baLfw6UhZYtwQ96qlFYXGvClucivwFq74oEzGumLibs" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" />
         {/* Load form validation script before any interactive content */}
         <ScriptLoader />
-        <MetaPixel />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrgData) }}
@@ -109,7 +106,7 @@ export default async function RootLayout({
           <MainContent>{children}</MainContent>
           <Footer />
         </Providers>
-        <GoogleAnalytics gaId="G-2PNJ1RNLQD" />
+        <TrackingScripts />
       </body>
     </html>
   );
