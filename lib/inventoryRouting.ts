@@ -518,6 +518,27 @@ const PATH_ATTRIBUTES = [
 ] as const;
 type PathFilters = Partial<Record<(typeof PATH_ATTRIBUTES)[number], string[]>>;
 
+export function isVehicleDetailSlugSegment(segment: string): boolean {
+  const firstDash = segment.indexOf("-");
+  if (firstDash === -1) return false;
+
+  const leadingToken = segment.substring(0, firstDash);
+  if (!/^\d+$/.test(leadingToken)) return false;
+
+  const lower = segment.toLowerCase();
+  if (lower === "1500-classic" || lower === "1500") return false;
+
+  const leadingNumber = Number(leadingToken);
+  if (leadingNumber < 1900 || leadingNumber > 2100) return true;
+
+  // IDs in the 1900-2100 range collide with vehicle-year paths. Vehicle detail
+  // slugs put the year immediately after the ID, while listing paths put a make.
+  const remainder = segment.substring(firstDash + 1);
+  const secondDash = remainder.indexOf("-");
+  const secondToken = secondDash === -1 ? remainder : remainder.substring(0, secondDash);
+  return /^(19\d{2}|20\d{2})$/.test(secondToken);
+}
+
 function isInventoryListingPath(pathname: string) {
   if (!pathname || (pathname !== "/inventory" && !pathname.startsWith("/inventory/"))) {
     return false;
@@ -528,17 +549,7 @@ function isInventoryListingPath(pathname: string) {
   // Vehicle detail links begin with an inventory ID (for example 3019-2022-honda-civic-lx);
   // listing paths may begin with a four-digit vehicle year or facet name.
   if (segments.length === 1) {
-    const firstDash = segments[0].indexOf("-");
-    if (firstDash !== -1) {
-      const firstToken = segments[0].substring(0, firstDash);
-      const numericValue = Number(firstToken);
-      if (/^\d+$/.test(firstToken) && (numericValue < 1900 || numericValue > 2100)) {
-        const lower = segments[0].toLowerCase();
-        if (lower !== "1500-classic" && lower !== "1500") {
-          return false;
-        }
-      }
-    }
+    if (isVehicleDetailSlugSegment(segments[0])) return false;
   }
   return true;
 }
