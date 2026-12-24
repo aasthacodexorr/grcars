@@ -85,6 +85,7 @@ export default async function RootLayout({
     >
       <head>
         <meta name="google-site-verification" content="baLfw6UhZYtwQ96qlFYXGvClucivwFq74oEzGumLibs" />
+        <meta name="google-site-verification" content="pE0p6Y8w-FeZvrq9CLx7dvLjvZVpsPP2fZj-rhyKE88" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" />
         {/* Load form validation script before any interactive content */}
