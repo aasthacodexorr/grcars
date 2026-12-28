@@ -10,6 +10,7 @@ import { Inter } from "next/font/google";
 import { Footer, Header } from "@/components/layout";
 import { MainContent } from "@/components/layout/MainContent";
 import { TrackingScripts } from "@/components/TrackingScripts";
+import { shouldEnableTracking, TRACKING_IDS } from "@/src/config/tracking";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -56,6 +57,8 @@ export default async function RootLayout({
 
   const protocol = host.includes("localhost") || host.includes("127.0.0.1") ? "http" : "https";
   const baseUrl = `${protocol}://${host}`;
+  const enableMetaPixel = shouldEnableTracking(host);
+  const metaPixelId = TRACKING_IDS.metaPixelId;
 
   const schemaOrgData = {
     "@context": "https://schema.org",
@@ -100,8 +103,36 @@ export default async function RootLayout({
             __html: `(function(){try{var v=localStorage.getItem("grcars_recently_viewed");if(v){var p=JSON.parse(v);if(Array.isArray(p)&&p.length>0){document.documentElement.classList.add("is-returning-visitor");}}}catch(e){}})();`,
           }}
         />
+        {enableMetaPixel && (
+          <script
+            id="meta-pixel-base"
+            dangerouslySetInnerHTML={{
+              __html: `!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${metaPixelId}');
+fbq('track', 'PageView');`,
+            }}
+          />
+        )}
       </head>
       <body className="min-h-full flex flex-col">
+        {enableMetaPixel && (
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              style={{ display: "none" }}
+              src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+              alt=""
+            />
+          </noscript>
+        )}
         <Providers config={appConfig}>
           <Header />
           <MainContent>{children}</MainContent>

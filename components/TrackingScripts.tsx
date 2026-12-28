@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { MetaPixel } from "@/components/MetaPixel";
 import {
   isLiveProductionDomain,
   isTrackingEnabled,
@@ -12,12 +11,12 @@ import {
 /**
  * Centralized TrackingScripts Component
  *
- * Renders GTM, GA4, and Meta Pixel ONLY when:
+ * Renders GTM and GA4 ONLY when:
  * 1. NEXT_PUBLIC_ENABLE_TRACKING === "true" at build time, AND
  * 2. The client's window.location.hostname matches the LIVE_DOMAINS allowlist.
  *
- * Rendering begins in useEffect after hydration so SSR/client HTML always match
- * and tracking never initializes on Vercel previews, localhost, or unverified hosts.
+ * Meta Pixel is rendered server-side in app/layout.tsx so it appears in <head>
+ * and View Source HTML.
  */
 export function TrackingScripts() {
   const [isVerifiedLiveDomain, setIsVerifiedLiveDomain] = useState(false);
@@ -40,7 +39,6 @@ export function TrackingScripts() {
     <>
       <GoogleTagManager gtmId={TRACKING_IDS.gtmId} />
       <GoogleAnalytics gaId={TRACKING_IDS.gaId} />
-      <MetaPixel />
     </>
   );
 }
