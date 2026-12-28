@@ -808,8 +808,24 @@ const GroupedCurrentRefinements = () => {
   const { items, refine } = useCurrentRefinements();
   const { setIndexUiState } = useInstantSearch();
 
+  // Whitelist of valid inventory filter attributes that should be displayed as chips
+  const validFilterAttributes = new Set([
+    "make",
+    "model",
+    "year",
+    "exterior_color",
+    "body_type",
+    "transmission",
+    "fuel_type",
+    "vehicle_type",
+    "location",
+  ]);
+
   // Exclude popular_features so selecting a key feature only highlights the chip above without creating a separate filter field below
-  const visibleItems = items.filter((item) => item.attribute !== "popular_features");
+  // Also filter out any unexpected attributes that may come from invalid parameters
+  const visibleItems = items.filter(
+    (item) => item.attribute !== "popular_features" && validFilterAttributes.has(item.attribute)
+  );
 
   if (visibleItems.length === 0) return null;
 
