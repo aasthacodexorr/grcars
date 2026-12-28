@@ -2267,9 +2267,9 @@ export const InventoryView = ({
       <FilterGroup title="BODY TYPE" isOpen={openFilter === "BODY TYPE"} onToggle={() => setOpenFilter(openFilter === "BODY TYPE" ? null : "BODY TYPE")}>
         <StableRefinementList attribute="body_type" />
       </FilterGroup>
-      <FilterGroup title="POPULAR FEATURES" isOpen={openFilter === "POPULAR FEATURES"} onToggle={() => setOpenFilter(openFilter === "POPULAR FEATURES" ? null : "POPULAR FEATURES")}>
+      {/* <FilterGroup title="POPULAR FEATURES" isOpen={openFilter === "POPULAR FEATURES"} onToggle={() => setOpenFilter(openFilter === "POPULAR FEATURES" ? null : "POPULAR FEATURES")}>
         <StableRefinementList attribute="popular_features" />
-      </FilterGroup>
+      </FilterGroup> */}
       <FilterGroup title="TRANSMISSION" isOpen={openFilter === "TRANSMISSION"} onToggle={() => setOpenFilter(openFilter === "TRANSMISSION" ? null : "TRANSMISSION")}>
         <StableRefinementList attribute="transmission" />
       </FilterGroup>

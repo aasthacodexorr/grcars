@@ -1283,16 +1283,16 @@ export function readRouteState(): PlainObject {
     const key = rawKey.trim();
     if (!key) return;
 
-    // Check if this is a supported inventory parameter.
-    // If it's not in the allowlist, skip it. This prevents UTM/FBCLID and other
-    // unknown parameters from being treated as filters.
-    const keyLower = key.toLowerCase();
-    if (!SUPPORTED_INVENTORY_PARAMS.has(key) && !SUPPORTED_INVENTORY_PARAMS.has(keyLower)) {
-      // Silently ignore unsupported parameters (including tracking params)
-      return;
-    }
-
     if (rawVal !== undefined) {
+      // Check if this keyed query parameter is supported.
+      // If it's not in the allowlist, skip it. This prevents UTM/FBCLID and other
+      // unknown parameters from being treated as filters.
+      const keyLower = key.toLowerCase();
+      if (!SUPPORTED_INVENTORY_PARAMS.has(key) && !SUPPORTED_INVENTORY_PARAMS.has(keyLower)) {
+        // Silently ignore unsupported parameters (including tracking params)
+        return;
+      }
+
       // Keyed parameter: key=value
       const value = rawVal.trim();
 
@@ -1440,6 +1440,7 @@ export function readRouteState(): PlainObject {
     // Unkeyed token: key is the whole string (no '=')
     const decoded = decodeURIComponent(key).trim();
     if (!decoded) return;
+    if (TRACKING_PARAMS.has(decoded) || TRACKING_PARAMS.has(decoded.toLowerCase())) return;
 
     // Check if it's Make:Model composite (e.g. Ram:1500 or Audi:A4)
     const colonIdx = decoded.indexOf(":");
