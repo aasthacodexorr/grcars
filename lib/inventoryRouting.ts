@@ -6,6 +6,7 @@ import {
   getCanonicalFeatureName,
   isFeatureMatch,
 } from "@/constants/popularFeatures";
+import { buildUrlWithQueryParams } from "@/utils/urlHelpers";
 
 type PlainObject = Record<string, any>;
 
@@ -390,6 +391,76 @@ export const FILTER_KEYS: Record<string, string> = {
   fuel_type: "fuelTypes",
   popular_features: "popular_features",
 };
+
+/**
+ * Allowlist of all supported query parameter names for inventory filters.
+ * This includes both the internal attribute names and their URL-friendly aliases.
+ * Any parameter not in this list (including UTM and FBCLID tracking parameters)
+ * will be ignored when parsing inventory filters.
+ */
+export const SUPPORTED_INVENTORY_PARAMS = new Set<string>([
+  // Filter attributes
+  "location",
+  "locations",
+  "vehicle_type",
+  "vehicleTypes",
+  "year",
+  "make",
+  "makes",
+  "model",
+  "models",
+  "exterior_color",
+  "colors",
+  "body_type",
+  "bodyStyles",
+  "transmission",
+  "transmissions",
+  "fuel_type",
+  "fuelTypes",
+  "features",
+  "feature",
+  "popular_features",
+  "popular_feature",
+  "popularFeatures",
+  
+  // Range filters
+  "priceLow",
+  "priceHigh",
+  "price",
+  "odometerLow",
+  "odometerHigh",
+  "odometer",
+  
+  // Search and sort
+  "q",
+  "query",
+  "sortBy",
+  "sortField",
+  "sortDirection",
+  "sort",
+]);
+
+/**
+ * List of tracking/analytics parameter names that should never be treated as inventory filters.
+ * These are preserved in the URL for analytics but not converted to filter chips.
+ */
+export const TRACKING_PARAMS = new Set<string>([
+  // UTM parameters (Google Analytics)
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "utm_id",
+  
+  // Facebook parameters
+  "fbclid",
+  
+  // Other common tracking
+  "gclid",
+  "msclkid",
+  "ref",
+]);
  
 export const modelMakeAssociations = new Map<string, string>(Object.entries(BASELINE_MODEL_TO_MAKE));
 
@@ -1093,6 +1164,7 @@ export function serializePublicUrl(route: PlainObject, locationSlug?: string) {
 
   // 2. Other facet attributes:
   // year, exterior_color, body_type, vehicle_type, fuel_type, transmission, location
+  // NOTE: popular_features is handled separately below, so exclude it here
   const otherFacetAttributes = [
     "year",
     "exterior_color",
@@ -1117,7 +1189,8 @@ export function serializePublicUrl(route: PlainObject, locationSlug?: string) {
     }
   });
 
-  // 2b. Popular Features -> query params
+  // 2b. Popular Features -> ALWAYS query params (never path segments)
+  // This ensures popular features are properly removed from the URL when unchecked
   const popularFeatures: string[] = refinementList.popular_features || [];
   if (popularFeatures.length > 0) {
     const serializedValues = popularFeatures.map((f) => {
@@ -1162,7 +1235,47 @@ export function serializePublicUrl(route: PlainObject, locationSlug?: string) {
   const basePath = pathSegments.length ? `/inventory/${pathSegments.join("/")}` : "/inventory";
   const queryString = queryParams.length ? `?${queryParams.join("&")}` : "";
 
-  return `${basePath}${queryString}`;
+  const generatedUrl = `${basePath}${queryString}`;
+  
+  // Preserve ONLY tracking parameters (UTM, fbclid, etc.) from the current URL
+  // This ensures that advertising attribution is not broken when filters change.
+  // We explicitly exclude inventory filter parameters to ensure they are updated
+  // when users change filters (e.g., unchecking popular features).
+  if (typeof window !== "undefined" && window.location && window.location.search) {
+    const trackingOnlyParams: Record<string, string | null> = {};
+    
+    // Parse current URL parameters
+    const currentSearch = window.location.search.startsWith("?") 
+      ? window.location.search.slice(1) 
+      : window.location.search;
+    
+    if (currentSearch) {
+      const tokens = currentSearch.split("&").filter(Boolean);
+      tokens.forEach((token) => {
+        const eqIdx = token.indexOf("=");
+        const key = eqIdx === -1 
+          ? decodeURIComponent(token)
+          : decodeURIComponent(token.slice(0, eqIdx));
+        
+        // Only preserve tracking parameters, not inventory filters
+        // Check if key is a tracking param (and NOT an inventory filter param)
+        if (TRACKING_PARAMS.has(key)) {
+          const value = eqIdx === -1 
+            ? null 
+            : decodeURIComponent(token.slice(eqIdx + 1));
+          trackingOnlyParams[key] = value as string | null;
+        }
+      });
+    }
+    
+    if (Object.keys(trackingOnlyParams).length === 0) {
+      return generatedUrl;
+    }
+
+    return buildUrlWithQueryParams(generatedUrl, trackingOnlyParams, "");
+  }
+  
+  return generatedUrl;
 }
 
 export function readRouteState(): PlainObject {
@@ -1178,6 +1291,15 @@ export function readRouteState(): PlainObject {
   const processToken = (rawKey: string, rawVal?: string) => {
     const key = rawKey.trim();
     if (!key) return;
+
+    // Check if this is a supported inventory parameter.
+    // If it's not in the allowlist, skip it. This prevents UTM/FBCLID and other
+    // unknown parameters from being treated as filters.
+    const keyLower = key.toLowerCase();
+    if (!SUPPORTED_INVENTORY_PARAMS.has(key) && !SUPPORTED_INVENTORY_PARAMS.has(keyLower)) {
+      // Silently ignore unsupported parameters (including tracking params)
+      return;
+    }
 
     if (rawVal !== undefined) {
       // Keyed parameter: key=value
