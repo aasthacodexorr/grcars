@@ -6,7 +6,6 @@ import {
   getCanonicalFeatureName,
   isFeatureMatch,
 } from "@/constants/popularFeatures";
-import { buildUrlWithQueryParams } from "@/utils/urlHelpers";
 
 type PlainObject = Record<string, any>;
 
@@ -1232,50 +1231,42 @@ export function serializePublicUrl(route: PlainObject, locationSlug?: string) {
     pathSegments.push(effectiveLocationSlug);
   }
 
-  const basePath = pathSegments.length ? `/inventory/${pathSegments.join("/")}` : "/inventory";
-  const queryString = queryParams.length ? `?${queryParams.join("&")}` : "";
-
-  const generatedUrl = `${basePath}${queryString}`;
-  
   // Preserve ONLY tracking parameters (UTM, fbclid, etc.) from the current URL
   // This ensures that advertising attribution is not broken when filters change.
   // We explicitly exclude inventory filter parameters to ensure they are updated
   // when users change filters (e.g., unchecking popular features).
+  // Append directly to queryParams so generated filter delimiters ("," and ":")
+  // are never re-encoded to "%2C" / "%3A" by buildUrlWithQueryParams.
   if (typeof window !== "undefined" && window.location && window.location.search) {
-    const trackingOnlyParams: Record<string, string | null> = {};
-    
-    // Parse current URL parameters
-    const currentSearch = window.location.search.startsWith("?") 
-      ? window.location.search.slice(1) 
+    const currentSearch = window.location.search.startsWith("?")
+      ? window.location.search.slice(1)
       : window.location.search;
-    
+
     if (currentSearch) {
-      const tokens = currentSearch.split("&").filter(Boolean);
-      tokens.forEach((token) => {
+      const seenTrackingKeys = new Set<string>();
+      currentSearch.split("&").filter(Boolean).forEach((token) => {
         const eqIdx = token.indexOf("=");
-        const key = eqIdx === -1 
+        const key = eqIdx === -1
           ? decodeURIComponent(token)
           : decodeURIComponent(token.slice(0, eqIdx));
-        
-        // Only preserve tracking parameters, not inventory filters
-        // Check if key is a tracking param (and NOT an inventory filter param)
-        if (TRACKING_PARAMS.has(key)) {
-          const value = eqIdx === -1 
-            ? null 
-            : decodeURIComponent(token.slice(eqIdx + 1));
-          trackingOnlyParams[key] = value as string | null;
+
+        if (TRACKING_PARAMS.has(key) && !seenTrackingKeys.has(key)) {
+          seenTrackingKeys.add(key);
+          if (eqIdx === -1) {
+            queryParams.push(encodeURIComponent(key));
+          } else {
+            const value = decodeURIComponent(token.slice(eqIdx + 1));
+            queryParams.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`);
+          }
         }
       });
     }
-    
-    if (Object.keys(trackingOnlyParams).length === 0) {
-      return generatedUrl;
-    }
-
-    return buildUrlWithQueryParams(generatedUrl, trackingOnlyParams, "");
   }
-  
-  return generatedUrl;
+
+  const basePath = pathSegments.length ? `/inventory/${pathSegments.join("/")}` : "/inventory";
+  const queryString = queryParams.length ? `?${queryParams.join("&")}` : "";
+
+  return `${basePath}${queryString}`;
 }
 
 export function readRouteState(): PlainObject {
@@ -1360,7 +1351,7 @@ export function readRouteState(): PlainObject {
         key === "popularFeatures"
       ) {
         const values = value
-          .split(",")
+          .split(/,|%2c/i)
           .filter(Boolean)
           .map((v) => parseNamedQueryValue(v, "popular_features"))
           .filter(Boolean);
@@ -1376,7 +1367,7 @@ export function readRouteState(): PlainObject {
       );
       if (matchedAttr) {
         const values = value
-          .split(",")
+          .split(/,|%2c/i)
           .filter(Boolean)
           .map((v) => parseNamedQueryValue(v, matchedAttr));
         refinementList[matchedAttr] = [
