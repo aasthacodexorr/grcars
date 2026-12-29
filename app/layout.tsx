@@ -10,6 +10,7 @@ import { Inter } from "next/font/google";
 import { Footer, Header } from "@/components/layout";
 import { MainContent } from "@/components/layout/MainContent";
 import { TrackingScripts } from "@/components/TrackingScripts";
+import { MetaPixelRouteTracker } from "@/components/MetaPixelRouteTracker";
 import { shouldEnableTracking, TRACKING_IDS } from "@/src/config/tracking";
 
 const inter = Inter({
@@ -139,6 +140,7 @@ fbq('track', 'PageView');`,
           <Footer />
         </Providers>
         <TrackingScripts />
+        <MetaPixelRouteTracker />
       </body>
     </html>
   );

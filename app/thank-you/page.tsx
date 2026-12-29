@@ -1,4 +1,5 @@
 import { Footer, Header } from '@/components/layout';
+import { MetaPixelLead } from '@/components/MetaPixelLead';
 import { shouldEnableTracking } from '@/src/config/tracking';
 import { headers } from 'next/headers';
 import Link from 'next/link';
@@ -20,12 +21,15 @@ export default async function ThankYou() {
     return (
         <>
             {enableMetaPixel && (
-                <script
-                    id="meta-pixel-lead"
-                    dangerouslySetInnerHTML={{
-                        __html: `if (typeof fbq === 'function') { fbq('track', 'Lead'); }`,
-                    }}
-                />
+                <>
+                    <script
+                        id="meta-pixel-lead"
+                        dangerouslySetInnerHTML={{
+                            __html: `if (typeof fbq === 'function' && window.__metaPixelLeadFiredPath !== window.location.pathname) { fbq('track', 'Lead'); window.__metaPixelLeadFiredPath = window.location.pathname; }`,
+                        }}
+                    />
+                    <MetaPixelLead />
+                </>
             )}
              <div className='lg:mt-20 pt-48 lg:pt-28 lg:pb-20 px-4 pb-10 lg:px-44 mb-10 w-full flex flex-col justify-center items-center gap-2  '>
                 <h1 className='lg:text-[40px] text-[26px] text-center font-semibold'>Thank you for submitting your form!</h1>

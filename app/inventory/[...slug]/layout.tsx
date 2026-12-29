@@ -4,6 +4,7 @@ import { getAppConfig, getSafeDealershipConfig } from "@/lib/appConfig";
 import { getVehicleBySlug, isVehicleDetailSlug } from "@/lib/inventoryUrls";
 import { generateMetadata as generateMetadataHelper } from "@/lib/metadataHelper";
 import { shouldEnableTracking } from "@/src/config/tracking";
+import { MetaPixelViewContent } from "@/components/MetaPixelViewContent";
 import { parseImageUrls } from "@/utils/formatters";
 import { getEffectivePrice } from "@/utils/pricing";
 import { isLocationSlug, extractLocationCityKey } from "@/lib/inventoryRouting";
@@ -108,12 +109,15 @@ export default async function Layout({
   return (
     <>
       {enableMetaPixel && vehicleId && (
-        <script
-          id="meta-pixel-view-content"
-          dangerouslySetInnerHTML={{
-            __html: `if (typeof fbq === 'function') { fbq('track', 'ViewContent', { content_ids: [${JSON.stringify(vehicleId)}], content_type: 'vehicle' }); }`,
-          }}
-        />
+        <>
+          <script
+            id="meta-pixel-view-content"
+            dangerouslySetInnerHTML={{
+              __html: `if (typeof fbq === 'function' && window.__metaPixelLastViewContent !== ${JSON.stringify(vehicleId)}) { fbq('track', 'ViewContent', { content_ids: [${JSON.stringify(vehicleId)}], content_type: 'vehicle' }); window.__metaPixelLastViewContent = ${JSON.stringify(vehicleId)}; }`,
+            }}
+          />
+          <MetaPixelViewContent vehicleId={vehicleId} />
+        </>
       )}
       {children}
     </>
