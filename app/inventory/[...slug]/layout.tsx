@@ -72,10 +72,26 @@ export async function generateMetadata({
   return {};
 }
 
-export default function Layout({
+export default async function Layout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ slug: string[] }>;
 }) {
-  return children;
+  const { slug } = await params;
+  const isVDP = isVehicleDetailSlug(slug);
+
+  return (
+    <>
+      {isVDP && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `fbq('track', 'ViewContent');`,
+          }}
+        />
+      )}
+      {children}
+    </>
+  );
 }
