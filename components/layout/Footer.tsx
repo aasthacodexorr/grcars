@@ -11,12 +11,14 @@ import { fallbackValue, defaultAppConfig } from "@/lib/appConfig";
 import logo from "@/assets/brand/Gr-logo.png";
 import facebook from "@/assets/social/fb.png";
 import instagram from "@/assets/social/insta-1.png";
+import { useHideSiteChrome } from "@/lib/standaloneRoutes";
 
 const Footer = () => {
   const appConfig = useAppConfig();
   const defaultD = defaultAppConfig.dealership;
   const d = appConfig.dealership;
   const pathname = usePathname();
+  const hideChrome = useHideSiteChrome();
 
   const safeD = {
     dealership_name: fallbackValue(d.dealership_name, defaultD.dealership_name),
@@ -124,8 +126,12 @@ const Footer = () => {
     },
   ];
 
+  if (hideChrome) {
+    return null;
+  }
+
   return (
-    <footer className="w-full font-sans">
+    <footer className="site-chrome-footer w-full font-sans">
       <div className={`max-w-[2050px] mx-auto bg-[#101827] text-white px-8 pt-8 ${pathname === "/certified" ? "pb-24" : "pb-6"} sm:px-12 lg:px-14`}>
 
         {/* Main Grid: Brand & Contact Column + 4 Nav Columns */}

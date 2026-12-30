@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { getAppConfig, getSafeDealershipConfig } from "@/lib/appConfig";
 import { getVehicleBySlug, isVehicleDetailSlug } from "@/lib/inventoryUrls";
 import { generateMetadata as generateMetadataHelper } from "@/lib/metadataHelper";
+import { shouldEnableTracking } from "@/src/config/tracking";
+import { MetaPixelViewContent } from "@/components/MetaPixelViewContent";
 import { parseImageUrls } from "@/utils/formatters";
 import { getEffectivePrice } from "@/utils/pricing";
 import { isLocationSlug, extractLocationCityKey } from "@/lib/inventoryRouting";
@@ -72,10 +75,51 @@ export async function generateMetadata({
   return {};
 }
 
-export default function Layout({
+export default async function Layout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ slug: string[] }>;
 }) {
-  return children;
+  const { slug } = await params;
+  const isVDP = isVehicleDetailSlug(slug);
+
+  let host = "www.grcars.ca";
+  try {
+    const headersList = await headers();
+    const headerHost = headersList.get("host");
+    if (headerHost) {
+      host = headerHost;
+    }
+  } catch {
+    // Fallback for static generation
+  }
+
+  const enableMetaPixel = isVDP && shouldEnableTracking(host);
+  let vehicleId = "";
+
+  if (enableMetaPixel) {
+    const appConfig = await getAppConfig();
+    const vehicle = await getVehicleBySlug(slug, appConfig);
+    const stockNo = typeof vehicle?.stock_no === "string" ? vehicle.stock_no.trim() : "";
+    vehicleId = stockNo || (vehicle?.id != null ? String(vehicle.id).trim() : "");
+  }
+
+  return (
+    <>
+      {enableMetaPixel && vehicleId && (
+        <>
+          <script
+            id="meta-pixel-view-content"
+            dangerouslySetInnerHTML={{
+              __html: `if (typeof fbq === 'function' && window.__metaPixelLastViewContent !== ${JSON.stringify(vehicleId)}) { fbq('track', 'ViewContent', { content_ids: [${JSON.stringify(vehicleId)}], content_type: 'vehicle' }); window.__metaPixelLastViewContent = ${JSON.stringify(vehicleId)}; }`,
+            }}
+          />
+          <MetaPixelViewContent vehicleId={vehicleId} />
+        </>
+      )}
+      {children}
+    </>
+  );
 }
