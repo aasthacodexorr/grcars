@@ -107,7 +107,7 @@ export default async function RootLayout({
         {/* Synchronously hide global header/footer before paint on standalone finance ad & thank-you pages */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=window.location.pathname||"";if(p.length>1&&p.endsWith("/"))p=p.slice(0,-1);var ads=["/finance/brampton","/finance/london","/finance/kitchener","/finance/hamilton","/finance/barrie","/finance/kingston"];var tys=["/thank-you-finance","/thank-you"];var k="grcars_from_finance_ad";if(ads.indexOf(p)!==-1){sessionStorage.setItem(k,"1");document.documentElement.classList.add("hide-site-chrome");}else if(tys.indexOf(p)!==-1&&sessionStorage.getItem(k)==="1"){document.documentElement.classList.add("hide-site-chrome");}}catch(e){}})();`,
+            __html: `(function(){try{var p=window.location.pathname||"";if(p.length>1&&p.endsWith("/"))p=p.slice(0,-1);var ads=["/finance-brampton","/finance-london","/finance-kitchener","/finance-hamilton","/finance-barrie","/finance-kingston"];var tys=["/thank-you-finance","/thank-you"];var k="grcars_from_finance_ad";if(ads.indexOf(p)!==-1){sessionStorage.setItem(k,"1");document.documentElement.classList.add("hide-site-chrome");}else if(tys.indexOf(p)!==-1&&sessionStorage.getItem(k)==="1"){document.documentElement.classList.add("hide-site-chrome");}}catch(e){}})();`,
           }}
         />
         {enableMetaPixel && (

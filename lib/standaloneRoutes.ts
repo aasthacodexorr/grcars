@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 export const STANDALONE_FINANCE_ROUTES = [
-  "/finance/brampton",
-  "/finance/london",
-  "/finance/kitchener",
-  "/finance/hamilton",
-  "/finance/barrie",
-  "/finance/kingston",
+  "/finance-brampton",
+  "/finance-london",
+  "/finance-kitchener",
+  "/finance-hamilton",
+  "/finance-barrie",
+  "/finance-kingston",
 ] as const;
 
 export const FINANCE_THANK_YOU_ROUTES = [

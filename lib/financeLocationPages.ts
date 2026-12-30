@@ -88,7 +88,7 @@ export const financeLocationPages: Record<
     cityKey: "brampton",
     city: "Brampton",
     cityDisplay: "Brampton",
-    slug: "finance/brampton",
+    slug: "finance-brampton",
     heading: "Used Car Financing in Brampton",
     welcomeHeading: "Welcome to GR Cars",
     welcomeBody:
@@ -96,8 +96,8 @@ export const financeLocationPages: Record<
     faqHeading: "Frequently Asked Questions About Used Car Financing in Brampton",
     faqs: buildCityFaqs("Brampton", "Brampton", true),
     meta: {
-      url: "https://www.grcars.ca/finance/brampton",
-      canonical: "https://www.grcars.ca/finance/brampton",
+      url: "https://www.grcars.ca/finance-brampton",
+      canonical: "https://www.grcars.ca/finance-brampton",
       title: "Used Car Financing Brampton | GR Cars",
       description:
         "Apply for fast used car financing in Brampton with GR Cars. Good, bad, or no credit welcome. Same-day approvals from an OMVIC-licensed dealership.",
@@ -109,7 +109,7 @@ export const financeLocationPages: Record<
     cityKey: "london",
     city: "London",
     cityDisplay: "London, Ontario",
-    slug: "finance/london",
+    slug: "finance-london",
     heading: "Used Car Financing in London, Ontario",
     welcomeHeading: "Welcome to GR Cars",
     welcomeBody:
@@ -118,8 +118,8 @@ export const financeLocationPages: Record<
       "Frequently Asked Questions About Used Car Financing in London, Ontario",
     faqs: buildCityFaqs("London", "London, Ontario", false),
     meta: {
-      url: "https://www.grcars.ca/finance/london",
-      canonical: "https://www.grcars.ca/finance/london",
+      url: "https://www.grcars.ca/finance-london",
+      canonical: "https://www.grcars.ca/finance-london",
       title: "Used Car Financing London, Ontario | GR Cars",
       description:
         "Apply for fast used car financing in London, Ontario with GR Cars. Good, bad, or no credit welcome. Same-day approvals from an OMVIC-licensed dealership.",
@@ -131,7 +131,7 @@ export const financeLocationPages: Record<
     cityKey: "kitchener",
     city: "Kitchener",
     cityDisplay: "Kitchener",
-    slug: "finance/kitchener",
+    slug: "finance-kitchener",
     heading: "Used Car Financing in Kitchener",
     welcomeHeading: "Welcome to GR Cars",
     welcomeBody:
@@ -140,8 +140,8 @@ export const financeLocationPages: Record<
       "Frequently Asked Questions About Used Car Financing in Kitchener",
     faqs: buildCityFaqs("Kitchener", "Kitchener", false),
     meta: {
-      url: "https://www.grcars.ca/finance/kitchener",
-      canonical: "https://www.grcars.ca/finance/kitchener",
+      url: "https://www.grcars.ca/finance-kitchener",
+      canonical: "https://www.grcars.ca/finance-kitchener",
       title: "Used Car Financing Kitchener | GR Cars",
       description:
         "Apply for fast used car financing in Kitchener with GR Cars. Good, bad, or no credit welcome. Same-day approvals from an OMVIC-licensed dealership.",
@@ -153,7 +153,7 @@ export const financeLocationPages: Record<
     cityKey: "hamilton",
     city: "Hamilton",
     cityDisplay: "Hamilton",
-    slug: "finance/hamilton",
+    slug: "finance-hamilton",
     heading: "Used Car Financing in Hamilton",
     welcomeHeading: "Welcome to GR Cars",
     welcomeBody:
@@ -162,8 +162,8 @@ export const financeLocationPages: Record<
       "Frequently Asked Questions About Used Car Financing in Hamilton",
     faqs: buildCityFaqs("Hamilton", "Hamilton", false),
     meta: {
-      url: "https://www.grcars.ca/finance/hamilton",
-      canonical: "https://www.grcars.ca/finance/hamilton",
+      url: "https://www.grcars.ca/finance-hamilton",
+      canonical: "https://www.grcars.ca/finance-hamilton",
       title: "Used Car Financing Hamilton | GR Cars",
       description:
         "Apply for fast used car financing in Hamilton with GR Cars. Good, bad, or no credit welcome. Same-day approvals from an OMVIC-licensed dealership.",
@@ -175,7 +175,7 @@ export const financeLocationPages: Record<
     cityKey: "barrie",
     city: "Barrie",
     cityDisplay: "Barrie",
-    slug: "finance/barrie",
+    slug: "finance-barrie",
     heading: "Used Car Financing in Barrie",
     welcomeHeading: "Welcome to GR Cars",
     welcomeBody:
@@ -183,8 +183,8 @@ export const financeLocationPages: Record<
     faqHeading: "Frequently Asked Questions About Used Car Financing in Barrie",
     faqs: buildCityFaqs("Barrie", "Barrie", false),
     meta: {
-      url: "https://www.grcars.ca/finance/barrie",
-      canonical: "https://www.grcars.ca/finance/barrie",
+      url: "https://www.grcars.ca/finance-barrie",
+      canonical: "https://www.grcars.ca/finance-barrie",
       title: "Used Car Financing Barrie | GR Cars",
       description:
         "Apply for fast used car financing in Barrie with GR Cars. Good, bad, or no credit welcome. Same-day approvals from an OMVIC-licensed dealership.",
@@ -196,7 +196,7 @@ export const financeLocationPages: Record<
     cityKey: "kingston",
     city: "Kingston",
     cityDisplay: "Kingston",
-    slug: "finance/kingston",
+    slug: "finance-kingston",
     heading: "Used Car Financing in Kingston",
     welcomeHeading: "Welcome to GR Cars",
     welcomeBody:
@@ -205,8 +205,8 @@ export const financeLocationPages: Record<
       "Frequently Asked Questions About Used Car Financing in Kingston",
     faqs: buildCityFaqs("Kingston", "Kingston", false),
     meta: {
-      url: "https://www.grcars.ca/finance/kingston",
-      canonical: "https://www.grcars.ca/finance/kingston",
+      url: "https://www.grcars.ca/finance-kingston",
+      canonical: "https://www.grcars.ca/finance-kingston",
       title: "Used Car Financing Kingston | GR Cars",
       description:
         "Apply for fast used car financing in Kingston with GR Cars. Good, bad, or no credit welcome. Same-day approvals from an OMVIC-licensed dealership.",
