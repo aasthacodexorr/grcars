@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import finImg from "@/assets/cars/finImg1.png";
 import { getConstants } from "@/constants";
 import { useAppConfig } from "@/app/providers";
 import { Reviews } from "@/components/home";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import GrCarsLogo from "@/components/common/GrCarsLogo";
 import { useIframeUrl } from "@/utils/urlHelpers";
 import type { FinanceLocationPageConfig } from "@/lib/financeLocationPages";
 
@@ -53,6 +55,15 @@ export default function FinanceLocationClient({
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Simple Logo-Only Header */}
+      <header className="w-full bg-black px-4 shadow-[0_2px_10px_rgba(0,0,0,0.05)] md:px-8">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-center py-[18px] [&_div]:ml-0 [&_img]:h-auto [&_img]:w-full [&_img]:max-w-[165px]">
+          <Link href="/" aria-label="GrCars home">
+            <GrCarsLogo />
+          </Link>
+        </div>
+      </header>
+
       <section className="py-6 md:py-10 pb-16">
         <div className="mx-auto max-w-[1100px] px-4 md:px-6">
           <h1 className="text-3xl font-bold text-center">{data.heading}</h1>
