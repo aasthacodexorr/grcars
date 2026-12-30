@@ -25,6 +25,16 @@
   --color-shadow-dark: rgba(0, 0, 0, 0.08);
 }
 
+/* Hide global chrome synchronously before hydration on standalone finance ad & thank-you pages */
+html.hide-site-chrome .site-chrome-header,
+html.hide-site-chrome .site-chrome-footer {
+  display: none !important;
+}
+
+html.hide-site-chrome .site-chrome-main {
+  margin-top: 0 !important;
+}
+
 .finance-slider {
   -webkit-appearance: none;
   appearance: none;

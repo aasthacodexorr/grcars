@@ -15,6 +15,7 @@ import { useAppConfig } from "@/app/providers";
 import { useWishlist } from "@/context/WishlistContext";
 import { useDrawer } from "@/context/DrawerContext";
 import { isVehicleDetailSlug } from "@/lib/inventoryUrls";
+import { useHideSiteChrome } from "@/lib/standaloneRoutes";
 const googleMapsUrl = "https://www.google.com/maps/place/Gedi+Route+Cars/@43.7055262,-79.6938153,4367m/data=!3m1!1e3!4m6!3m5!1s0x882b3f18084db7a7:0x703d924801f6b7fa!8m2!3d43.7016063!4d-79.702997!16s%2Fg%2F11kr86czzy?entry=ttu&g_ep=EgoyMDI2MDgyMy4wIKXMDSoASAFQAw%3D%3D";
 
 // Survives header remounts during client-side navigation
@@ -30,6 +31,7 @@ const Header = () => {
   const { SITE_CONFIG, PHONE_NUMBER, PHONE_HREF } = getConstants(appConfig);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const hideChrome = useHideSiteChrome();
   const { wishlist, isHydrated } = useWishlist();
   const { openWishlistDrawer } = useDrawer();
   const wishlistCount = isHydrated ? wishlist?.length : 0;
@@ -84,10 +86,14 @@ const Header = () => {
     savedNavScrollLeft = el.scrollLeft;
   }, [pathname]);
 
+  if (hideChrome) {
+    return null;
+  }
+
   return (
     <>
       {/* Desktop Header */}
-      <header className={`hidden lg:block ${positionClass} z-50 w-full shadow-[0_2px_10px_rgba(0,0,0,0.05)] px-8 bg-black`}>
+      <header className={`site-chrome-header hidden lg:block ${positionClass} z-50 w-full shadow-[0_2px_10px_rgba(0,0,0,0.05)] px-8 bg-black`}>
         <div className="mx-auto flex max-w-[1320px] items-center justify-between py-[18px]">
 
           {/* Logo */}
@@ -162,7 +168,7 @@ const Header = () => {
       </header>
 
       {/* Mobile Header */}
-      <header className={`lg:hidden ${positionClass} left-0 w-full z-50 bg-black shadow-none`}>
+      <header className={`site-chrome-header lg:hidden ${positionClass} left-0 w-full z-50 bg-black shadow-none`}>
 
         {/* Top bar: logo + social icons */}
         <div className="flex items-center justify-between pl-[12px] pr-[29px] py-[20px] w-full ">
